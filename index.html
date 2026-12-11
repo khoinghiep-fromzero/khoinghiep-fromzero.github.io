@@ -161,6 +161,29 @@ body.shoot #vig25{opacity:0!important}
 .supb .sb small{font-size:10px;font-weight:600;opacity:.75;margin-top:2px}.supb .sb.on{background:#5f9a6e;color:#fff}
 .ledger26{display:flex;flex-direction:column;gap:4px}.ledger26>div{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:6px;font-size:12px;padding:6px 8px;background:rgba(0,0,0,.035);border-radius:10px}
 .ledger26 .up{color:#3e7d52;font-weight:700}.ledger26 .dn{color:#c0392b;font-weight:700}
+
+/* v1.16: overlays for chanting, prayer beads, meditation, mini-games, bartending */
+#ovl27{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;animation:o27in .35s ease-out}
+@keyframes o27in{from{opacity:0}to{opacity:1}}
+#ovl27 .ox27{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;z-index:2}#ovl27 .ox27 svg{width:22px;height:22px}
+#ovl27 .kh27{font-size:13px;opacity:.75;margin:10px 18px 0;text-align:center}
+#ovl27.chant27,#ovl27.beads27,#ovl27.medi27{background:radial-gradient(ellipse at 50% 40%,rgba(70,40,20,.82),rgba(20,12,6,.94));color:#f6e6c4}
+.k27{width:min(92vw,520px);text-align:center}.kt27{font-size:20px;font-weight:700;color:#ffd27a;margin-bottom:12px;transition:transform .12s}
+.kl27{height:46vh;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.kl27 p{margin:14px 0;font-size:18px;line-height:1.5;opacity:.35;transition:opacity .5s,transform .5s}.kl27 p.on{opacity:1;transform:scale(1.06);color:#fff3d0}
+.kp27{height:4px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:10px;overflow:hidden}.kp27 i{display:block;height:100%;width:0;background:#ffd27a;transition:width .6s}
+#ovl27.chant27.bt .kt27{transform:scale(1.05)}
+.b27{text-align:center}.b27 canvas{width:min(82vw,420px);height:min(82vw,420px)}.bc27{font-size:16px;margin-top:-4px}.bc27 b{font-size:34px;color:#ffd27a}.bm27{font-size:20px;color:#fff3d0;margin:6px 0 0}
+.m27{text-align:center}.mc27{width:220px;height:220px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,rgba(255,210,122,.55),rgba(255,210,122,.08) 70%);transform:scale(.6);transition:transform 4s ease-in-out}
+.mc27.in,.mc27.hold{transform:scale(1)}.mc27.out{transform:scale(.6);transition-duration:6s}.mt27{font-size:22px;margin:18px 0 0;color:#fff3d0}.mn27{margin-top:8px;opacity:.7}
+#ovl27.mg27{background:#000}#ovl27.mg27 canvas{position:absolute;inset:0;width:100%;height:100%}
+.mh27{position:absolute;top:calc(16px + env(safe-area-inset-top));left:14px;display:flex;gap:10px;z-index:2}.mh27 span{background:rgba(255,255,255,.9);border-radius:14px;padding:6px 12px;font-weight:700;font-size:16px;min-width:40px;text-align:center}.mh27 .ms27{background:#ffd27a}
+#ovl27.bt27{background:radial-gradient(ellipse at 50% 30%,rgba(60,30,80,.92),rgba(14,10,20,.97));color:#fff}
+.bt27c{width:min(94vw,560px);padding:0 10px}.bth27{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}.bth27 b{color:#ff9ad0}.btt27{background:#ff4fa0;border-radius:12px;padding:2px 10px;font-weight:700}
+.btr27{font-size:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px;line-height:1.4}.bts27{min-height:24px;font-size:15px;color:#ffd27a;margin-bottom:10px}
+.bti27{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.bti27 button,.btm27 button{border:0;border-radius:12px;padding:11px 6px;font-weight:700;font-size:14px;background:rgba(255,255,255,.92);color:#2a2630}
+.btm27{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.btm27 [data-m]{background:#ff4fa0;color:#fff}.btm27 .clr{background:rgba(255,255,255,.2);color:#fff}
+.bti27 button:active,.btm27 button:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -3793,7 +3816,179 @@ tự nhập tới|auto to|自动补到
 đã tự sửa|auto-fixed|已自动修复
 đơn đang giao|orders on the way|个订单配送中
 Ổn định quanh năm, khách +25% các ngày trong tuần.|Steady all year: +25% customers on weekdays.|全年稳定：工作日客流+25%。
-ở mức|at|数量`;
+ở mức|at|数量
+20.000 ₫ · thưởng cây cảnh mini|20,000 ₫ · win a mini potted plant|20,000 ₫ · 赢迷你盆栽
+5 đơn · 60.000 ₫/ly + tip|5 orders · 60,000 ₫ per drink + tips|5单 · 每杯60,000 ₫ + 小费
+6 nhịp thở sâu|6 deep breaths|6次深呼吸
+Ba món bánh Huế trong một mẹt tre.|Three Huế rice cakes on one bamboo tray.|一个竹盘里的三种顺化糕点。
+Bar mở cửa từ 18:00 đến 3:00 sáng.|The bar opens from 18:00 to 3:00.|酒吧营业时间18:00至凌晨3:00。
+Bia lúa mạch ủ lạnh, bọt mịn.|Cold-brewed barley beer with a fine head.|冷酿大麦啤酒，泡沫细腻。
+Bia thủ công|Craft beer|精酿啤酒
+Bánh bèo – nậm – lọc|Bánh bèo, nậm & lọc|顺化水糕三拼
+Bánh cuốn Thanh Trì|Thanh Trì steamed rice rolls|清池卷粉
+Bánh mì Sài Gòn|Saigon bánh mì|西贡法棍
+Bát Nhã Ba La Mật Đa Tâm Kinh|The Heart Sutra|般若波罗蜜多心经
+Bún bò Huế|Huế spicy beef noodles|顺化牛肉粉
+Bơ sáp Đắk Lắk xay với sữa đặc.|Đắk Lắk avocado blended with condensed milk.|多乐牛油果加炼乳打成。
+Bạc hà|Mint|薄荷
+Bạn chưa đủ 18 tuổi: chỉ phục vụ đồ uống không cồn.|You're under 18: only non-alcoholic drinks are served.|你未满18岁：只供应无酒精饮品。
+Bắn bóng bay|Balloon darts|射气球
+Bắn súng trúng thưởng|Shooting gallery|打靶赢奖
+Bắt đầu ca|Start shift|开始当班
+Bồ Tát Quán Thế Âm, mẹ hiền của chúng sinh.|Guanyin Bodhisattva, gentle mother of all beings.|观世音菩萨，众生的慈母。
+Ca làm 5 đơn · có tiền tip|A 5-order shift · with tips|5单一班 · 有小费
+Cao lầu Hội An|Hội An cao lầu noodles|会安高楼面
+Chanh dây|Passion fruit|百香果
+Chanh dây, đường, soda, không cồn.|Passion fruit, sugar, soda, alcohol-free.|百香果、糖、苏打水，无酒精。
+Chiêm bái Quán Âm|Pay respects to Guanyin|参拜观音
+Chua chua ngọt ngọt giữa trưa nắng.|Sweet and sour on a sunny noon.|烈日正午酸酸甜甜。
+Chè ba màu|Three-colour sweet soup|三色甜汤
+Chùa Thiên An|Thiên An Pagoda|天安寺
+Chơi · 20.000 ₫|Play · 20,000 ₫|开玩 · 20,000 ₫
+Chạm vào màn hình theo nhịp mõ để giữ tâm vững.|Tap the screen with the wooden fish to keep your mind steady.|随着木鱼节拍点击屏幕，保持心定。
+Chạm để lần từng hạt. Chậm rãi, hít thở theo mỗi hạt.|Tap to move one bead. Slowly, one breath per bead.|点击拨动念珠。慢慢来，每颗珠一次呼吸。
+Chả cá Lã Vọng|Lã Vọng turmeric fish|罗望烤鱼
+Chả nướng than hoa, nước mắm chua ngọt, rau sống.|Charcoal-grilled pork, sweet-sour fish sauce, fresh herbs.|炭烤猪肉饼，酸甜鱼露，生菜。
+Chọn nguyên liệu đúng thứ tự công thức, rồi lắc hoặc khuấy.|Pick the ingredients in recipe order, then shake or stir.|按配方顺序选材料，再摇或搅拌。
+Chọn nhạc|Choose music|选音乐
+Chọn nhạc với DJ|Ask the DJ for music|找DJ点歌
+Chọn thể loại nhạc|Choose a music genre|选择音乐类型
+Chợ Quê|Country Market|乡村市场
+Chợ Quê ba miền|Three-Regions Country Market|三地乡村市场
+Chợ truyền thống với các quầy đặc sản Bắc – Trung – Nam, nước mía, chè, và góc trò chơi trúng thưởng.|A traditional market with Northern, Central and Southern specialties, sugarcane juice, sweet soups and a carnival corner.|传统市场，有北中南特色小吃、甘蔗汁、甜汤和游戏角。
+Cá lăng nghệ thì là, ăn với bún và mắm tôm.|Catfish with turmeric and dill, eaten with noodles and shrimp paste.|姜黄莳萝鱼，配米线和虾酱。
+Công đức|Make an offering|功德
+Công đức vô lượng. Một việc thiện nhỏ, lòng nhẹ nhõm.|Boundless merit. A small kindness, a lighter heart.|功德无量。小小善行，心也轻松。
+Cơm tấm sườn bì chả|Broken rice with grilled pork|碎米饭配烤排骨
+DJ chuyển nhạc|The DJ switches to|DJ切换音乐
+Dầu thảo dược sả gừng ấm nóng, đôi tay kỹ thuật viên day ấn dọc lưng…|Warm lemongrass-ginger oil, skilled hands kneading along your back…|温热的香茅姜精油，技师的手沿背部推按…
+Gieo duyên lành|Sow good karma|广结善缘
+Giải thưởng|Prizes|奖品
+Giữ hơi…|Hold…|屏息…
+Giữ im lặng, ăn mặc kín đáo|Keep quiet, dress modestly|保持安静，衣着得体
+Gác chuông bên trái|The bell tower on the left|左侧钟楼
+Góp tiền tu bổ chùa|Help restore the pagoda|捐助修缮寺庙
+Gọi đồ uống|Order a drink|点饮品
+Hít vào…|Breathe in…|吸气…
+Hơi chếnh choáng… nên gọi nước lọc và về nghỉ.|A bit tipsy… better have some water and head home.|有点醉了…该喝点水回家休息。
+Hơi nóng đá muối lan khắp người, mồ hôi rịn ra… (chạm Đứng dậy để ra ngoài)|Salt-stone heat spreads through you and you start to sweat… (tap Stand up to leave)|盐石的热气遍布全身，汗水渗出…（点“起身”离开）
+Hết ca bartender|Bartender shift over|调酒班结束
+Hủ tiếu Nam Vang|Phnom Penh-style noodle soup|金边粿条
+Khuấy|Stir|搅拌
+Khách khen ngon!|The guest loves it!|客人说好喝！
+Làm bartender|Work as bartender|当调酒师
+Làm bartender 1 ca|Work one bartender shift|当一班调酒师
+Làm lại|Start over|重来
+Lá bánh mỏng tang, chấm nước mắm cà cuống.|Paper-thin rolls dipped in fish sauce.|薄如纸的米皮，蘸鱼露。
+Lên sàn nhảy|Hit the dance floor|上舞池
+Lần chuỗi tràng hạt|Count prayer beads|拨念珠
+Lần chuỗi tràng hạt 108 hạt|Count all 108 prayer beads|拨108颗念珠
+Lắc|Shake|摇
+Lễ Phật|Worship|礼佛
+Massage xong: cơ thể thư thái, +22 năng lượng|Massage done: body relaxed, +22 energy|按摩结束：身体放松，体力+22
+Mocktail chanh dây|Passion fruit mocktail|百香果无酒精鸡尾酒
+Mát lạnh, không cồn.|Ice cold, alcohol-free.|冰凉，无酒精。
+Mì Quảng|Quảng noodles|广南米粉
+Mía ép tươi, thêm tắc thơm mát.|Fresh-pressed sugarcane with kumquat.|鲜榨甘蔗汁加金桔。
+Mỗi hạt một câu niệm Phật|One recitation per bead|一颗珠一句佛号
+Một ly vang Cabernet thơm mùi quả mọng.|A glass of Cabernet with berry notes.|一杯带莓果香的赤霞珠。
+Một quán bar địa phương về đêm…|A local bar at night…|当地的夜间酒吧…
+Mở cửa cả ngày|Open all day|全天营业
+Ngâm chân thảo mộc|Herbal foot soak|草本泡脚
+Ngâm hồ nước lạnh|Cold plunge|冷水池浸泡
+Ngâm mình suối nóng|Soak in the hot spring|泡温泉
+Ngôi chùa cổ cuối phố, cổng tam quan, chánh điện thờ Phật, sân có lư hương, gác chuông và tượng Quán Âm. Nơi tìm lại sự an yên.|An old pagoda at the end of the street: a three-entrance gate, a main hall for the Buddha, a courtyard with an incense urn, a bell tower and a Guanyin statue. A place to find peace.|街尾的古寺：三关门、供佛的大殿、香炉庭院、钟楼和观音像。寻回内心安宁之所。
+Ngồi thiền|Meditate|打坐
+Nhạc lên! Chạm Đứng dậy khi muốn nghỉ.|Music on! Tap Stand up when you want a break.|音乐响起！想休息就点“起身”。
+Nhảy mệt rồi, nghỉ chút nhé!|Danced out, take a break!|跳累了，休息一下吧！
+Nén hương thơm, một lời nguyện cầu bình an.|A fragrant incense stick, a prayer for peace.|一炷清香，祈求平安。
+Nước dùng trong, ngọt xương ống ninh 12 tiếng, thơm quế hồi.|Clear broth simmered 12 hours from bones, with cinnamon and star anise.|骨头熬12小时的清汤，桂皮八角飘香。
+Nước giải khát|Drinks|饮品
+Nước gừng sả ấm, đôi chân như được hồi sinh.|Warm ginger-lemongrass water, your feet feel reborn.|温热的姜香茅水，双脚如获新生。
+Nước khoáng 40°C ấm dần lên từng thớ cơ… (chạm Đứng dậy để lên bờ)|40°C mineral water warms every muscle… (tap Stand up to get out)|40°C矿泉温暖每一块肌肉…（点“起身”上岸）
+Nước lèo trong, tôm mực, gan heo.|Clear broth with shrimp, squid and pork liver.|清汤配虾、鱿鱼和猪肝。
+Nước lạnh 15°C làm tỉnh cả người!|15°C water wakes you right up!|15°C冷水让人瞬间清醒！
+Nước mía tắc|Sugarcane juice with kumquat|金桔甘蔗汁
+Phin nhôm, sữa đặc, đá viên.|Aluminium phin filter, condensed milk, ice.|铝滴滤壶、炼乳、冰块。
+Phở bò Hà Nội|Hanoi beef phở|河内牛肉粉
+Quầy bar, sàn nhảy LED, DJ chơi nhạc theo yêu cầu. Mở cửa 18:00–3:00.|A bar counter, LED dance floor and a DJ taking requests. Open 18:00–3:00.|吧台、LED舞池、DJ点歌。营业18:00–3:00。
+Rum trắng, chanh, bạc hà, soda.|White rum, lime, mint, soda.|白朗姆、青柠、薄荷、苏打。
+Rượu vang đỏ|Red wine|红葡萄酒
+Sai công thức, khách đổi món khác.|Wrong recipe, the guest orders something else.|配方错了，客人换了一杯。
+Sinh tố bơ|Avocado smoothie|牛油果奶昔
+Soda việt quất|Blueberry soda|蓝莓苏打
+Sườn nướng mật ong, mỡ hành, nước mắm kẹo.|Honey-grilled pork chop, scallion oil, sweet fish sauce.|蜂蜜烤排骨、葱油、甜鱼露。
+Sả, mắm ruốc, sa tế cay nồng xứ Huế.|Lemongrass, shrimp paste and fiery Huế chili oil.|香茅、虾酱和顺化辣油。
+Sợi mì dai ngâm nước tro, xá xíu, rau Trà Quế.|Chewy ash-water noodles, char siu, Trà Quế herbs.|灰水泡制的筋道面条、叉烧、茶桂香草。
+Sợi mì vàng nghệ, ít nước, bánh tráng mè giòn.|Turmeric noodles in a little broth, crispy sesame crackers.|姜黄面条，少汤，配芝麻脆饼。
+Tequila, triple sec, viền muối.|Tequila, triple sec, salted rim.|龙舌兰、橙酒、盐边。
+Theo nhịp mõ · +vui, an yên|With the wooden fish · +mood, peace|随木鱼节拍 · 心情+，安宁
+Thiền định|Meditation|禅定
+Thả lỏng vai, theo dõi hơi thở. 6 nhịp thở.|Relax your shoulders, follow your breath. 6 breaths.|放松肩膀，觉察呼吸。6次呼吸。
+Thắp hương|Light incense|上香
+Thỉnh chuông|Ring the bell|敲钟
+Thở ra…|Breathe out…|呼气…
+Tiếng chuông ngân xa, lòng lắng lại.|The bell rings far and wide, your heart settles.|钟声悠远，内心沉静。
+Trà gừng mật ong ấm bụng: +4 năng lượng, +6 vui|Honey ginger tea warms you: +4 energy, +6 mood|蜂蜜姜茶暖胃：体力+4，心情+6
+Trà tắc|Kumquat tea|金桔茶
+Trà đen, đào ngâm, cam, sả.|Black tea, peaches, orange, lemongrass.|红茶、腌桃、橙子、香茅。
+Trà đào cam sả|Peach, orange & lemongrass tea|桃子橙香茅茶
+Trò chơi trúng thưởng|Prize games|有奖游戏
+Tròn một chuỗi 108 hạt|A full round of 108 beads|圆满108颗念珠
+Trúng thưởng!|You won a prize!|中奖了！
+Tu tập|Practice|修行
+Tâm an, thân nhẹ|Peaceful mind, light body|心安身轻
+Tâm tĩnh lặng · +12 vui, +8 năng lượng|A still mind · +12 mood, +8 energy|心境平静 · 心情+12，体力+8
+Tín đồ ẩm thực ba miền|Three-regions foodie|三地美食达人
+Tùy tâm, không cần nhiều. Mỗi lần công đức tăng chút uy tín và niềm vui.|Give what you feel; it needn't be much. Each offering adds a little reputation and joy.|随心随喜，不必多。每次功德都会增加一点声望和快乐。
+Tại lư hương giữa sân|At the incense urn in the courtyard|在庭院香炉前
+Tụng kinh|Chant sutras|诵经
+Tụng kinh Bát Nhã|Chant the Heart Sutra|诵《心经》
+Tụng kinh viên mãn|Chanting complete|诵经圆满
+Tụng kinh · chuỗi hạt · thiền · thắp hương|Chanting · beads · meditation · incense|诵经·念珠·打坐·上香
+Uống trà gừng mật ong|Drink honey ginger tea|喝蜂蜜姜茶
+Việt quất|Cranberry|蔓越莓
+Vodka, nam việt quất, chanh.|Vodka, cranberry, lime.|伏特加、蔓越莓、青柠。
+Vui chơi|Fun|娱乐
+Vào bar|Enter the bar|进入酒吧
+Vào chùa|Enter the pagoda|进寺
+Vào chợ|Enter the market|进市场
+Vào phòng xông hơi|Enter the sauna|进入桑拿房
+Về đêm|At night|夜生活
+Vỏ giòn ruột xốp, pa-tê, chả lụa, đồ chua.|Crispy crust, fluffy inside, pâté, pork roll, pickles.|外脆内软，肝酱、扎肉、腌菜。
+Whisky, đường, bitters, vỏ cam.|Whisky, sugar, bitters, orange peel.|威士忌、糖、苦精、橙皮。
+Xông hơi xong: +năng lượng, +vui, +thể lực|Sauna done: +energy, +mood, +fitness|桑拿完成：体力+，心情+，体能+
+an yên cả ngày|peaceful all day|一整天安宁
+món đã thử|dishes tried|道菜已尝
+Ánh Trăng Bar & Club|Moonlight Bar & Club|月光酒吧俱乐部
+Đang chơi|Now playing|正在播放
+Đang thưởng thức|Enjoying|正在品尝
+Đi bar địa phương|Go to a local bar|去当地酒吧
+Đi tới quầy để ngồi ăn tại chỗ, hoặc chọn món bên dưới để đi tới.|Walk to a stall to sit and eat, or pick a dish below to walk there.|走到摊位坐下吃，或在下面选菜走过去。
+Đi tới từng nơi trong chùa, nút hành động sẽ gợi ý việc có thể làm.|Walk around the pagoda; the action button suggests what you can do there.|在寺里四处走走，行动按钮会提示可做的事。
+Đã 3 ly rồi. Uống có chừng mực, không lái xe sau khi uống nhé!|That's 3 drinks. Drink in moderation and never drive after drinking!|已经3杯了。适量饮酒，酒后不开车！
+Đã xong, thấy cơ thể nhẹ nhõm hẳn.|Done, you feel so much lighter.|完成了，身体轻松多了。
+Đóng|Close|关闭
+Đơn|Order|订单
+Đậu xanh, đậu đỏ, thạch lá dứa, nước cốt dừa.|Mung bean, red bean, pandan jelly, coconut milk.|绿豆、红豆、班兰果冻、椰浆。
+Đặc sản ba miền · bắn bóng bay|Three-regions specialties · balloon darts|三地特产 · 射气球
+Đồ uống|Drinks|饮品
+Đồ uống có cồn chỉ dành cho người từ 18 tuổi.|Alcoholic drinks are for ages 18 and over only.|含酒精饮品仅限18岁以上。
+Đồ uống · sàn nhảy · bartender (18:00–3:00)|Drinks · dance floor · bartender (18:00–3:00)|饮品·舞池·调酒师（18:00–3:00）
+Đồ uống đặc trưng · sàn nhảy|Local drinks · dance floor|特色饮品·舞池
+Đứng quầy một ca: 5 đơn, mỗi đơn 22 giây. Pha đúng công thức được 60.000 ₫ cộng tiền tip theo tốc độ.|Work one shift: 5 orders, 22 seconds each. A correct drink earns 60,000 ₫ plus a tip for speed.|当一班：5单，每单22秒。配方正确得60,000 ₫，越快小费越多。
+điểm|points|分
+điểm. Cần 10 điểm để có quà, thử lại nhé!|points. You need 10 for a prize, try again!|分。需要10分才有奖，再试一次！
+đã cất vào kho nội thất, về nhà bấm Trang trí để đặt|saved to your furniture storage; at home tap Decorate to place it|已放入家具仓库，回家点“装饰”摆放
+Ẩm thực miền Bắc|Northern cuisine|北部美食
+Ẩm thực miền Nam|Southern cuisine|南部美食
+Ẩm thực miền Trung|Central cuisine|中部美食
+Chậu sen đá mini|Mini succulent pot|迷你多肉盆栽
+Xương rồng tai thỏ|Bunny-ear cactus|兔耳仙人掌
+Cây kim tiền mini|Mini money plant|迷你金钱树
+Bonsai tùng mini|Mini pine bonsai|迷你松树盆景
+Trúc phát tài|Lucky bamboo|富贵竹
+Uống|Drink|喝`;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
 for(const line of I18N.split('\n')){const p=line.split('|');if(p.length<3)continue;TRS.en.set(p[0],p[1]);TRS.zh.set(p[0],p[2])}
@@ -5172,7 +5367,7 @@ rod=new THREE.Group();const rr=add(rod,cyl(.012,.02,2,6),'#6b4a35',0,1,0);rr.cas
 if(!bobber){bobber=new THREE.Group();addD(bobber,sphG(.07),'#e8574a',0,.07,0);addD(bobber,sphG(.05),'#ffffff',0,.14,0);bobber.visible=false;scene.add(bobber)}
 function holdItem(id,v){if(held){held.parent&&held.parent.remove(held);held=null}if(!id||!P.h)return;held=prod(id,v);held.scale.setScalar(2);held.position.set(0,-.36,.08);P.h.arms[1].userData.fa.add(held)}
 function bounds(){if(P.loc==='abroad')return[ABR_O.x-62,ABR_O.x+62,ABR_O.z-78,ABR_O.z+44];if(P.loc==='spa')return[SPA_O.x-10.4,SPA_O.x+10.4,SPA_O.z-8.4,SPA_O.z+8.4];if(P.loc==='home'&&S.home.annex){const o=INT.home.o;return[o.x-4.8,o.x+10.8,o.z-3.9,o.z+6.4]}if(P.loc==='airport')return[AIR_O.x-19,AIR_O.x+19,AIR_O.z-8.2,AIR_O.z+15.6];const o=INT[P.loc].o;return[o.x-4.8,o.x+4.8,o.z-3.9,o.z+3.9]}
-function tryMove(nx,nz){if(WM){if(inLake2(nx,nz)){P.x=nx;P.z=nz}else if(inLake2(nx,P.z))P.x=nx;else if(inLake2(P.x,nz))P.z=nz;return}if(P.mode==='in'){const[a,b,c,d]=bounds(),qx=clamp(nx,a,b),qz=clamp(nz,c,d);const BK=P.loc==='abroad'?abrBlocked:P.loc==='airport'?airBlocked:P.loc==='home'?homeBlocked:P.loc==='spa'?spaBlocked:null;if(BK&&BK(qx,qz)&&!BK(P.x,P.z)){if(!BK(qx,P.z))P.x=qx;else if(!BK(P.x,qz))P.z=qz;return}P.x=qx;P.z=qz;return}
+function tryMove(nx,nz){if(WM){if(inLake2(nx,nz)){P.x=nx;P.z=nz}else if(inLake2(nx,P.z))P.x=nx;else if(inLake2(P.x,nz))P.z=nz;return}if(P.mode==='in'){const[a,b,c,d]=bounds(),qx=clamp(nx,a,b),qz=clamp(nz,c,d);const BK=P.loc==='abroad'?abrBlocked:P.loc==='airport'?airBlocked:P.loc==='home'?homeBlocked:P.loc==='spa'?spaBlocked:(ZONES[P.loc]?zbk27:null);if(BK&&BK(qx,qz)&&!BK(P.x,P.z)){if(!BK(qx,P.z))P.x=qx;else if(!BK(P.x,qz))P.z=qz;return}P.x=qx;P.z=qz;return}
 if(!blockedRaw(nx,nz,.35)){P.x=nx;P.z=nz}else if(!blockedRaw(nx,P.z,.35))P.x=nx;else if(!blockedRaw(P.x,nz,.35))P.z=nz}
 function goTo(x,z,pend=null){if(P.lock)return;if(WM){P.path=inLake2(x,z)?[[x,z]]:[];return}P.pend=pend;if(P.mode==='in'){const[a,b,c,d]=bounds();P.path=[[clamp(x,a,b),clamp(z,c,d)]];return}P.path=astar(P.x,P.z,x,z)}
 async function perform(pose,ms,spot,back){P.path=[];P.pend=null;P.lock=true;const sv=[P.x,P.z,P.ry];if(spot){P.x=spot[0];P.z=spot[1];if(spot[2]!=null)P.ry=spot[2];P.y=spot[3]||0}P.h.pose=pose;
@@ -5681,7 +5876,7 @@ function frame(){requestAnimationFrame(frame);try{step(Math.min(.05,clock.getDel
 let olT=0,titleOn=true;function step(dt){titleOn=!$('title').hidden;
 if(S&&$('title').hidden){if(!busy()&&!deco.on&&!P.lock&&$('fade').className!=='on'){clk+=dt*2;if(clk>=1){const n=Math.floor(clk);clk-=n;adv(n);checkFaint()}}
 updPlayer(dt);if(S.del&&P.mode==='out'){const L=LBY[S.del.to];if(Math.hypot(P.x-L.dx,P.z-L.dz)<2.2)completeDel()}
-const L=nearLoc();const a=$('act');if(deco.on||P.lock)a.hidden=true;else if(P.mode==='in'){a.hidden=!$('sheet').hidden;if(SEAT)setAct(SEAT.pose==='lie'||SEAT.pose==='sleep'?'Ngồi dậy':'Đứng dậy','up');else if(NEAR)setAct(NEAR.k[0],NEAR.k[1]);else setAct('Hành động','sparkle')}else if(L&&$('sheet').hidden){a.hidden=false;setAct(L.n,LM[L.id][0])}else a.hidden=true;if(WM&&$('sheet').hidden){a.hidden=false;setAct('Lên bờ','back')}
+const L=nearLoc();const a=$('act');if(deco.on||P.lock)a.hidden=true;else if(P.mode==='in'){a.hidden=!$('sheet').hidden;if(SEAT)setAct(SEAT.pose==='lie'||SEAT.pose==='sleep'?'Ngồi dậy':'Đứng dậy','up');else if(NEAR)setAct(NEAR.k[0],NEAR.k[1]);else if(typeof ZNEAR!=='undefined'&&ZNEAR)setAct(ZNEAR.label,ZNEAR.ic);else setAct('Hành động','sparkle')}else if(L&&$('sheet').hidden){a.hidden=false;setAct(L.n,LM[L.id][0])}else a.hidden=true;if(WM&&$('sheet').hidden){a.hidden=false;setAct('Lên bờ','back')}
 if(spinWheel&&INT.pottery.wheel)INT.pottery.wheel.rotation.y+=dt*14;
 hudT+=dt;if(hudT>.25){hudT=0;hud();$('qBd').hidden=!claimable()}}
 else if(prevH){animH(prevH,dt,false);if(!ptrs.size)prevH.g.rotation.y+=dt*.25}
@@ -5956,7 +6151,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.15.0';
+const APPV='1.16.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -7020,7 +7215,7 @@ const I={o:SPA_O.clone(),g:grp(),work:null,spot:null};INT.spa=I;scene.add(I.g);c
 box(S0,60,.1,60,'#6f8f5a',0,-.12,0);box(S0,22,.2,18,mat('#b98a5a',{map:TX.wood}),0,-.1,0,.02);for(let i=0;i<22;i++)box(S0,.04,.01,18,'#8a6a40',-10.5+i,.11,0);
 for(let i=0;i<26;i++){const a=i/26*6.28;ell(S0,'#8a8a84',1,.55,.9,-3+Math.cos(a)*5.2,.25,-3+Math.sin(a)*3.4)}const wa=add(S0,cyl(5,5,.1,48),glz('#9fd8e8',.85),-3,.3,-3);wa.scale.z=.66;
 for(let i=0;i<9;i++){const sm2=add(S0,sphS(.7+i%3*.2),mat('#ffffff',{transparent:true,opacity:.18,depthWrite:false}),-6+i*.8,1,-3+Math.sin(i)*1.5);sm2.userData.steam=i;abrAnimsTown.push(sm2)}
-const sa=grp();sa.position.set(7,0,-5);S0.add(sa);box(sa,5,3,4,mat('#c9a06b',{map:TX.wood}),0,0,0,.06);prism(sa,5.4,1.2,4.4,'#7a4a30',0,3,0);box(sa,1,2.2,.06,glz('#ffcf9a',.55),-1.2,.1,2.02);box(sa,1.6,.8,.06,glz('#ffcf9a',.55),1,1.2,2.02);const sn=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.5),signMat('Phòng xông hơi','#7a4a30','#ffffff'));sn.position.set(0,2.6,2.04);sa.add(sn);
+const sa=sauna27(S0);
 const cp=grp();cp.position.set(7,0,3);S0.add(cp);box(cp,3,.6,2.4,st,0,0,0,.1);box(cp,2.6,.05,2,glz('#7fc8e8',.9),0,.58,0,.05);
 for(let i=0;i<3;i++){const l=grp();l.position.set(-6+i*3,0,6);S0.add(l);box(l,.8,.35,2,mat('#f6f1e8',{roughness:.6}),0,.35,0,.1);box(l,.8,.6,.12,mat('#f6f1e8',{roughness:.6}),0,.6,-.9,.06).rotation.x=-.4;for(const[x,z]of[[-.3,-.8],[.3,-.8],[-.3,.8],[.3,.8]])add(l,cyl(.04,.04,.35,6),wd,x,.17,z)}
 for(let i=0;i<40;i++){const a=i/40;add(S0,cyl(.1,.1,3,8),soft('#8fa86a'),-11+a*22,1.5,-9);if(i%2)add(S0,cyl(.1,.1,3,8),soft('#8fa86a'),11,1.5,-9+a*18)}for(let i=0;i<6;i++)sTree(S0,-14+i*5.6,-12,'pine',1.3);for(const[x,z]of[[-10,7],[10,7],[-10,-8]]){const l=grp();l.position.set(x,0,z);S0.add(l);box(l,.6,.3,.6,'#a8a49a',0,0,0,.05);add(l,cyl(.12,.14,.7,8),soft('#a8a49a'),0,.6,0);box(l,.7,.6,.7,soft('#b8b4aa'),0,1,0,.08);box(l,.4,.3,.05,emi('#ffd27a'),0,1.15,.36)}
@@ -7542,7 +7737,7 @@ let FBLK=[];
 function buildFBLK(){FBLK=[];if(!S||!INT.home)return;const o=INT.home.o;for(const it of S.home.items){const F=FURN[it.id];if(!F||F.wall||F.flat)continue;const[x,z]=itemPos(it),fw=it.r%2?(F.d||1):F.w,fd=it.r%2?F.w:(F.d||1);FBLK.push([o.x+x,o.z+z,fw/2+.06,fd/2+.06])}}
 {const _dh=decorateHome;decorateHome=function(){_dh();try{buildFBLK()}catch(e){}}}
 {const _hb=homeBlocked;homeBlocked=function(x,z){if(_hb(x,z))return true;if(deco.on)return false;for(const[cx,cz,hw,hd]of FBLK)if(Math.abs(x-cx)<hw&&Math.abs(z-cz)<hd)return true;return false}}
-const roomBK=()=>P.loc==='abroad'?abrBlocked:P.loc==='airport'?airBlocked:P.loc==='home'?homeBlocked:P.loc==='spa'?spaBlocked:null;
+const roomBK=()=>P.loc==='abroad'?abrBlocked:P.loc==='airport'?airBlocked:P.loc==='home'?homeBlocked:P.loc==='spa'?spaBlocked:(ZONES[P.loc]?zbk27:null);
 function roomPath(tx,tz){const BK=roomBK();if(!BK)return null;const[a,b,c,d]=bounds();const st=P.loc==='abroad'?1:P.loc==='airport'?.6:.35;const W=Math.floor((b-a)/st)+1,H=Math.floor((d-c)/st)+1;if(W*H>40000)return null;
 const free=(i,j)=>{const x=a+i*st,z=c+j*st;return!BK(x,z)};const ci=x=>clamp(Math.round((x-a)/st),0,W-1),cj=z=>clamp(Math.round((z-c)/st),0,H-1);
 let si=ci(P.x),sj=cj(P.z),gi=ci(tx),gj=cj(tz);if(!free(gi,gj)){let best=null,bd=1e9;for(let r=1;r<12&&!best;r++)for(let di=-r;di<=r;di++)for(let dj=-r;dj<=r;dj++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;const i=gi+di,j=gj+dj;if(i<0||j<0||i>=W||j>=H||!free(i,j))continue;const dd=di*di+dj*dj;if(dd<bd){bd=dd;best=[i,j]}}if(!best)return null;[gi,gj]=best}
@@ -7820,6 +8015,362 @@ const dsPanel26=PANEL.datasafe;PANEL.datasafe=function(...a){const r=dsPanel26(.
 function noHandler26(){const sb=$('shB');if(!sb||sb._nh26)return;sb._nh26=1;sb.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-do]');if(!b||b.disabled)return;const a=b.dataset.do.split(':')[0];if(typeof DO[a]!=='function'){toast(tr('Chức năng này đang được bảo trì. Đã ghi lại để sửa.'));try{logErr('nohandler',{message:a})}catch(_){}}},true)}
 function updV26(dt){noHandler26();V26.auditT-=dt;if(V26.auditT<=0){V26.auditT=180;if(S&&$('title').hidden)audit26(false);if(S)repTick26()}}
 SAFEU.push(SAFE(updV26,'v26'));
+
+/* ================= v1.16 · places to live in: pagoda, traditional market, bar & club, spa 2.0, mini-games ================= */
+/* ---------- roofs: a real hip roof (four slopes and a ridge) instead of a squashed cone, with corner tips that sit on the eaves ---------- */
+function hipGeo(w,d,h){if(!THREE.BufferGeometry.prototype.computeBoundingBox||!THREE.BufferGeometry.prototype.computeVertexNormals)throw new Error('nogeo');const sw=d>w,W=sw?d:w,D=sw?w:d,e=(W-D)/2,A=[-W/2,0,-D/2],B=[W/2,0,-D/2],C=[W/2,0,D/2],Dd=[-W/2,0,D/2],R1=[-e,h,0],R2=[e,h,0];
+ const t=[Dd,C,R2,Dd,R2,R1,B,A,R1,B,R1,R2,A,Dd,R1,C,B,R2,A,B,C,A,C,Dd],g=new THREE.BufferGeometry();g.setAttribute&&g.setAttribute('position',new THREE.Float32BufferAttribute(t.flat(),3));g.computeVertexNormals&&g.computeVertexNormals();if(sw&&g.rotateY)g.rotateY(Math.PI/2);return g}
+const HG27={};const UP27=new THREE.Vector3(0,1,0);
+const hipRoof0=hipRoof;hipRoof=function(p,w,d,hh,c,x,y,z,up=.5){try{return hipRoof27(p,w,d,hh,c,x,y,z,up)}catch(e){return hipRoof0(p,w,d,hh,c,x,y,z,up)}};
+function hipRoof27(p,w,d,hh,c,x,y,z,up=.5){const k=[w,d,hh].join('_');const r=add(p,HG27[k]||(HG27[k]=hipGeo(w,d,hh)),soft(c),x,y,z);
+ const tipR=Math.max(.06,Math.min(w,d)*.035),tipL=Math.max(.25,up*.9);for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const t=add(p,coneS(tipR,tipL),soft(c),x+sx*w*.5,y+tipL*.28,z+sz*d*.5);if(t.quaternion){const dir=new THREE.Vector3(sx*.62,.78,sz*.62).normalize();t.quaternion.setFromUnitVectors(UP27,dir)}}return r}
+/* ---------- custom poses: prayer, meditation, soaking, dancing, massage, bartending, lying face-down ---------- */
+const POSE27={pray:null,medi:'sit',soak:'sit',dance:null,massage:null,mix:null,prone:'sleep',drink:null,kneel:'sit'};
+const animH27=animH;animH=function(h,dt,moving,spd=1){const p=h.pose;if(!(p in POSE27))return animH27(h,dt,moving,spd);h.pose=POSE27[p];animH27(h,dt,moving&&!h.pose,spd);h.pose=p;const t=h.look*6,A=h.arms,L=h.legs;
+ switch(p){case'pray':A[0].rotation.set(-1.05,0,.55);A[1].rotation.set(-1.05,0,-.55);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-1.25;h.head.rotation.set(.28,0,0);break;
+ case'kneel':A[0].rotation.set(-1.05,0,.55);A[1].rotation.set(-1.05,0,-.55);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-1.25;h.head.rotation.set(.3,0,0);L[0].rotation.x=L[1].rotation.x=-.2;h.b.position.y=-.5;break;
+ case'medi':L[0].rotation.set(-1.45,0,-.75);L[1].rotation.set(-1.45,0,.75);h.b.position.y=-.62+Math.sin(h.look*1.3)*.006;A[0].rotation.set(-.45,0,.25);A[1].rotation.set(-.45,0,-.25);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.75;h.head.rotation.set(.12,0,0);for(const e of h.eyes)e.scale.y=.12;break;
+ case'soak':A[0].rotation.set(-.15,0,-1.05);A[1].rotation.set(-.15,0,1.05);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.2;h.head.rotation.set(-.18,Math.sin(h.look*.5)*.3,0);if(Math.sin(h.look*.4)>.3)for(const e of h.eyes)e.scale.y=.12;break;
+ case'dance':{const b=(V27.beat||0),s=Math.sin(b*Math.PI),s2=Math.sin(b*Math.PI/2+h.look);h.b.position.y=Math.abs(s)*.09;h.b.rotation.y=s2*.35;A[0].rotation.set(-.4+s*.5,0,-.8-Math.abs(s2)*1.2);A[1].rotation.set(-.4-s*.5,0,.8+Math.abs(Math.cos(b*Math.PI/2))*1.2);A[0].userData.fa.rotation.x=-.9;A[1].userData.fa.rotation.x=-.9;L[0].rotation.x=Math.max(0,s)*-.5;L[1].rotation.x=Math.max(0,-s)*-.5;h.head.rotation.set(s*.12,s2*.2,0);break}
+ case'massage':{const q=Math.sin(t*2.2);h.b.rotation.x=.5;A[0].rotation.set(-1.25+q*.12,0,.2);A[1].rotation.set(-1.25-q*.12,0,-.2);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.25;h.head.rotation.set(.35,0,0);h.b.position.y=-.06+Math.abs(q)*.02;break}
+ case'mix':{const q=Math.sin(t*9);A[0].rotation.set(-1.9+q*.35,0,.35);A[1].rotation.set(-1.9+q*.35,0,-.35);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-1.3;h.head.rotation.set(-.05,0,0);break}
+ case'drink':{const q=(Math.sin(t*.9)+1)/2;A[1].rotation.set(-.9-q*.7,0,.3);A[1].userData.fa.rotation.x=-1.9;h.head.rotation.set(-q*.25,0,0);break}
+ case'prone':h.b.rotation.x=Math.PI/2;A[0].rotation.set(-2.9,0,-.25);A[1].rotation.set(-2.9,0,.25);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.4;h.head.rotation.set(0,.9,0);for(const e of h.eyes)e.scale.y=.12;break}};
+
+/* ---------- zones: separate places you walk around in (like the spa), each with its own gate in the city ---------- */
+const ZONES={};const V27={beat:0,genre:'pop',spots:{},npc:[],zn:null,lastMin:null,ovl:null,ao:false,drinks:0,drDay:0};
+function zoneDef(id,o){ZONES[id]=o;CWX.add(id)}
+const bounds27=bounds;bounds=function(){const Z=ZONES[P.loc];if(Z)return[Z.o.x-Z.hx,Z.o.x+Z.hx,Z.o.z-Z.hz,Z.o.z+Z.hz];return bounds27()};
+const exitInt27=exitInt;exitInt=function(silent){const Z=ZONES[P.loc];if(!Z)return exitInt27(silent);try{Z.leave&&Z.leave()}catch(e){}ovlClose27(true);standUp();const r=Z.ret||{mode:'out',loc:null,x:Z.gx,z:Z.gz,ry:Z.gry||0};sfx('door');P.mode=r.mode;P.loc=r.loc;P.x=r.x;P.z=r.z;P.ry=r.ry;P.y=0;P.path=[];if(P.h)P.h.pose=null;
+ if(r.mode==='out'){petsM.forEach(p=>{p.g.visible=true;p.g.position.set(P.x,0,P.z)});$('exit').hidden=true}else $('exit').hidden=false;Z.ret=null;updCam(0,true);if(!silent)closeSheet()};
+async function zoneIn(id,label,opts={}){const Z=ZONES[id];if(!Z||P.lock)return;closeSheet();standUp();const ret={mode:P.mode,loc:P.loc,x:P.x,z:P.z,ry:P.ry};
+ if(P.mode==='out'){ret.x=Z.gx;ret.z=Z.gz;ret.ry=Z.gry||0}await fadeSkip(opts.min||4,label);Z.ret=ret;Z.theme0=opts.theme||null;try{Z.enter&&Z.enter(opts)}catch(e){logErr('v27.enter',e)}
+ P.mode='in';P.loc=id;P.x=Z.o.x+Z.sx;P.z=Z.o.z+Z.sz;P.ry=Z.sry||0;P.y=0;P.path=[];petsM.forEach(p=>p.g.visible=false);if(overview)toggleOverview(false);yaw=Z.yaw||0;dist=Z.dist||13;elev=Z.elev||.55;updCam(0,true);$('exit').hidden=false;setTimeout(()=>{if(P.loc===id)openSheet(id)},650)}
+/* walls and props that stop you walking through them */
+const zbk27=(x,z)=>zBlock(P.loc,x,z);
+function zBlock(id,x,z){const Z=ZONES[id];if(!Z||!Z.rects)return false;const lx=x-Z.o.x,lz=z-Z.o.z;for(const r of Z.rects)if(Math.abs(lx-r[0])<r[2]&&Math.abs(lz-r[1])<r[3])return true;return false}
+/* ---------- hotspots: walk up to something and the action button tells you what you can do there ---------- */
+let ZNEAR=null;
+function spot27(loc,x,z,r,label,ic,fn,ok){(V27.spots[loc]??=[]).push({x,z,r,label,ic,fn,ok})}
+function updSpots27(){ZNEAR=null;if(P.mode!=='in'||SEAT||P.lock||NEAR)return;const L=V27.spots[P.loc];if(!L)return;const Z=ZONES[P.loc],o=Z?Z.o:P.loc==='spa'?SPA_O:null;if(!o)return;let best=null,bd=1e9;
+ for(const s of L){if(s.ok&&!s.ok())continue;const d=Math.hypot(P.x-o.x-s.x,P.z-o.z-s.z);if(d<s.r&&d<bd){bd=d;best=s}}ZNEAR=best}
+function hookAct27(){if(V27.ao)return;const a=$('act');if(!a||!a.onclick)return;V27.ao=true;const _o=a.onclick;a.onclick=()=>{if(V27.ovl)return;if(!SEAT&&!P.lock&&ZNEAR){const s=ZNEAR;ZNEAR=null;try{s.fn()}catch(e){logErr('v27.spot',e)}return}_o()}}
+/* seats that keep giving while you stay: soaking, sauna, meditation; leave whenever you like with the action button */
+function stay27(o){const L=ZONES[P.loc]?ZONES[P.loc].o:SPA_O;sitIn({x:L.x+o.x,z:L.z+o.z,y:o.y||0,ry:o.ry||0,pose:o.pose,out:o.out?[L.x+o.out[0],L.z+o.out[1]]:null,fx:o.fx,lim:o.lim||0,t0:S.min+S.day*1440,label:o.label,onEnd:o.onEnd});V27.lastMin=S.day*1440+S.min;if(o.cam){yaw=o.cam[0];dist=o.cam[1];elev=o.cam[2]}if(o.say)toast(o.say)}
+function updStay27(){if(!SEAT||!SEAT.fx||!S)return;const now=S.day*1440+S.min;if(V27.lastMin===null){V27.lastMin=now;return}const dm=now-V27.lastMin;if(dm<=0)return;V27.lastMin=now;const f=SEAT.fx;
+ S.energy=clamp(S.energy+(f.e||0)*dm/60,0,100);S.mood=clamp(S.mood+(f.m||0)*dm/60,0,100);if(f.fit)S.fit=Math.min(100,(S.fit||10)+f.fit*dm/60);if(f.sat)S.sat=clamp(S.sat+f.sat*dm/60,0,100);
+ if(SEAT.lim&&now-SEAT.t0>=SEAT.lim){const s=SEAT;standUp();if(s.onEnd)try{s.onEnd()}catch(e){}else toast(tr('Đã xong, thấy cơ thể nhẹ nhõm hẳn.'))}}
+/* ---------- full-screen activities (mini-games, chanting, prayer beads, bartending) share one overlay ---------- */
+function ovlOpen27(cls,html){ovlClose27(true);closeSheet();const d=document.createElement('div');d.id='ovl27';d.className=cls;d.innerHTML=`<button class="ox27" aria-label="${tr('Đóng')}">${ico('close')}</button>`+html;document.body.appendChild(d);V27.ovl={el:d,cls,stop:null};P.lock=true;d.querySelector('.ox27').onclick=()=>ovlClose27(false);return d}
+function ovlClose27(silent){const o=V27.ovl;if(!o)return;V27.ovl=null;try{o.stop&&o.stop(silent)}catch(e){}o.el.remove();P.lock=false;if(P.h&&!SEAT)P.h.pose=null}
+/* ---------- music: six club genres plus temple and market moods, all generated live ---------- */
+const GENRES={edm:['EDM / House',124],pop:['Pop',108],hiphop:['Hip-hop',90],jazz:['Jazz',118],bolero:['Bolero',88],lofi:['Lo-fi chill',76]};
+Object.assign(TH,{bar_edm:{bpm:124,root:57,sc:'min',gen:'edm',prog:[[0,3,7,10],[8,12,15,19],[3,7,10,14],[10,14,17,21]],mel:.5},bar_pop:{bpm:108,root:60,sc:'maj',gen:'pop',prog:[[0,4,7,11],[7,11,14,17],[9,12,16,19],[5,9,12,16]],mel:.7},
+ bar_hiphop:{bpm:90,root:55,sc:'min',gen:'hiphop',prog:[[0,3,7,10],[5,8,12,15],[3,7,10,14],[7,10,14,17]],mel:.35},bar_jazz:{bpm:118,root:62,sc:'dor',gen:'jazz',prog:[[2,5,9,12],[7,11,14,17],[0,4,7,11],[9,12,16,19]],mel:.6},
+ bar_bolero:{bpm:88,root:57,sc:'min',gen:'bolero',prog:[[0,3,7,12],[5,8,12,17],[7,11,14,19],[0,3,7,12]],mel:.75},bar_lofi:{bpm:76,root:60,sc:'maj',gen:'lofi',prog:[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]],mel:.45},
+ chua:{bpm:60,root:55,sc:'maj',gen:'chua',prog:[[0,7,12,16],[5,12,17,21],[0,7,12,16],[7,14,19,23]],mel:.25},cho:{bpm:92,root:62,sc:'maj',prog:[[0,4,7,12],[9,12,16,21],[5,9,12,17],[7,11,14,19]],inst:'tranh',drums:1,mel:.8,flute:1}});
+const schedBar27=schedBar;schedBar=function(T,t0){if(!T.gen)return schedBar27(T,t0);try{return genBar27(T,t0)}catch(e){logErr('v27.mus',e);return 60/T.bpm*4}};
+function genBar27(T,t0){const c=AU.ctx,bt=60/T.bpm,bar=bt*4,root=T.root,ch=T.prog[AU.bar%T.prog.length],out=c.createGain();out.gain.value=1;out.connect(AU.mus);const wet=c.createGain();wet.gain.value=T.gen==='chua'?.9:.35;out.connect(wet);wet.connect(AU.rev);setTimeout(()=>{try{out.disconnect()}catch(e){}},(bar+4)*1000);
+ const N=n=>mtof(root+n),sc=SCALE[T.sc];const mel=(r,dur,v=.045,o=12,fn=epiano)=>{AU.mel=clamp(AU.mel+ri(3)-1,0,sc.length-1);fn(N(o+sc[AU.mel]),t0+r*bt,dur,v,out)};
+ switch(T.gen){
+ case'edm':for(let b=0;b<4;b++){kick(t0+b*bt,out,.4);hat(t0+b*bt+bt/2,out,.05);osc('sawtooth',N(ch[0]-24),t0+b*bt+bt/2,bt*.45,.06,out,.005);if(b%2)snr(t0+b*bt,out,.08)}pad(ch.map(n=>N(n-12)),t0,bar,.035,out,2400);if(AU.bar%2)for(let s=0;s<8;s++)if(Math.random()<.6)pluck(N(ch[s%4]),t0+s*bt/2,bt*.4,.04,out);break;
+ case'pop':for(let b=0;b<4;b++){if(b===0||b===2)kick(t0+b*bt,out,.34);if(b===2)kick(t0+b*bt+bt/2,out,.22);if(b%2)snr(t0+b*bt,out,.08);hat(t0+b*bt,out,.03);hat(t0+b*bt+bt/2,out,.03);ch.forEach((n,i)=>epiano(N(n-12),t0+b*bt+i*.01,bt*.9,.035,out))}osc('triangle',N(ch[0]-24),t0,bt*1.8,.11,out,.01);osc('triangle',N(ch[2]-24),t0+bt*2,bt*1.8,.09,out,.01);if(Math.random()<T.mel)for(const r of[0,.5,1,1.5,2.5,3])mel(r,bt*.5,.05);break;
+ case'hiphop':{const sw=bt*.58;kick(t0,out,.42);kick(t0+bt*1.5,out,.32);kick(t0+bt*2.75,out,.3);snr(t0+bt,out,.12);snr(t0+bt*3,out,.12);for(let s=0;s<8;s++)hat(t0+Math.floor(s/2)*bt+(s%2?sw:0),out,.03);osc('sine',N(ch[0]-24),t0,bt*1.4,.16,out,.01);osc('sine',N(ch[0]-24),t0+bt*1.5,bt*.9,.12,out,.01);pad(ch.map(n=>N(n-12)),t0,bar,.025,out,700);if(Math.random()<T.mel)for(const r of[0,1.5,2,3.25])mel(r,bt*.7,.04);break}
+ case'jazz':{const sw=bt*.66;for(let b=0;b<4;b++){hat(t0+b*bt,out,.03);if(b%2)hat(t0+b*bt+sw,out,.025);const bn=ch[[0,2,1,3][b]];osc('triangle',N(bn-24),t0+b*bt,bt*.9,.12,out,.01)}for(const r of[.66,1.66,2.66,3.66])if(Math.random()<.6)ch.forEach((n,i)=>epiano(N(n-12),t0+r*bt+i*.008,bt*.6,.028,out));if(Math.random()<T.mel)for(const r of[0,.66,1,1.66,2,2.66,3])if(Math.random()<.7)mel(r,bt*.6,.05);break}
+ case'bolero':{for(let b=0;b<4;b++){hat(t0+b*bt,out,.025);hat(t0+b*bt+bt/2,out,.02)}kick(t0,out,.25);kick(t0+bt*1.5,out,.18);kick(t0+bt*2,out,.22);osc('triangle',N(ch[0]-24),t0,bt*1.4,.12,out,.01);osc('triangle',N(ch[2]-24),t0+bt*1.5,bt*.45,.08,out,.01);osc('triangle',N(ch[0]-24),t0+bt*2,bt*1.8,.1,out,.01);
+  for(let s=0;s<12;s++)pluck(N(ch[[0,1,2,3,2,1][s%6]]-12),t0+s*bt/3,bt*.8,.035,out);if(Math.random()<T.mel)for(const r of[0,1,1.5,2,3])mel(r,bt*.95,.05,12,AU.bar%4<2?flute:epiano);break}
+ case'lofi':{kick(t0,out,.3);kick(t0+bt*2.5,out,.24);snr(t0+bt,out,.06);snr(t0+bt*3,out,.06);for(let s=0;s<8;s++)hat(t0+Math.floor(s/2)*bt+(s%2?bt*.6:0),out,.018);ch.forEach((n,i)=>epiano(N(n-12)*1.002,t0+i*.03,bar*.9,.03,out));noise(t0,bar,.006,out,'bandpass',3000,.5);if(Math.random()<T.mel)for(const r of[.5,1.5,2,3])mel(r,bt*.9,.035);break}
+ case'chua':{pad(ch.map(n=>N(n-12)),t0,bar*1.1,.03,out,500);pad([N(-24),N(-17)],t0,bar*1.1,.03,out,300);if(AU.bar%2===0)bell27(t0+.05,out,.09);if(Math.random()<T.mel)for(const r of[0,2])mel(r,bt*1.8,.03,12,flute);break}}
+ return bar}
+function bell27(t,out,v=.12){for(const[m,a,d]of[[1,1,4],[2.76,.5,2.4],[5.4,.25,1.4],[.5,.6,5]])osc('sine',110*m*1.5,t,d,v*a,out||AU.sfx,.004)}
+function woodblock27(t,out,v=.22){osc('sine',780,t,.09,v,out||AU.sfx,.001,560);noise(t,.03,v*.4,out||AU.sfx,'bandpass',1800,4)}
+const pickTheme27=pickTheme;pickTheme=function(){const Z=S&&ZONES[P.loc];if(Z&&AU.ctx&&$('title').hidden&&$('job').hidden)return Z.theme?Z.theme():pickTheme27();return pickTheme27()};
+
+/* ---------- people who live in these places ---------- */
+function npc27(zone,parent,x,z,ry,pose,look={},y=0){const h=human({...randLook(),...look});h.g.position.set(x,y,z);h.g.rotation.y=ry;parent.add(h.g);h.pose=pose;h.look=Math.random()*9;V27.npc.push({h,zone});return h}
+const ROBE27={shirt:'#f4f1ea',pants:'#f4f1ea',out:0,acc:0};const MONK27={shirt:'#9a6a3a',pants:'#9a6a3a',out:0,acc:0,hs:0};
+function updNpc27(dt){for(const n of V27.npc)if(n.zone===P.loc)animH(n.h,dt,false)}
+/* ---------- the spa, rebuilt around things you actually do: soak, sweat, get a herbal massage ---------- */
+const SPA27={roof:null,shi:null,shiT:0};
+function sauna27(S0){const sa=grp();sa.position.set(7,0,-5);S0.add(sa);const wd=mat('#c9a06b',{map:TX.wood}),dk=mat('#9a6f45',{map:TX.wood});
+ box(sa,5,3,.15,wd,0,0,-1.93,.04);for(const sx of[-1,1])box(sa,.15,3,4,wd,sx*2.43,0,0,.04);for(const sx of[-1,1])box(sa,1.55,3,.15,wd,sx*1.72,0,1.93,.04);box(sa,1.9,.75,.15,wd,0,2.25,1.93,.04);
+ box(sa,4.7,.08,3.7,dk,0,.02,0,.02);box(sa,4.6,.45,.7,dk,0,0,-1.45,.04);box(sa,4.6,.45,.6,dk,0,.45,-1.65,.04);for(let i=0;i<9;i++)box(sa,.05,.02,.7,'#7a5232',-2.1+i*.52,.46,-1.45);
+ const st=grp();st.position.set(-1.7,0,.9);sa.add(st);box(st,.7,.6,.6,mtl('#3a3a3e'),0,0,0,.05);for(let i=0;i<9;i++){const r=add(st,sphS(.11),mat('#6a5a50',{emissive:'#ff5a1f',emissiveIntensity:i%3?0:.5}),-.2+(i%3)*.2,.68+Math.floor(i/3)*.06,-.15+Math.floor(i/3)*.15);r.scale.y=.7}
+ add(sa,cyl(.16,.13,.28,12),dk,1.7,.14,1.1);add(sa,cyl(.02,.02,.5,6),dk,1.75,.45,1.1).rotation.z=.6;add(sa,cyl(.05,.05,.06,10),emi('#ffcf8a'),0,2.6,0);
+ const rf=grp();sa.add(rf);prism(rf,5.4,1.2,4.4,'#7a4a30',0,3,0);box(rf,5.2,.1,4.2,dk,0,2.95,0,.02);SPA27.roof=rf;
+ const sn=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.5),signMat('Phòng xông hơi','#7a4a30','#ffffff'));sn.position.set(0,2.62,2.02);sa.add(sn);
+ for(let i=0;i<5;i++){const m=add(sa,sphS(.35+i%2*.15),mat('#ffffff',{transparent:true,opacity:.12,depthWrite:false}),-1.7+Math.sin(i)*.3,1.1+i*.35,.9);m.castShadow=false;m.userData.ol=0;m.userData.steam=10+i;abrAnimsTown.push(m)}return sa}
+function spaExtra27(){const I=INT.spa;if(!I)return;const S0=I.g,wd=mat('#8a5a3a',{map:TX.wood}),lt=mat('#c9a06b',{map:TX.wood});
+ add(S0,cyl(4.6,4.6,.06,40),mat('#2f6f80',{roughness:.2}),-3,.05,-3).scale.z=.63;
+ /* herbal massage pavilion */
+ const mp=grp();mp.position.set(3.4,0,6.3);S0.add(mp);for(const[x,z]of[[-1.9,-1.3],[1.9,-1.3],[-1.9,1.3],[1.9,1.3]])add(mp,cyl(.08,.1,2.6,8),wd,x,1.3,z);hipRoof(mp,4.6,3.4,1.1,'#5a6a4a',0,2.6,0,.4);
+ for(const x of[-.95,.95]){box(mp,.8,.62,2,lt,x,0,0,.05);box(mp,.74,.1,1.95,mat('#f4efe2',{roughness:.7}),x,.62,0,.04);box(mp,.6,.06,.35,'#ffffff',x,.72,-.75,.03);add(mp,cyl(.13,.1,.08,14),mat('#b9874a'),x+.55,.68,.9);for(let k=0;k<4;k++)add(mp,sphS(.025),soft(['#6aa86a','#e8a33a','#c9453a','#8a5aa8'][k]),x+.5+k*.03,.73,.88)}
+ for(let i=0;i<4;i++){add(mp,cyl(.04,.04,.12,8),mat('#fbf6ea'),-1.6+i*1.05,.06,1.55);add(mp,sphS(.025),emi('#ffb347'),-1.6+i*1.05,.15,1.55)}box(mp,4,.02,.6,mat('#c99a6a'),0,2.2,-1.3).visible=false;
+ const cur=mat('#f2e6cc',{transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});for(const sx of[-1,1]){const c=add(mp,new THREE.PlaneGeometry(2.4,2.2),cur,sx*1.92,1.4,0);c.rotation.y=Math.PI/2;c.castShadow=false;c.userData.ol=0}
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.42),signMat('Massage thảo dược','#5a6a4a','#fff6e0'));sg.position.set(0,2.35,1.72);mp.add(sg);
+ /* herbal foot bath */
+ const fb=grp();fb.position.set(-9,0,2.6);S0.add(fb);box(fb,2,.45,.5,lt,0,0,-.5,.05);add(fb,cyl(.5,.42,.3,18),wd,0,.15,.25);add(fb,cyl(.44,.44,.04,18),mat('#8a6a3a',{transparent:true,opacity:.85}),0,.27,.25);for(let k=0;k<6;k++)add(fb,sphS(.04),soft(['#6aa86a','#e8a33a'][k%2]),-.25+k*.1,.3,.2+Math.sin(k)*.15);
+ /* ginger tea corner */
+ const tc=grp();tc.position.set(9,0,6.8);S0.add(tc);box(tc,1.2,.35,.8,wd,0,0,0,.05);for(const x of[-.85,.85])box(tc,.45,.08,.45,mat('#c9453a'),x,.04,0,.03);add(tc,sphS(.12),mat('#5a3a2a',{roughness:.3}),0,.45,0).scale.y=.8;for(const x of[-.3,.3])add(tc,cyl(.05,.04,.06,10),mat('#f4efe2'),x,.38,.15);
+ /* shishi-odoshi bamboo water clapper */
+ const so=grp();so.position.set(-8.3,0,-6.2);S0.add(so);for(const sx of[-1,1])add(so,cyl(.03,.03,.6,6),soft('#8fa86a'),sx*.12,.3,0);const arm=grp();arm.position.set(0,.5,0);so.add(arm);add(arm,cyl(.06,.06,1,8),soft('#a8c07a'),0,0,0).rotation.x=Math.PI/2.4;SPA27.shi=arm;add(so,cyl(.25,.22,.15,12),'#8a8a84',0,.07,.5);
+ /* wooden buckets, towel rack, blossom trees, stepping stones */
+ for(let i=0;i<5;i++)add(S0,cyl(.2,.17,.3,12),lt,-.4+(i%3)*.42,.15+Math.floor(i/3)*.3,-7.1);
+ const trk=grp();trk.position.set(9.6,0,-.6);S0.add(trk);for(const z of[-.6,.6])add(trk,cyl(.03,.03,1.3,6),wd,0,.65,z);add(trk,cyl(.03,.03,1.3,6),wd,0,1.25,0).rotation.x=Math.PI/2;for(let k=0;k<3;k++){const t=box(trk,.08,.6,.32,soft(['#ffffff','#e8d9c0','#ffffff'][k]),0,.65,-.4+k*.4,.03);t.castShadow=false}
+ for(const[x,z]of[[-9.6,-7.6],[9.7,-7.8],[-9.7,7.6]]){const t=grp();t.position.set(x,0,z);S0.add(t);add(t,cyl(.12,.16,1.6,8),wd,0,.8,0);for(let k=0;k<5;k++){const b=add(t,sphS(.55+k%2*.15),soft(['#f2b8c6','#f7cdd8','#e89aaf'][k%3]),Math.sin(k*1.7)*.45,1.8+Math.cos(k)*.25,Math.cos(k*1.3)*.45);b.castShadow=true}}
+ for(let i=0;i<7;i++){const s=add(S0,cyl(.32,.34,.06,10),'#9a968c',-1+i*.9,.03,1.6+Math.sin(i)*.25);s.scale.z=.75}
+ /* other guests */
+ for(const[x,z,ry]of[[-5.6,-2.6,Math.PI/2],[-1.4,-4.4,-Math.PI/2],[-3.2,-.9,Math.PI]])npc27('spa',S0,x,z,ry,'soak',{...ROBE27},-.45);
+ npc27('spa',S0,7.8,-6.45,0,'sit',{...ROBE27},.45);npc27('spa',S0,-6,6,Math.PI,'sleep',{...ROBE27},.45);
+ npc27('spa',S0,4.35+.75,6.3,-Math.PI/2,'massage',{shirt:'#5a6a4a',pants:'#3f4a3a',out:0});npc27('spa',S0,4.35,6.3,Math.PI,'prone',{...ROBE27},.7);
+ npc27('spa',S0,2.45-.75,6.3,Math.PI/2,'pray',{shirt:'#5a6a4a',pants:'#3f4a3a',out:0}).pose=null;npc27('spa',S0,9,7.55,Math.PI,'drink',{...ROBE27},.0);
+ /* hotspots */
+ const fee=(k,p)=>{if(S.money<p){toast(tr('Không đủ tiền.'));return false}S.money-=p;bump('spa');return true};
+ for(const[x,z]of[[-3,.6],[-7.6,-3],[1.6,-3],[-3,-6.4]])spot27('spa',x,z,1.6,'Ngâm mình suối nóng','pot',()=>{if(!fee('onsen',150000))return;const a=Math.atan2(z+3,x+3),px=-3+Math.cos(a)*3.1,pz=-3+Math.sin(a)*1.9;stay27({x:px,z:pz,y:-.45,ry:Math.atan2(-3-px,-3-pz)+Math.PI,pose:'soak',out:[x,z],fx:{e:15,m:12},lim:60,label:'onsen',say:tr('Nước khoáng 40°C ấm dần lên từng thớ cơ… (chạm Đứng dậy để lên bờ)')})});
+ spot27('spa',7,-2.2,1.5,'Vào phòng xông hơi','sun',()=>{if(!fee('sauna',200000))return;if(SPA27.roof)SPA27.roof.visible=false;stay27({x:6.2,z:-6.45,y:.45,ry:0,pose:'sit',out:[7,-2.2],cam:[0,4.2,.12],fx:{e:12,m:10,fit:1.2},lim:45,say:tr('Hơi nóng đá muối lan khắp người, mồ hôi rịn ra… (chạm Đứng dậy để ra ngoài)'),onEnd:()=>toast(tr('Xông hơi xong: +năng lượng, +vui, +thể lực'))})});
+ spot27('spa',3.4,4.4,1.6,'Massage thảo dược','hand',()=>{if(!fee('mass',350000))return;stay27({x:2.45,z:6.3,y:.68,ry:Math.PI,pose:'prone',out:[3.4,4.4],cam:[0,4.5,.32],fx:{e:22,m:16},lim:60,say:tr('Dầu thảo dược sả gừng ấm nóng, đôi tay kỹ thuật viên day ấn dọc lưng…'),onEnd:()=>toast(tr('Massage xong: cơ thể thư thái, +22 năng lượng'),1)});const m=npc27('spa',INT.spa.g,1.7,6.3,Math.PI/2,'massage',{shirt:'#5a6a4a',pants:'#3f4a3a',out:0});SPA27.ms=m},()=>!SEAT);
+ spot27('spa',7,1.2,1.4,'Ngâm hồ nước lạnh','rain',()=>{if(!fee('pool',120000))return;stay27({x:7,z:3,y:.05,ry:Math.PI,pose:'soak',out:[7,1.2],fx:{e:18,m:6},lim:20,say:tr('Nước lạnh 15°C làm tỉnh cả người!')})});
+ spot27('spa',-9,3.6,1.3,'Ngâm chân thảo mộc','leaf',()=>{if(!fee('foot',60000))return;stay27({x:-9,z:2.1,y:0,ry:0,pose:'sit',out:[-9,3.6],fx:{e:8,m:10},lim:30,say:tr('Nước gừng sả ấm, đôi chân như được hồi sinh.')})});
+ spot27('spa',9,5.6,1.3,'Uống trà gừng mật ong','cup',async()=>{if(!fee('tea',40000))return;await perform('drink',1800,null);feed(4,4,6);toast(tr('Trà gừng mật ong ấm bụng: +4 năng lượng, +6 vui'))});
+ for(const x of[-6,-3,0])spot27('spa',x,4.4,1.1,'Nằm thư giãn','bed',()=>stay27({x,z:6,y:.45,ry:Math.PI,pose:'sleep',out:[x,4.4],fx:{e:10,m:6},lim:90}),()=>x!==-6)}
+const buildSpa27=buildSpa;buildSpa=function(){buildSpa27();try{spaExtra27()}catch(e){logErr('v27.spa',e)}};
+const standUp27=standUp;standUp=function(){const s=SEAT;standUp27();if(s&&P.loc==='spa'){if(SPA27.roof)SPA27.roof.visible=true;if(SPA27.ms){const m=SPA27.ms;SPA27.ms=null;m.g.parent&&m.g.parent.remove(m.g);V27.npc=V27.npc.filter(n=>n.h!==m)}}};
+function updSpa27(dt){if(P.loc!=='spa'||!SPA27.shi)return;SPA27.shiT+=dt;const c=SPA27.shiT%6;SPA27.shi.rotation.x=c<5.6?-Math.min(c/5.6,1)*.5:-.5+(c-5.6)/.4*.5+(c>5.95?0:0);if(c>5.95&&!SPA27.clk){SPA27.clk=1;if(AU.ctx&&AU.on&&AU.ctx.state==='running')woodblock27(AU.ctx.currentTime,AU.sfx,.12)}if(c<1)SPA27.clk=0}
+
+/* ---------- Chùa Thiên An: a quiet pagoda for chanting, prayer beads, meditation and incense ---------- */
+const CHUA_O=new THREE.Vector3(-1500,0,0);
+function curvedRoof27(p,w,d,h,c,x,y,z,tier=1){for(let i=0;i<tier;i++){const s=1-i*.28;hipRoof(p,w*s,d*s,h*s,c,x,y+i*h*.95,z,.7*s);if(i<tier-1)box(p,w*s*.62,h*.6,d*s*.62,'#c9453a',x,y+h*s*.75+i*h*.95,z,.04)}
+ const rg=add(p,cyl(.08,.08,Math.max(.4,w-d)*.9+.4,8),soft('#e0a820'),x,y+h*tier*.95-h*.05*tier+.02,z);rg.rotation.z=Math.PI/2;for(const sx of[-1,1]){const dr=add(p,coneS(.16,.55),soft('#e0a820'),x+sx*(Math.max(.4,w-d)*.45+.2),y+h*tier*.95+.18,z);dr.rotation.z=-sx*.5}}
+function buddha27(p,x,y,z,s=1){const g=grp();g.position.set(x,y,z);g.scale.setScalar(s);p.add(g);const gold=mat('#d9a43a',{metalness:.55,roughness:.32,emissive:'#5a3a00',emissiveIntensity:.25});
+ for(let i=0;i<14;i++){const a=i/14*6.28,pt=add(g,sphS(.32),soft(i%2?'#f2b8c6':'#e89aaf'),Math.cos(a)*.9,.16,Math.sin(a)*.62);pt.scale.set(.9,.45,1.4);pt.rotation.y=-a}
+ add(g,cyl(.85,.95,.3,24),soft('#f2c8d2'),0,.15,0).scale.z=.7;const lp=add(g,sphS(.7),gold,0,.62,.02);lp.scale.set(1.15,.42,.8);add(g,cyl(.38,.52,.95,20),gold,0,1.15,0).scale.z=.72;
+ for(const sx of[-1,1]){const a=add(g,capS(.12,.55),gold,sx*.48,1.05,.12);a.rotation.z=sx*.35}add(g,sphS(.2),gold,0,.8,.38).scale.set(1.6,.6,1);
+ add(g,cyl(.13,.15,.18,12),gold,0,1.67,0);add(g,sphS(.3),gold,0,1.95,0).scale.set(.92,1.08,.95);add(g,sphS(.15),gold,0,2.27,0);for(const sx of[-1,1])add(g,capS(.05,.22),gold,sx*.29,1.9,0);
+ const hl=add(g,new THREE.CircleGeometry(.75,40),mat('#ffd27a',{emissive:'#ffb347',emissiveIntensity:.6,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false}),0,2.05,-.35);hl.castShadow=false;hl.userData.ol=0;
+ const hl2=add(g,new THREE.RingGeometry(.78,.86,48),mat('#ffd27a',{emissive:'#ffcf6a',emissiveIntensity:.9,side:THREE.DoubleSide}),0,2.05,-.34);hl2.castShadow=false;hl2.userData.ol=0;return g}
+function buildChua27(){const O=CHUA_O,g=grp();g.position.copy(O);scene.add(g);const red=mat('#a8322c'),wd=mat('#8a5a3a',{map:TX.wood}),stone=matT('#b9b2a4',TX.plaster),tile='#5a4a42';
+ box(g,90,.1,90,'#7f9a62',0,-.12,0);box(g,26,.12,40,stone,0,-.08,-4,.02);for(let i=0;i<14;i++)box(g,3.2,.02,1.2,'#cfc6b4',0,.05,16-i*2.2,.05);
+ /* three-entrance gate (tam quan) */
+ const gt=grp();gt.position.set(0,0,20.5);g.add(gt);for(const x of[-4.2,-1.6,1.6,4.2])add(gt,cyl(.22,.26,3.4,12),red,x,1.7,0);curvedRoof27(gt,3.8,1.6,.9,tile,0,3.4,0,2);for(const sx of[-1,1])curvedRoof27(gt,2.8,1.4,.7,tile,sx*2.9,2.7,0,1);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.55),signMat('Chùa Thiên An','#a8322c','#ffd27a'));sg.position.set(0,3,.25);gt.add(sg);
+ /* main hall (chánh điện), open at the front so you can see inside */
+ const hl=grp();hl.position.set(0,-.48,-14);g.add(hl);box(hl,17,.6,11,stone,0,0,0,.05);for(let i=0;i<4;i++)box(hl,5,.15,.4,stone,0,i*.15,5.7+i*.35);
+ box(hl,17,4.6,.3,mat('#e9dcc2',{map:TX.plaster}),0,.6,-5.3,.03);for(const sx of[-1,1])box(hl,.3,4.6,10.6,mat('#e9dcc2',{map:TX.plaster}),sx*8.35,.6,0,.03);
+ for(let i=0;i<6;i++)for(const z of[-2,3.5]){const x=-7+i*2.8;if(z<0&&Math.abs(x)<2)continue;add(hl,cyl(.2,.22,4.6,12),red,x,2.9,z);if(z>0)box(hl,.5,.35,.5,'#c9b48a',x,.6,z,.04)}
+ curvedRoof27(hl,19,13,2.3,tile,0,5.2,0,2);box(hl,18,.3,12,wd,0,5.05,0,.02);
+ box(hl,7,1.1,2.2,red,0,.6,-3.9,.06);box(hl,6,.15,1.6,mat('#e0a820',{metalness:.4,roughness:.35}),0,1.7,-3.9,.03);buddha27(hl,0,1.85,-4,1.15);
+ for(const sx of[-1,1]){add(hl,cyl(.05,.05,.5,8),mat('#f4efe2'),sx*1.5,2.1,-2.9);add(hl,sphS(.05),emi('#ffb347'),sx*1.5,2.4,-2.9);const v=add(hl,lth('vase27',[[0,0],[.12,0],[.18,.15],[.1,.35],[.14,.42],[0,.42]],16),soft('#e8d9c0'),sx*2.4,1.85,-3);for(let k=0;k<5;k++)add(hl,sphS(.08),soft(['#f2b8c6','#ffd27a','#ffffff'][k%3]),sx*2.4+Math.sin(k)*.12,2.32+k%2*.08,-3+Math.cos(k)*.1)}
+ for(let k=0;k<5;k++)add(hl,sphS(.11),soft(['#e8a33a','#c9453a','#f2c14e','#6aa86a','#e8a33a'][k]),-.4+k*.2,1.95,-3.1);add(hl,cyl(.25,.2,.25,14),mtl('#8a6a3a'),0,1.92,-2.75);for(let k=0;k<3;k++)add(hl,cyl(.01,.01,.4,4),'#8a3a2a',-.05+k*.05,2.2,-2.75);
+ const bell=grp();bell.position.set(-4.5,.6,-2.6);hl.add(bell);add(bell,cyl(.35,.3,.3,16),'#8a4a2a',0,.15,0);add(bell,sphS(.38),mtl('#b08a3a'),0,.55,0).scale.y=.7;const fish=grp();fish.position.set(4.5,.6,-2.6);hl.add(fish);add(fish,cyl(.35,.3,.3,16),'#8a4a2a',0,.15,0);add(fish,sphS(.4),mat('#a8322c',{roughness:.4}),0,.52,0).scale.set(1,.75,.9);
+ for(let r=0;r<2;r++)for(let i=0;i<5;i++){const c=add(hl,cyl(.34,.36,.14,16),soft(r?'#c9a040':'#e0a820'),-4+i*2,.67,1+r*1.8);c.scale.z=.9}
+ /* courtyard: incense urn, bodhi trees, bell tower, lotus ponds, Quan Âm statue */
+ const urn=grp();urn.position.set(0,0,4);g.add(urn);add(urn,cyl(.9,.75,.35,20),mtl('#6a5a3a'),0,.18,0);add(urn,lth('urn27',[[0,0],[.75,0],[1,.35],[1.05,.8],[.85,1.05],[.95,1.15],[0,1.15]],22),mtl('#7a6a42'),0,.35,0);for(const sx of[-1,1])add(urn,new THREE.TorusGeometry(.2,.05,8,16),mtl('#7a6a42'),sx*1,1.2,0).rotation.y=Math.PI/2;
+ V27.smoke=[];for(let i=0;i<8;i++){const m=add(urn,sphS(.18),mat('#e8e4dc',{transparent:true,opacity:.0,depthWrite:false}),0,1.6,0);m.castShadow=false;m.userData.ol=0;m.userData.t=i/8;V27.smoke.push(m)}
+ for(const sx of[-1,1]){const t=grp();t.position.set(sx*9,0,6);g.add(t);add(t,cyl(.45,.7,4.5,10),'#6b5440',0,2.25,0);for(let k=0;k<9;k++){const b=add(t,sphS(1.5+k%3*.4),soft(['#5f8a4a','#6f9a52','#4f7a3e'][k%3]),Math.sin(k*1.9)*2.1,4.6+Math.cos(k*1.3)*.9,Math.cos(k*1.4)*2.1);b.scale.y=.75}
+  const pd=grp();pd.position.set(sx*9,0,-3);g.add(pd);box(pd,6,.35,4,stone,0,0,0,.08);box(pd,5.4,.05,3.4,glz('#5f9fae',.9),0,.32,0,.04);for(let k=0;k<7;k++){const l=add(pd,cyl(.32,.32,.02,14),soft('#5f8a4a'),-2+k*.7,.37,Math.sin(k*2)*1.1);if(k%2){const f=add(pd,coneS(.14,.22),soft('#f2a7b8'),-2+k*.7,.5,Math.sin(k*2)*1.1);f.rotation.x=Math.PI}}}
+ const bt=grp();bt.position.set(-9,0,14);g.add(bt);for(const[x,z]of[[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]])add(bt,cyl(.16,.18,3.6,10),red,x,1.8,z);curvedRoof27(bt,3.6,3.6,1.1,tile,0,3.6,0,2);const bb=add(bt,lth('bell27',[[0,0],[.75,0],[.62,.25],[.55,1.1],[.3,1.4],[0,1.45]],20),mtl('#7a6a42'),0,1.7,0);bb.rotation.x=Math.PI;bb.position.y=3.2;
+ const qa=grp();qa.position.set(9,0,14);g.add(qa);box(qa,2.4,.6,2.4,stone,0,0,0,.08);for(let i=0;i<10;i++){const a=i/10*6.28,pt=add(qa,sphS(.4),soft('#f2c8d2'),Math.cos(a)*.75,.75,Math.sin(a)*.75);pt.scale.set(.7,.4,1.1);pt.rotation.y=-a}
+ const qb=add(qa,lth('qa27',[[0,0],[.5,0],[.45,1.4],[.3,2.2],[.22,2.5],[0,2.55]],20),soft('#fbf8f2'),0,.8,0);add(qa,sphS(.26),soft('#fbf8f2'),0,3.55,0);add(qa,new THREE.CircleGeometry(.5,32),mat('#ffe9b0',{emissive:'#ffd27a',emissiveIntensity:.5,side:THREE.DoubleSide}),0,3.6,-.3);
+ for(const[x,z]of[[-4,10],[4,10],[-4,-1],[4,-1]]){const l=grp();l.position.set(x,0,z);g.add(l);box(l,.6,.3,.6,stone,0,0,0,.05);add(l,cyl(.12,.14,.8,8),stone,0,.7,0);box(l,.75,.65,.75,soft('#b8b2a4'),0,1.1,0,.08);box(l,.4,.3,.05,emi('#ffd27a'),0,1.3,.39)}
+ for(let i=0;i<18;i++)sTree(g,-28+i*3.3,-26-(i%2)*3,'pine',1.4);for(let i=0;i<10;i++){sTree(g,-22-(i%2)*3,-18+i*4,'cypress',1.1);sTree(g,22+(i%2)*3,-18+i*4,'cypress',1.1)}
+ for(let i=0;i<5;i++){const h=add(g,sphS(1),soft('#6f8a7a'),-70+i*35,-6,-75);h.scale.set(30,28+i%2*10,20);h.castShadow=false}
+ /* monks and visitors */
+ npc27('chua',hl,-2,1,Math.PI,'kneel',{...MONK27},.67);npc27('chua',hl,2,1,Math.PI,'medi',{...MONK27},.67);npc27('chua',hl,0,2.8,Math.PI,'kneel',{},.67);npc27('chua',hl,0,-2.6,0,'pray',{...MONK27},.6);npc27('chua',g,-1.2,5.4,Math.PI,'pray',{});npc27('chua',g,-6,8,Math.PI/3,null,{...MONK27});npc27('chua',g,7.6,13.8,-Math.PI/2,'pray',{});
+ /* zone */
+ zoneDef('chua',{o:O,hx:13,hz:21,sx:0,sz:11,sry:Math.PI,gx:94,gz:-5.5,gry:-Math.PI/2,yaw:0,dist:9,elev:.6,theme:()=>'chua',
+  rects:[[-9,-3,3.1,2.1],[9,-3,3.1,2.1],[0,4,1.1,1.1],[-9,6,.8,.8],[9,6,.8,.8],[-9,14,1.6,1.6],[9,14,1.3,1.3],[0,-19.3,8.6,.4],[-8.4,-14,.4,5.6],[8.4,-14,.4,5.6],[0,-17.9,3.7,1.3],[-4.5,-16.6,.5,.5],[4.5,-16.6,.5,.5]]});
+ const C=(x,z,r,l,ic,fn,ok)=>spot27('chua',x,z,r,l,ic,fn,ok);
+ C(0,6.2,1.6,'Thắp hương','leaf',async()=>{await perform('pray',2600,[O.x,O.z+5.9,Math.PI]);V27.smokeT=4;feed(0,0,5);bump('pray');toast(tr('Nén hương thơm, một lời nguyện cầu bình an.'))});
+ C(-1.1,-11.2,1.1,'Tụng kinh','book',()=>{stay27({x:-2,z:-11.2,y:.2,ry:Math.PI,pose:'kneel',out:[-1.1,-10.2],cam:[0,5,.35]});chant27()});
+ C(1.1,-11.2,1.1,'Ngồi thiền','sun',()=>{stay27({x:2,z:-11.2,y:.2,ry:Math.PI,pose:'medi',out:[1.1,-10.2],cam:[0,5,.35]});medit27()});
+ C(-3.4,-9.6,1.3,'Lần chuỗi tràng hạt','heart',()=>{stay27({x:-4,z:-11.2,y:.2,ry:Math.PI,pose:'medi',out:[-3.6,-9.6],cam:[0,5,.35]});beads27()});
+ C(-9,12.2,1.6,'Thỉnh chuông','sparkle',async()=>{if(AU.ctx&&AU.on)bell27(AU.ctx.currentTime,AU.sfx,.25);await perform('pray',1600,null);feed(0,0,3);toast(tr('Tiếng chuông ngân xa, lòng lắng lại.'))});
+ C(3.6,-11.6,1.4,'Công đức','coin',()=>openSheet('chuaD'));
+ C(6.8,12.4,1.6,'Chiêm bái Quán Âm','heart',async()=>{await perform('pray',2200,null);feed(0,0,4);toast(tr('Bồ Tát Quán Thế Âm, mẹ hiền của chúng sinh.'))})}
+/* chanting: the Heart Sutra read in Sino-Vietnamese, kept in time by the wooden fish */
+const KINH27=['Nam mô Bổn Sư Thích Ca Mâu Ni Phật','Quán Tự Tại Bồ Tát, hành thâm Bát Nhã Ba La Mật Đa thời,','chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách.','Xá Lợi Tử, sắc bất dị không, không bất dị sắc,','sắc tức thị không, không tức thị sắc,','thọ, tưởng, hành, thức diệc phục như thị.',
+ 'Xá Lợi Tử, thị chư pháp không tướng,','bất sanh bất diệt, bất cấu bất tịnh, bất tăng bất giảm.','Thị cố không trung vô sắc, vô thọ tưởng hành thức,','vô nhãn nhĩ tỷ thiệt thân ý,','vô sắc thanh hương vị xúc pháp.','Vô khổ, tập, diệt, đạo, vô trí diệc vô đắc.',
+ 'Bồ Đề Tát Đỏa y Bát Nhã Ba La Mật Đa cố,','tâm vô quái ngại, vô quái ngại cố, vô hữu khủng bố,','viễn ly điên đảo mộng tưởng, cứu cánh Niết Bàn.','Yết đế, yết đế, ba la yết đế,','ba la tăng yết đế, bồ đề tát bà ha.','Nam mô Ma Ha Bát Nhã Ba La Mật Đa'];
+function chant27(){const d=ovlOpen27('chant27',`<div class="k27"><div class="kt27">${tr('Bát Nhã Ba La Mật Đa Tâm Kinh')}</div><div class="kl27"></div><div class="kp27"><i></i></div><p class="kh27">${tr('Chạm vào màn hình theo nhịp mõ để giữ tâm vững.')}</p></div>`);const ln=d.querySelector('.kl27'),bar=d.querySelector('.kp27 i');let i=0,beats=0,hit=0,ok=0,last=0;
+ const lines=KINH27.map(s=>`<p>${esc(s)}</p>`).join('');ln.innerHTML=lines;const ps=ln.querySelectorAll('p');const per=6;
+ const iv=setInterval(()=>{beats++;last=performance.now();if(AU.ctx&&AU.on&&AU.ctx.state==='running'){woodblock27(AU.ctx.currentTime,AU.sfx,.25);if(beats%per===0)bell27(AU.ctx.currentTime+.02,AU.sfx,.12)}d.classList.add('bt');setTimeout(()=>d.classList.remove('bt'),120);
+  if(beats%per===1){ps.forEach((p,k)=>p.classList.toggle('on',k===i));const cur=ps[i];if(cur)ln.scrollTop=cur.offsetTop-ln.clientHeight/2+cur.clientHeight/2;bar.style.width=`${(i+1)/ps.length*100}%`;i++;if(i>ps.length){finish()}}},700);
+ d.onpointerdown=e=>{if(e.target.closest('.ox27'))return;hit++;if(Math.abs(performance.now()-last)<220||Math.abs(performance.now()-last-700)<220)ok++};
+ function finish(){clearInterval(iv);const acc=hit?ok/hit:.6,m=Math.round(10+acc*8);feed(4,0,m);S.peace=S.day+1;bump('chant');ovlClose27(true);standUp();cheer(tr('Tụng kinh viên mãn'),`+${m} ${tr('vui')} · ${tr('an yên cả ngày')}`,1)}
+ V27.ovl.stop=s=>{clearInterval(iv)}}
+/* prayer beads: 108 taps, one mantra each */
+function beads27(){const d=ovlOpen27('beads27',`<div class="b27"><canvas width="600" height="600"></canvas><div class="bc27"><b>0</b>/108</div><p class="bm27">Nam mô A Di Đà Phật</p><p class="kh27">${tr('Chạm để lần từng hạt. Chậm rãi, hít thở theo mỗi hạt.')}</p></div>`);const cv=d.querySelector('canvas'),x=cv.getContext('2d'),cnt=d.querySelector('.bc27 b');let n=0,rot=0,anim=0;
+ function draw(){x.clearRect(0,0,600,600);const R=230;for(let i=0;i<108;i++){const a=(i/108)*Math.PI*2+rot-Math.PI/2,px=300+Math.cos(a)*R,py=300+Math.sin(a)*R,done=i<n;x.beginPath();x.arc(px,py,i===0?12:8.5,0,7);const g=x.createRadialGradient(px-3,py-3,1,px,py,10);g.addColorStop(0,done?'#f2d48a':'#c08a5a');g.addColorStop(1,done?'#b0802a':'#6a3e22');x.fillStyle=g;x.fill()}
+  x.strokeStyle='rgba(120,70,40,.35)';x.lineWidth=2;x.beginPath();x.arc(300,300,R,0,7);x.stroke();x.fillStyle='#a8322c';x.beginPath();x.moveTo(300,300+R+14);x.lineTo(292,300+R+44);x.lineTo(308,300+R+44);x.fill()}
+ draw();let raf;const loop=()=>{if(anim>0){anim-=.08;rot-=Math.PI*2/108*.08;draw()}raf=requestAnimationFrame(loop)};loop();
+ d.onpointerdown=e=>{if(e.target.closest('.ox27'))return;if(n>=108)return;n++;anim=1;cnt.textContent=n;if(AU.ctx&&AU.on&&AU.ctx.state==='running'){osc('sine',520+((n%9)*14),AU.ctx.currentTime,.12,.05,AU.sfx,.002);noise(AU.ctx.currentTime,.03,.06,AU.sfx,'bandpass',2600,5)}
+  if(n%27===0)feed(0,0,2);if(n===108){if(AU.ctx&&AU.on)bell27(AU.ctx.currentTime,AU.sfx,.2);setTimeout(()=>{feed(6,0,10);S.peace=S.day+1;bump('beads');ovlClose27(true);standUp();cheer(tr('Tròn một chuỗi 108 hạt'),tr('Tâm an, thân nhẹ'),1)},900)}};
+ V27.ovl.stop=()=>cancelAnimationFrame(raf)}
+/* meditation: follow the breath, in for four, hold, out for six */
+function medit27(){const d=ovlOpen27('medi27',`<div class="m27"><div class="mc27"><span></span></div><p class="mt27">${tr('Hít vào…')}</p><p class="kh27">${tr('Thả lỏng vai, theo dõi hơi thở. 6 nhịp thở.')}</p><div class="mn27">0/6</div></div>`);const c=d.querySelector('.mc27'),t=d.querySelector('.mt27'),nn=d.querySelector('.mn27');let k=0,tm=[];
+ const cyc=()=>{if(k>=6){feed(8,0,12);S.peace=S.day+1;bump('medi');ovlClose27(true);standUp();cheer(tr('Thiền định'),tr('Tâm tĩnh lặng · +12 vui, +8 năng lượng'),1);return}k++;nn.textContent=k+'/6';c.className='mc27 in';t.textContent=tr('Hít vào…');tm.push(setTimeout(()=>{c.className='mc27 hold';t.textContent=tr('Giữ hơi…')},4000));tm.push(setTimeout(()=>{c.className='mc27 out';t.textContent=tr('Thở ra…')},6000));tm.push(setTimeout(cyc,12000))};cyc();V27.ovl.stop=()=>tm.forEach(clearTimeout)}
+
+/* ---------- Chợ Quê: a traditional market with regional food stalls and carnival games ---------- */
+const CHO_O=new THREE.Vector3(-1500,0,400);
+const FOOD27={
+ bac:{n:'Ẩm thực miền Bắc',c:'#a8322c',items:[['pho','Phở bò Hà Nội',45000,[10,62,8],'Nước dùng trong, ngọt xương ống ninh 12 tiếng, thơm quế hồi.','#f4e6c8','#8a4a2a'],['buncha','Bún chả Hà Nội',40000,[8,55,8],'Chả nướng than hoa, nước mắm chua ngọt, rau sống.','#f6f1e6','#8a4a2a'],['banhcuon','Bánh cuốn Thanh Trì',30000,[6,40,6],'Lá bánh mỏng tang, chấm nước mắm cà cuống.','#f8f4ec','#c9a46a'],['chaca','Chả cá Lã Vọng',90000,[12,60,10],'Cá lăng nghệ thì là, ăn với bún và mắm tôm.','#e8b84a','#6aa86a']]},
+ trung:{n:'Ẩm thực miền Trung',c:'#c9733a',items:[['bunbo','Bún bò Huế',45000,[10,60,8],'Sả, mắm ruốc, sa tế cay nồng xứ Huế.','#d9603a','#f4e6c8'],['miquang','Mì Quảng',40000,[9,55,8],'Sợi mì vàng nghệ, ít nước, bánh tráng mè giòn.','#e8b84a','#c9453a'],['banhbeo','Bánh bèo – nậm – lọc',35000,[6,42,7],'Ba món bánh Huế trong một mẹt tre.','#f6f1e6','#e8743a'],['caolau','Cao lầu Hội An',40000,[9,55,8],'Sợi mì dai ngâm nước tro, xá xíu, rau Trà Quế.','#c99a5a','#6aa86a']]},
+ nam:{n:'Ẩm thực miền Nam',c:'#3e7d52',items:[['hutieu','Hủ tiếu Nam Vang',45000,[10,60,8],'Nước lèo trong, tôm mực, gan heo.','#f4e6c8','#e8743a'],['comtam','Cơm tấm sườn bì chả',45000,[12,65,8],'Sườn nướng mật ong, mỡ hành, nước mắm kẹo.','#f6f1e6','#b8562a'],['banhmi27','Bánh mì Sài Gòn',25000,[8,40,6],'Vỏ giòn ruột xốp, pa-tê, chả lụa, đồ chua.','#d99a4a','#6aa86a'],['che','Chè ba màu',20000,[4,18,10],'Đậu xanh, đậu đỏ, thạch lá dứa, nước cốt dừa.','#e8576b','#6aa86a']]},
+ nuoc:{n:'Nước giải khát',c:'#5b84a8',items:[['nuocmia','Nước mía tắc',15000,[6,8,6],'Mía ép tươi, thêm tắc thơm mát.','#c9d98a','#e8b84a'],['tratac','Trà tắc',10000,[4,4,5],'Chua chua ngọt ngọt giữa trưa nắng.','#e8a33a','#6aa86a'],['sinhto','Sinh tố bơ',30000,[6,18,7],'Bơ sáp Đắk Lắk xay với sữa đặc.','#9ac46a','#f6f1e6'],['caphe27','Cà phê sữa đá',20000,[10,4,6],'Phin nhôm, sữa đặc, đá viên.','#6a4a32','#f6f1e6']]}};
+function bowl27(p,x,y,z,c1,c2,s=1){const b=add(p,lth('bowl27',[[0,0],[.06,0],[.12,.05],[.14,.1],[0,.1]],14),soft('#f6f1e6'),x,y,z);b.scale.setScalar(s);const f=add(p,cyl(.12*s,.12*s,.02,14),soft(c1),x,y+.085*s,z);f.castShadow=false;add(p,sphS(.03*s),soft(c2),x+.04*s,y+.1*s,z)}
+function stall27(p,x,z,ry,reg,i){const R=FOOD27[reg],it=R.items[i],g=grp();g.position.set(x,0,z);g.rotation.y=ry;p.add(g);const wd=mat('#8a5a3a',{map:TX.wood});
+ box(g,2.2,.9,.9,wd,0,0,0,.05);box(g,2.3,.06,1,soft('#e9dcc2'),0,.9,0,.02);for(const[sx,sz]of[[-1.05,-.45],[1.05,-.45],[-1.05,1.6],[1.05,1.6]])add(g,cyl(.04,.04,2.3,6),wd,sx,1.15,sz);
+ const tp=add(g,new THREE.PlaneGeometry(2.6,2.6),mat(R.c,{side:THREE.DoubleSide,roughness:.9}),0,2.35,.6);tp.rotation.x=-Math.PI/2+.18;
+ add(g,cyl(.3,.28,.42,16),mtl('#9a9a9e'),-.6,1.12,-.1);for(let k=0;k<3;k++){const m=add(g,sphS(.18+k*.05),mat('#ffffff',{transparent:true,opacity:.14,depthWrite:false}),-.6+Math.sin(k)*.1,1.5+k*.22,-.1);m.castShadow=false;m.userData.ol=0;m.userData.steam=20+k;abrAnimsTown.push(m)}
+ for(let k=0;k<3;k++)bowl27(g,.1+k*.32,.93,.25,it[5],it[6],1.1);const sg=new THREE.Mesh(new THREE.PlaneGeometry(2,.36),signMat(it[1],R.c,'#fff6e0'));sg.position.set(0,1.75,1.62);g.add(sg);
+ for(const sx of[-.55,.55]){box(g,.62,.42,.62,soft(['#3f7fbf','#e8574a'][(i+(sx>0?1:0))%2]),sx,0,2.6,.05);for(const qx of[-.75,.75])box(g,.32,.3,.32,soft('#e8574a'),sx+qx*.6,0,2.6+(qx>0?.55:-.55),.04)}
+ return g}
+function buildCho27(){const O=CHO_O,g=grp();g.position.copy(O);scene.add(g);box(g,90,.1,90,'#8a9a6a',0,-.12,0);box(g,34,.1,40,matT('#b9a88a',TX.tile),0,-.07,0,.02);
+ /* old market hall */
+ const mh=grp();mh.position.set(0,0,-12);g.add(mh);for(let i=0;i<6;i++)for(const z of[-4.6,4.6])add(mh,cyl(.18,.2,4,10),mat('#6a5a4a'),-12.5+i*5,2,z);hipRoof(mh,28,11,2.6,'#8a4a3a',0,4,0,.6);box(mh,27,.25,10,mat('#7a5a40',{map:TX.wood}),0,3.85,0,.02);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(4.6,.8),signMat('Chợ Quê','#8a4a3a','#ffd27a'));sg.position.set(0,3.4,4.72);mh.add(sg);
+ const regs=['bac','trung','nam','nuoc'];regs.forEach((r,ri2)=>{const bx=-12+ri2*8;const hs=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.45),signMat(FOOD27[r].n,FOOD27[r].c,'#ffffff'));hs.position.set(bx,3.1,-12+4.75);g.add(hs);
+  for(let i=0;i<FOOD27[r].items.length;i++){const sx=bx+(i%2?2.2:-2.2),sz=i<2?-16:-10.5;stall27(g,sx-(i%2?0:0),sz,0,r,i)}});
+ /* outdoor produce sellers on mats, under umbrellas */
+ const PRODUCE=['#e8574a','#f2c14e','#6aa86a','#e8a33a','#9a5aa8','#c9453a'];for(let i=0;i<8;i++){const x=-13+i*3.7,z=4+(i%2)*3.2,u=grp();u.position.set(x,0,z);g.add(u);const mt=add(u,new THREE.PlaneGeometry(1.8,1.3),soft('#c9a46a'),0,.02,0);mt.rotation.x=-Math.PI/2;
+  for(let k=0;k<3;k++){add(u,cyl(.28,.22,.18,14),soft('#a8784a'),-.5+k*.5,.1,0);for(let q=0;q<5;q++)add(u,sphS(.07),soft(PRODUCE[(i+k)%6]),-.5+k*.5+Math.sin(q)*.12,.22+q%2*.05,Math.cos(q)*.1)}
+  add(u,cyl(.025,.025,2.2,6),'#6a6a6a',.9,1.1,-.6);const um=add(u,coneS(1.3,.5),soft(['#e8574a','#3f7fbf','#f2c14e','#6aa86a'][i%4]),.9,2.2,-.6);um.castShadow=true;
+  npc27('cho',u,0,-.75,0,'sit',{acc:i%2?5:0},-.25)}
+ /* carnival corner: balloon darts and shooting gallery */
+ const cv=grp();cv.position.set(11,0,13);g.add(cv);const bth=(x,col,t)=>{const b=grp();b.position.set(x,0,0);cv.add(b);box(b,3,1,1,soft(col),0,0,0,.06);for(const sx of[-1.4,1.4])add(b,cyl(.06,.06,2.8,8),'#ffffff',sx,1.4,0);box(b,3,.9,.2,soft('#2f3a3a'),0,2.2,-.4,.04);const s2=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.42),signMat(t,col,'#ffffff'));s2.position.set(0,3,.12);b.add(s2);
+  const st=add(b,coneS(2,.8),soft(col),0,3.5,0);st.scale.z=.5;return b};const b1=bth(-2.2,'#e8576b','Bắn bóng bay');for(let k=0;k<12;k++){const bl=add(b1,sphS(.17),soft(['#e8574a','#f2c14e','#3f7fbf','#6aa86a','#f59fc1'][k%5]),-1+(k%6)*.4,2.05+Math.floor(k/6)*.4,-.25);bl.scale.y=1.2}
+  const b2=bth(2.2,'#3f7fbf','Bắn súng trúng thưởng');for(let k=0;k<6;k++)add(b2,cyl(.08,.08,.22,10),soft(['#c0c0c0','#e8574a'][k%2]),-1+k*.4,2.35,-.25);
+  for(let k=0;k<4;k++){const pp=grp();pp.position.set(-3+k*2,0,2);cv.add(pp);plantPot27(pp,['senda','xuongrong','kimtien','bonsai'][k],1.2)}
+ /* fruit trees, bunting, lanterns, crowd */
+ for(let i=0;i<8;i++){sTree(g,-18,-18+i*5,i%2?'palm':null,1.1);sTree(g,18,-18+i*5,i%2?null:'palm',1.1)}
+ for(let i=0;i<24;i++){const f=add(g,coneS(.18,.32),soft(['#e8574a','#f2c14e','#3f7fbf','#6aa86a'][i%4]),-14+i*1.2,3.2-Math.sin(i/23*Math.PI)*.5,1.2);f.rotation.x=Math.PI;f.castShadow=false}
+ for(let i=0;i<10;i++){const l=add(g,sphS(.22),emi(['#ff5a3a','#ffb347'][i%2]),-13+i*3,2.6,-6.5);l.scale.y=1.25}
+ const looks=[{acc:5},{},{out:4},{acc:2},{},{out:3}];for(let i=0;i<10;i++){const st=FOOD27[regs[i%4]];const sx=-12+(i%4)*8+(i%2?2.2:-2.2),sz=(i<4?-16:-10.5)+2.6;npc27('cho',g,sx+.55*(i%2?1:-1),sz,Math.PI,'eat',looks[i%6],.0).pose='eat'}
+ for(let i=0;i<8;i++){const x=-12+(i%4)*8+(i%2?2.2:-2.2),z=(i<4?-16:-10.5)-.7;npc27('cho',g,x,z,0,'work',{apron:'#c56a45',acc:5})}
+ for(let i=0;i<6;i++)npc27('cho',g,-10+i*4,9+Math.sin(i)*2,ri(4)*1.5,null,looks[i%6]);
+ zoneDef('cho',{o:O,hx:16,hz:19,sx:0,sz:16,sry:Math.PI,gx:94,gz:3.3,gry:-Math.PI/2,yaw:0,dist:14,elev:.55,theme:()=>'cho',crowd:.5,
+  rects:[...[-16,-10.5].flatMap(z=>[-14.2,-9.8,-6.2,-1.8,1.8,6.2,9.8,14.2].map(x=>[x,z,1.15,.55]))]});
+ regs.forEach((r,ri2)=>{const bx=-12+ri2*8;FOOD27[r].items.forEach((it,i)=>{const sx=bx+(i%2?2.2:-2.2),sz=i<2?-16:-10.5;spot27('cho',sx,sz+1.6,1.2,it[1],'bowl',()=>eat27(r,i,sx,sz))})});
+ spot27('cho',8.8,14.6,1.6,'Bắn bóng bay','star',()=>openSheet('mgame','balloon'));spot27('cho',13.2,14.6,1.6,'Bắn súng trúng thưởng','star',()=>openSheet('mgame','shoot'))}
+async function eat27(r,i,sx,sz){const it=FOOD27[r].items[i];if(S.money<it[2])return toast(tr('Không đủ tiền.'));S.money-=it[2];const side=i%2?.55:-.55;stay27({x:sx+side,z:sz+2.6,y:0,ry:Math.PI,pose:'sit',out:[sx,sz+1.6]});await new Promise(r2=>setTimeout(r2,400));P.h.pose='eat';
+ await fadeSkip(20,`${tr('Đang thưởng thức')} ${tr(it[1])}…`);standUp();feed(it[3][0],it[3][1],it[3][2]);bump('food27');S.ate27=S.ate27||{};S.ate27[it[0]]=1;toast(`${tr(it[1])}: ${tr(it[4])}`,1);const n=Object.keys(S.ate27).length;if(n===8||n===16)cheer(tr('Tín đồ ẩm thực ba miền'),`${n} ${tr('món đã thử')}`,2)}
+/* little potted plants, won at the carnival or bought, to decorate your home */
+const PLANTS27={senda:['Chậu sen đá mini','#7fb48a'],xuongrong:['Xương rồng tai thỏ','#6f9a52'],kimtien:['Cây kim tiền mini','#3e7d52'],bonsai:['Bonsai tùng mini','#4f7a3e'],luckybamboo:['Trúc phát tài','#8fc06a']};
+function plantPot27(g,k,s=1){const q=grp();q.scale.setScalar(s);g.add(q);add(q,lth('pot27',[[0,0],[.09,0],[.12,.14],[.13,.16],[0,.16]],14),soft('#c9733a'),0,0,0);add(q,cyl(.11,.11,.02,14),soft('#6a4a32'),0,.15,0);const c=PLANTS27[k][1];
+ if(k==='senda')for(let i=0;i<7;i++){const l=add(q,coneS(.04,.09),soft(c),Math.cos(i)*.05,.2,Math.sin(i)*.05);l.rotation.set(Math.sin(i)*.6,0,Math.cos(i)*.6)}
+ else if(k==='xuongrong'){add(q,capS(.05,.12),soft(c),0,.27,0);for(const sx of[-1,1]){const e=add(q,capS(.035,.06),soft(c),sx*.06,.34,0);e.rotation.z=-sx*.5}add(q,sphS(.025),soft('#f59fc1'),0,.38,0)}
+ else if(k==='kimtien')for(let i=0;i<5;i++){const st=add(q,cyl(.006,.006,.28,4),soft(c),Math.cos(i*1.3)*.04,.3,Math.sin(i*1.3)*.04);st.rotation.set(Math.sin(i)*.3,0,Math.cos(i)*.3);for(let j=0;j<3;j++)add(q,sphS(.025),soft(c),Math.cos(i*1.3)*(.06+j*.02),.22+j*.08,Math.sin(i*1.3)*(.06+j*.02)).scale.set(1,.5,1.4)}
+ else if(k==='bonsai'){const t=add(q,cyl(.015,.025,.18,6),soft('#6b5440'),0,.24,0);t.rotation.z=.3;for(let i=0;i<3;i++)add(q,sphS(.07),soft(c),-.06+i*.06,.33+(i%2)*.04,0).scale.y=.6}
+ else{for(let i=0;i<3;i++){add(q,cyl(.008,.008,.3,5),soft(c),-.02+i*.02,.3,0);add(q,sphS(.02),soft(c),-.02+i*.02,.46,.01).scale.set(1,.4,2)}}return q}
+for(const[k,[n]]of Object.entries(PLANTS27))FURN['p27_'+k]={n,p:k==='bonsai'?650000:k==='kimtien'?320000:180000,c:1,cat:'Trang trí',w:1,d:1,b:g=>plantPot27(g,k,1.6)};
+/* carnival mini-games on a canvas: balloon darts and a moving-target gallery */
+const PRIZE27=[[34,'bonsai'],[26,'kimtien'],[18,'xuongrong'],[10,'senda']];
+function mgame27(kind){if(S.money<20000)return toast(tr('Không đủ tiền.'));S.money-=20000;const d=ovlOpen27('mg27',`<canvas></canvas><div class="mh27"><span class="ms27">0</span><span class="ma27"></span><span class="mt27b">30</span></div>`);const cv=d.querySelector('canvas'),x=cv.getContext('2d');
+ const W=cv.width=innerWidth*Math.min(2,devicePixelRatio||1),H=cv.height=innerHeight*Math.min(2,devicePixelRatio||1),k=W/innerWidth;let score=0,ammo=kind==='balloon'?20:25,time=30,objs=[],fx2=[],raf,last=performance.now(),spawn=0,done=false;
+ const ms=d.querySelector('.ms27'),ma=d.querySelector('.ma27'),mt=d.querySelector('.mt27b');const COLS=['#e8574a','#f2c14e','#3f7fbf','#6aa86a','#f59fc1','#9a5aa8'];
+ function add2(){if(kind==='balloon'){const gold=Math.random()<.08;objs.push({x:(.1+Math.random()*.8)*W,y:H+40*k,r:(gold?26:32)*k,vy:-(60+Math.random()*70)*k*(gold?1.6:1),ph:Math.random()*6,c:gold?'#ffd700':COLS[ri(6)],v:gold?5:1})}
+  else{const row=ri(3),dir=row%2?-1:1;objs.push({x:dir>0?-40*k:W+40*k,y:H*(.3+row*.17),r:26*k,vx:dir*(110+row*50)*k,c:row===1?'#e8574a':'#c0c0c0',v:row===1?3:row===2?2:1,duck:row!==1})}}
+ function draw(){x.clearRect(0,0,W,H);const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,kind==='balloon'?'#bfe3f2':'#2f3a3a');gr.addColorStop(1,kind==='balloon'?'#f6efe2':'#4a3a2a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  if(kind==='shoot'){x.fillStyle='#6a4a32';for(let i=0;i<3;i++)x.fillRect(0,H*(.3+i*.17)+30*k,W,8*k)}
+  for(const o of objs){x.save();x.translate(o.x,o.y);if(kind==='balloon'){x.strokeStyle='rgba(80,80,80,.5)';x.lineWidth=1.5*k;x.beginPath();x.moveTo(0,o.r*1.15);x.quadraticCurveTo(8*k,o.r*1.8,0,o.r*2.6);x.stroke();x.fillStyle=o.c;x.beginPath();x.ellipse(0,0,o.r*.85,o.r*1.05,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(-o.r*.3,-o.r*.35,o.r*.18,o.r*.28,-.5,0,7);x.fill()}
+   else if(o.duck){x.fillStyle=o.c;x.beginPath();x.ellipse(0,0,o.r,o.r*.65,0,0,7);x.fill();x.beginPath();x.arc(o.r*.7*Math.sign(o.vx),-o.r*.55,o.r*.42,0,7);x.fill();x.fillStyle='#f2a23a';x.fillRect(o.r*1.05*Math.sign(o.vx)-(o.vx<0?o.r*.3:0),-o.r*.6,o.r*.3,o.r*.15);x.fillStyle='#fff';x.beginPath();x.arc(0,0,o.r*.35,0,7);x.fill();x.fillStyle='#e8574a';x.beginPath();x.arc(0,0,o.r*.17,0,7);x.fill()}
+   else{x.fillStyle=o.c;x.fillRect(-o.r*.6,-o.r,o.r*1.2,o.r*2);x.fillStyle='#fff';x.fillRect(-o.r*.6,-o.r*.2,o.r*1.2,o.r*.4)}x.restore()}
+  for(const f of fx2){x.globalAlpha=Math.max(0,f.t);x.fillStyle=f.c;for(let i=0;i<8;i++){const a=i/8*6.28;x.beginPath();x.arc(f.x+Math.cos(a)*(1-f.t)*50*k,f.y+Math.sin(a)*(1-f.t)*50*k,5*k*f.t,0,7);x.fill()}if(f.txt){x.font=`bold ${22*k}px sans-serif`;x.textAlign='center';x.fillText(f.txt,f.x,f.y-(1-f.t)*40*k)}x.globalAlpha=1}}
+ function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!done){time-=dt;spawn-=dt;if(spawn<=0){add2();spawn=kind==='balloon'?.45:.7}
+   for(const o of objs){if(kind==='balloon'){o.y+=o.vy*dt;o.ph+=dt*2;o.x+=Math.sin(o.ph)*20*k*dt}else o.x+=o.vx*dt}objs=objs.filter(o=>o.y>-80*k&&o.x>-80*k&&o.x<W+80*k&&!o.dead);
+   mt.textContent=Math.max(0,Math.ceil(time));ma.textContent=(kind==='balloon'?'🎯 ':'• ')+ammo;if(time<=0||ammo<=0)end()}for(const f of fx2)f.t-=dt*1.6;fx2=fx2.filter(f=>f.t>0);draw();raf=requestAnimationFrame(step)}
+ cv.onpointerdown=e=>{if(done||ammo<=0)return;ammo--;const px=e.clientX*k,py=e.clientY*k;if(AU.ctx&&AU.on&&AU.ctx.state==='running')noise(AU.ctx.currentTime,.06,.12,AU.sfx,'highpass',1800,.7);let hitO=null;for(const o of objs){if(Math.hypot(o.x-px,o.y-py)<o.r*1.1){hitO=o;break}}
+  if(hitO){hitO.dead=true;score+=hitO.v;fx2.push({x:hitO.x,y:hitO.y,t:1,c:hitO.c,txt:'+'+hitO.v});ms.textContent=score;if(AU.ctx&&AU.on&&AU.ctx.state==='running'){noise(AU.ctx.currentTime,.12,.25,AU.sfx,'bandpass',900,1);osc('square',700+hitO.v*80,AU.ctx.currentTime,.08,.04,AU.sfx,.002)}}else fx2.push({x:px,y:py,t:.6,c:'#888'})};
+ function end(){if(done)return;done=true;const pr=PRIZE27.find(p=>score>=p[0]);setTimeout(()=>{ovlClose27(true);if(pr){addInv(S.finv,'p27_'+pr[1],1);bump('prize27');cheer(tr('Trúng thưởng!'),`${tr(PLANTS27[pr[1]][0])} · ${tr('đã cất vào kho nội thất, về nhà bấm Trang trí để đặt')}`,2)}else toast(`${score} ${tr('điểm. Cần 10 điểm để có quà, thử lại nhé!')}`);feed(-2,0,5)},700)}
+ raf=requestAnimationFrame(step);V27.ovl.stop=()=>cancelAnimationFrame(raf)}
+
+/* ---------- Bar & club Ánh Trăng: drinks, a dance floor with your choice of music, and a bartender shift ---------- */
+const BAR_O=new THREE.Vector3(-1500,0,800);
+const DRINKS27=[['bia','Bia thủ công',60000,1,[0,0,6],'Bia lúa mạch ủ lạnh, bọt mịn.'],['mojito','Mojito',120000,1,[0,0,9],'Rum trắng, chanh, bạc hà, soda.'],['margarita','Margarita',130000,1,[0,0,9],'Tequila, triple sec, viền muối.'],['vang','Rượu vang đỏ',150000,1,[0,0,8],'Một ly vang Cabernet thơm mùi quả mọng.'],['oldf','Old Fashioned',180000,1,[0,0,10],'Whisky, đường, bitters, vỏ cam.'],['cosmo','Cosmopolitan',140000,1,[0,0,9],'Vodka, nam việt quất, chanh.'],
+ ['mocktail','Mocktail chanh dây',70000,0,[3,2,7],'Chanh dây, đường, soda, không cồn.'],['tradao','Trà đào cam sả',55000,0,[4,2,6],'Trà đen, đào ngâm, cam, sả.'],['soda','Soda việt quất',50000,0,[2,1,5],'Mát lạnh, không cồn.']];
+const LOCAL27={jp:['Sake nóng','Shochu'],kr:['Soju','Makgeolli'],cn:['Rượu Mao Đài','Trà sữa'],th:['Bia Singha','Trà Thái'],sg:['Singapore Sling','Bia Tiger'],fr:['Vang Bordeaux','Champagne'],uk:['Gin & Tonic','Bia đen Ale'],de:['Bia lúa mì Đức','Rượu vang trắng Riesling'],it:['Aperol Spritz','Negroni'],us:['Whiskey Bourbon','Cocktail Manhattan'],au:['Vang Shiraz','Bia lạnh'],br:['Caipirinha','Bia Brahma']};
+const REC27=[['Mojito',['Rum','Chanh','Đường','Bạc hà','Soda'],'Khuấy'],['Margarita',['Tequila','Triple sec','Chanh'],'Lắc'],['Cosmopolitan',['Vodka','Triple sec','Việt quất','Chanh'],'Lắc'],['Old Fashioned',['Whisky','Đường','Bitters'],'Khuấy'],['Gin Tonic',['Gin','Tonic','Chanh'],'Khuấy'],['Cuba Libre',['Rum','Cola','Chanh'],'Khuấy'],['Mocktail chanh dây',['Chanh dây','Đường','Soda'],'Lắc']];
+const ING27=['Rum','Tequila','Vodka','Gin','Whisky','Triple sec','Chanh','Đường','Bạc hà','Soda','Tonic','Cola','Việt quất','Bitters','Chanh dây'];
+const BAR27={tiles:[],spots:[],ball:null,cones:[]};
+function buildBar27(){const O=BAR_O,g=grp();g.position.copy(O);scene.add(g);const dk=mat('#2a2630',{roughness:.6}),wall=mat('#3a3442',{roughness:.8}),wd=mat('#5a3a2a',{map:TX.wood});
+ box(g,60,.1,60,'#1e1c22',0,-.12,0);box(g,24,.1,18,mat('#2e2a34',{roughness:.5}),0,-.07,0,.02);box(g,24,4.2,.3,wall,0,0,-9,.03);for(const sx of[-1,1])box(g,.3,4.2,18,wall,sx*12,0,0,.03);for(const sx of[-1,1])box(g,9,4.2,.3,wall,sx*7.5,0,9,.03);
+ /* bar counter with glowing bottle shelves */
+ box(g,9,1.1,1,wd,-4,0,-6.2,.08);box(g,9.2,.08,1.15,mat('#1a1a1e',{roughness:.15,metalness:.3}),-4,1.1,-6.2,.03);const led=add(g,new THREE.BoxGeometry(9,.05,.05),emi('#ff4fa0'),-4,.15,-5.68);led.castShadow=false;
+ for(let r=0;r<3;r++){box(g,9,.06,.35,mat('#4a3a30'),-4,1.6+r*.7,-8.7,.02);const gl=add(g,new THREE.BoxGeometry(9,.04,.04),emi(['#5ac8ff','#ff9a3a','#b07aff'][r]),-4,1.58+r*.7,-8.55);gl.castShadow=false;for(let i=0;i<16;i++)add(g,cyl(.05,.06,.32+(i%3)*.06,8),mat(['#3a8a4a','#a8322c','#d9a43a','#e8e4dc','#5a3a8a','#c9733a'][(i+r)%6],{transparent:true,opacity:.85,roughness:.1}),-8.1+i*.55,1.8+r*.7,-8.65)}
+ for(let i=0;i<6;i++){add(g,cyl(.22,.22,.06,14),mat('#c9453a'),-7.5+i*1.4,.78,-5.2);add(g,cyl(.04,.05,.76,6),mtl('#9a9a9e'),-7.5+i*1.4,.38,-5.2)}
+ /* booths */
+ for(const z of[-3,1.5]){box(g,3,.5,1.4,mat('#6a2a3a',{roughness:.7}),-10,0,z,.1);box(g,.3,1.1,1.4,mat('#6a2a3a',{roughness:.7}),-11.4,0,z,.08);box(g,1,.75,.9,wd,-8.6,0,z,.05);add(g,cyl(.04,.04,.1,8),emi('#ffd27a'),-8.6,.82,z)}
+ /* dance floor of LED tiles, DJ booth, disco ball and moving spotlights */
+ for(let i=0;i<7;i++)for(let j=0;j<5;j++){const t=add(g,new THREE.BoxGeometry(.98,.06,.98),mat('#222',{emissive:'#ff3fa0',emissiveIntensity:.0,roughness:.3}),3.5+i-3,.0,-1+j);t.castShadow=false;t.receiveShadow=true;t.userData.ol=0;t.userData.ij=[i,j];BAR27.tiles.push(t)}
+ const dj=grp();dj.position.set(6.5,0,-6.6);g.add(dj);box(dj,3.4,1.1,1,mat('#18181c'),0,0,0,.08);const dl=add(dj,new THREE.BoxGeometry(3.2,.05,.05),emi('#5ac8ff'),0,.95,.52);dl.castShadow=false;for(const sx of[-.9,.9])add(dj,cyl(.32,.32,.05,24),mat('#2a2a2e',{metalness:.5}),sx,1.13,0);box(dj,.8,.3,.5,mat('#333'),0,1.1,0,.03);
+ for(const sx of[-2.2,2.2])box(dj,.8,1.6,.7,mat('#111'),sx,0,0,.06);
+ const ball=add(g,sphS(.45),mat('#d9d9e0',{metalness:.9,roughness:.15,emissive:'#666',emissiveIntensity:.3}),3.5,3.7,1);BAR27.ball=ball;add(g,cyl(.01,.01,.5,4),'#888',3.5,4.15,1);
+ const CM=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.4,4,20,1,true),CM(['#ff4fa0','#5ac8ff','#ffd27a','#8a5aff'][i]));c.position.set(1+i*1.7,2,-3);c.userData.ol=0;c.raycast=()=>{};g.add(c);BAR27.cones.push(c)}
+ for(let i=0;i<8;i++){const n=add(g,new THREE.BoxGeometry(.05,.05,2.2),emi(['#ff4fa0','#5ac8ff'][i%2]),-11.8,1+i*.38,-4+i*1.1);n.castShadow=false}
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.7),signMat('Ánh Trăng Bar & Club','#1e1c22','#ff9ad0'));sg.position.set(-4,3.4,-8.82);g.add(sg);
+ /* people */
+ for(let i=0;i<7;i++)npc27('bar',g,1.2+(i%4)*1.5+Math.sin(i)*.3,-.6+Math.floor(i/4)*1.8+Math.cos(i)*.3,ri(6),'dance',{});
+ const bt=npc27('bar',g,-4,-7.2,0,'mix',{shirt:'#1e1c22',pants:'#1e1c22',out:0});BAR27.bt=bt;npc27('bar',dj,0,-.8,0,'work',{shirt:'#2a2a2e',acc:3});
+ for(const x of[-7.5,-4.7,-1.9])npc27('bar',g,x,-5.2,Math.PI,'drink',{},.36).pose='sit';npc27('bar',g,-10,-3,Math.PI/2,'drink',{},.1);npc27('bar',g,-10,1.5,Math.PI/2,'sit',{},.1);
+ zoneDef('bar',{o:O,hx:11.4,hz:8.4,sx:0,sz:7.4,sry:Math.PI,gx:93,gz:34,gry:-Math.PI/2,yaw:0,dist:13,elev:.6,theme:()=>'bar_'+V27.genre,crowd:.35,
+  rects:[[-4,-6.2,4.6,.6],[6.5,-6.6,2.1,.6],[-10,-3,1.6,.8],[-10,1.5,1.6,.8],[-8.6,-3,.55,.5],[-8.6,1.5,.55,.5],[-4,-8.4,4.6,.6]],enter:o=>{BAR27.local=o&&o.c||null}});
+ spot27('bar',-3.2,-4.3,1.6,'Gọi đồ uống','cup',()=>openSheet('bar'));spot27('bar',3.5,1,2.4,'Lên sàn nhảy','party',()=>dance27());spot27('bar',6.5,-5.2,1.3,'Chọn nhạc với DJ','vol',()=>openSheet('barMusic'));spot27('bar',-1,-7,1.2,'Làm bartender','briefcase',()=>openSheet('bartend'))}
+function dance27(){stay27({x:P.x-BAR_O.x,z:P.z-BAR_O.z,y:0,ry:P.ry,pose:'dance',fx:{e:-10,m:20},lim:60,say:tr('Nhạc lên! Chạm Đứng dậy khi muốn nghỉ.'),onEnd:()=>toast(tr('Nhảy mệt rồi, nghỉ chút nhé!'))})}
+function drink27(k){const d=DRINKS27.find(x=>x[0]===k)||null;let name,price,alc,fx,desc;if(d){[,name,price,alc,fx,desc]=d}else{name=k;price=160000;alc=!/Trà/i.test(k);fx=[0,0,9];desc='Đặc sản về đêm của xứ này.'}
+ if(alc&&isMinor())return toast(tr('Đồ uống có cồn chỉ dành cho người từ 18 tuổi.'));if(S.money<price)return toast(tr('Không đủ tiền.'));S.money-=price;closeSheet();
+ if(V27.drDay!==S.day){V27.drDay=S.day;V27.drinks=0}if(alc)V27.drinks++;perform('drink',2200,null).then(()=>{feed(fx[0],fx[1],fx[2]);toast(`${tr(name)}: ${tr(desc)}`);if(alc&&V27.drinks===3)toast(tr('Đã 3 ly rồi. Uống có chừng mực, không lái xe sau khi uống nhé!'),1);if(alc&&V27.drinks>=5){S.energy=Math.max(0,S.energy-15);toast(tr('Hơi chếnh choáng… nên gọi nước lọc và về nghỉ.'),1)}})}
+/* bartender shift: read the order, pick the ingredients in order, shake or stir, serve */
+function bartend27(){const ord=[];const pool=isMinor()?REC27.filter(r=>r[0].startsWith('Mocktail')):REC27;for(let i=0;i<5;i++)ord.push(pool[ri(pool.length)]);let n=0,pay=0,sel=[],t=22,iv;
+ const d=ovlOpen27('bt27',`<div class="bt27c"><div class="bth27"><b class="bo27"></b><span class="btt27"></span></div><div class="btr27"></div><div class="bts27"></div><div class="bti27">${(isMinor()?['Chanh dây','Đường','Soda','Chanh','Bạc hà','Việt quất']:ING27).map(x=>`<button data-i="${x}">${tr(x)}</button>`).join('')}</div><div class="btm27"><button data-m="Lắc">${tr('Lắc')}</button><button data-m="Khuấy">${tr('Khuấy')}</button><button class="clr">${tr('Làm lại')}</button></div><p class="kh27">${tr('Chọn nguyên liệu đúng thứ tự công thức, rồi lắc hoặc khuấy.')}</p></div>`);
+ const bo=d.querySelector('.bo27'),btt=d.querySelector('.btt27'),btr=d.querySelector('.btr27'),bts=d.querySelector('.bts27');
+ const show=()=>{const r=ord[n];bo.textContent=`${tr('Đơn')} ${n+1}/5: ${tr(r[0])}`;btr.innerHTML=`${tr('Công thức')}: ${r[1].map(tr).join(' → ')} · ${tr(r[2])}`;bts.textContent=sel.map(tr).join(' + ')||'…';btt.textContent=Math.ceil(t)+'s'};
+ const next=ok=>{const r=ord[n];if(ok){const tip=Math.round(t/22*40000/1000)*1000;pay+=60000+tip;toast(`${tr('Khách khen ngon!')} +${fmt(60000+tip)}`);if(AU.ctx&&AU.on)sfx('coin')}else toast(tr('Sai công thức, khách đổi món khác.'));n++;sel=[];t=22;if(n>=5)fin();else show()};
+ const fin=()=>{clearInterval(iv);S.money+=pay;S.revenue=(S.revenue||0);adv(60);feed(-8,0,6);bump('bartend');ovlClose27(true);if(P.h)P.h.pose=null;cheer(tr('Hết ca bartender'),`+${fmt(pay)}`,1)};
+ d.querySelectorAll('.bti27 button').forEach(b=>b.onclick=()=>{sel.push(b.dataset.i);sfx('click');show()});d.querySelector('.clr').onclick=()=>{sel=[];show()};
+ d.querySelectorAll('.btm27 [data-m]').forEach(b=>b.onclick=()=>{const r=ord[n],ok=sel.length===r[1].length&&sel.every((x,i)=>x===r[1][i])&&b.dataset.m===r[2];if(P.h)P.h.pose='mix';if(AU.ctx&&AU.on&&AU.ctx.state==='running')for(let i=0;i<6;i++)noise(AU.ctx.currentTime+i*.08,.06,.08,AU.sfx,'bandpass',b.dataset.m==='Lắc'?2600:900,2);setTimeout(()=>next(ok),500)});
+ iv=setInterval(()=>{t-=.25;if(t<=0)next(false);else btt.textContent=Math.ceil(t)+'s'},250);P.x=BAR_O.x-4;P.z=BAR_O.z-7.2;P.ry=0;if(P.h)P.h.pose='mix';if(BAR27.bt)BAR27.bt.g.visible=false;show();V27.ovl.stop=()=>{clearInterval(iv);if(BAR27.bt)BAR27.bt.g.visible=true;P.x=BAR_O.x-3.2;P.z=BAR_O.z-4.3}}
+const barOpen27=()=>{const h=hr();return h>=18||h<3};
+const light27=light;light=function(){light27();try{if(P.loc==='bar'){hemi.intensity*=.62;hemi.color.set('#c8b8ff');sun.intensity*=.3}else if(P.loc==='chua'||P.loc==='cho'){}}catch(e){}};
+function updBar27(dt){const T=TH['bar_'+V27.genre];V27.beat+=dt*(T?T.bpm:110)/60;if(P.loc!=='bar')return;const b=V27.beat,f=b%1;BAR27.tiles.forEach(t=>{const[i,j]=t.userData.ij,k=(i+j+Math.floor(b))%4;t.material.emissive.set(['#ff3fa0','#5ac8ff','#ffd27a','#8a5aff'][k]);t.material.emissiveIntensity=.25+.6*(1-f)*((i+j+Math.floor(b))%2)});
+ if(BAR27.ball)BAR27.ball.rotation.y+=dt*.8;BAR27.cones.forEach((c,i)=>{c.rotation.z=Math.sin(b*.5+i)*.5;c.rotation.x=Math.cos(b*.37+i*2)*.4;c.material.opacity=.1+.1*((Math.floor(b)+i)%2)})}
+/* ---------- the gates in the city ---------- */
+function gate27(x,z,ry,title,c1,c2,kind){const g=grp();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);const pc=kind==='chua'?'#a8322c':kind==='bar'?'#1e1c22':'#7a4a30';
+ for(const sx of[-1,1])add(g,cyl(.18,.22,3.4,10),mat(pc),sx*2.4,1.7,0);box(g,5.4,.3,.4,mat(pc),0,3.3,0,.06);
+ if(kind==='chua'){curvedRoof27(g,6,1.6,.8,'#5a4a42',0,3.5,0,2)}else if(kind==='cho'){hipRoof(g,6,1.6,.8,'#8a4a3a',0,3.5,0,.5)}else{const n=add(g,new THREE.BoxGeometry(5.6,.08,.08),emi('#ff4fa0'),0,3.55,.2);n.castShadow=false;const n2=add(g,new THREE.BoxGeometry(5.6,.08,.08),emi('#5ac8ff'),0,2.95,.2);n2.castShadow=false}
+ const sm=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.6),signMat(title,c1,c2));sm.position.set(0,2.9,.22);g.add(sm);const sm2=new THREE.Mesh(sm.geometry,sm.material);sm2.rotation.y=Math.PI;sm2.position.set(0,2.9,-.22);g.add(sm2);
+ for(const sx of[-1,1])add(g,sphS(.25),emi(kind==='bar'?'#ff9ad0':'#ff8a4a'),sx*2.4,2.6,.3).scale.y=1.2;return g}
+const NEWLOC27=[{id:'chua',n:'Chùa Thiên An',pt:1,dx:93.5,dz:-5.5},{id:'cho',n:'Chợ Quê ba miền',pt:1,dx:93.5,dz:3.3},{id:'bar',n:'Ánh Trăng Bar & Club',pt:1,dx:93,dz:34}];
+for(const L of NEWLOC27){if(!LBY[L.id]){LOC.push(L);LBY[L.id]=L}}
+Object.assign(LM,{chua:['leaf','#a8322c','Tụng kinh · chuỗi hạt · thiền · thắp hương'],cho:['bowl','#c9733a','Đặc sản ba miền · bắn bóng bay'],bar:['cup','#8a5aff','Đồ uống · sàn nhảy · bartender (18:00–3:00)'],chuaD:['coin','#a8322c','Gieo duyên lành'],mgame:['star','#e8576b','Trò chơi trúng thưởng'],barMusic:['vol','#8a5aff','Chọn thể loại nhạc'],bartend:['briefcase','#8a5aff','Ca làm 5 đơn · có tiền tip']});
+const buildSpaW27=buildSpa;buildSpa=function(){buildSpaW27();const steps=[()=>gate27(97,-5.5,-Math.PI/2,'Chùa Thiên An','#a8322c','#ffd27a','chua'),()=>gate27(97,3.3,-Math.PI/2,'Chợ Quê ba miền','#7a4a30','#ffe7b0','cho'),()=>gate27(96.5,34,-Math.PI/2,'Ánh Trăng Bar','#1e1c22','#ff9ad0','bar'),buildChua27,buildCho27,buildBar27];for(const f of steps)try{f()}catch(e){logErr('v27.build',e)}};
+/* ---------- panels ---------- */
+const walkSpot27=(loc,label)=>{const L=V27.spots[loc]||[],s=L.find(q=>q.label===label);if(!s)return;const Z=ZONES[loc],o=Z?Z.o:SPA_O;walkThen(o.x+s.x,o.z+s.z,()=>s.fn())};
+Object.assign(DO,{zin:id=>{const lab={chua:'Bước qua cổng tam quan…',cho:'Vào chợ quê, mùi thơm bay khắp nơi…',bar:'Nhạc đã lên, đèn màu nhấp nháy…'}[id];if(id==='bar'&&!barOpen27())return toast(tr('Bar mở cửa từ 18:00 đến 3:00 sáng.'));zoneIn(id,lab)},
+ zgo:a=>{const i=a.indexOf(',');walkSpot27(a.slice(0,i),a.slice(i+1))},mgPlay:k=>mgame27(k),drink27:k=>drink27(k),genre27:k=>{if(GENRES[k]){V27.genre=k;toast(`${tr('DJ chuyển nhạc')}: ${GENRES[k][0]}`)}},bartend27:()=>{closeSheet();bartend27()},dance27:()=>{closeSheet();walkThen(BAR_O.x+3.5,BAR_O.z+1,dance27)},
+ donate27:a=>{const v=+a;if(S.money<v)return toast(tr('Không đủ tiền.'));S.money-=v;feed(0,0,Math.min(12,3+v/100000));S.rep=Math.min(100,(S.rep||0)+v/500000);bump('donate');closeSheet();toast(tr('Công đức vô lượng. Một việc thiện nhỏ, lòng nhẹ nhõm.'),1)},
+ abrBar27:()=>{const c=S.w&&S.w.loc;zoneIn('bar',tr('Một quán bar địa phương về đêm…'),{c})}});
+Object.assign(AIC,{zin:'door',zgo:'chev',mgPlay:'star',drink27:'cup',genre27:'vol',bartend27:'briefcase',dance27:'party',donate27:'heart',abrBar27:'cup'});
+Object.assign(PANEL,{
+ chua:()=>{if(P.loc!=='chua')return['Chùa Thiên An',`<p class=m>${tr('Ngôi chùa cổ cuối phố, cổng tam quan, chánh điện thờ Phật, sân có lư hương, gác chuông và tượng Quán Âm. Nơi tìm lại sự an yên.')}</p>`+btn('Vào chùa','zin:chua',false,'Giữ im lặng, ăn mặc kín đáo','pri','leaf')];
+  return['Chùa Thiên An',`<p class=m>${tr('Đi tới từng nơi trong chùa, nút hành động sẽ gợi ý việc có thể làm.')}</p>`+sec('Tu tập',btn('Tụng kinh Bát Nhã','zgo:chua,Tụng kinh',false,'Theo nhịp mõ · +vui, an yên','','book')+btn('Lần chuỗi tràng hạt 108 hạt','zgo:chua,Lần chuỗi tràng hạt',false,'Mỗi hạt một câu niệm Phật','','heart')+btn('Ngồi thiền','zgo:chua,Ngồi thiền',false,'6 nhịp thở sâu','','sun'))+sec('Lễ Phật',btn('Thắp hương','zgo:chua,Thắp hương',false,'Tại lư hương giữa sân','','leaf')+btn('Thỉnh chuông','zgo:chua,Thỉnh chuông',false,'Gác chuông bên trái','','sparkle')+btn('Công đức','chuaDo',false,'Góp tiền tu bổ chùa','','coin'))]},
+ chuaD:()=>['Công đức',`<p class=m>${tr('Tùy tâm, không cần nhiều. Mỗi lần công đức tăng chút uy tín và niềm vui.')}</p>`+[50000,200000,500000,2000000].map(v=>btn(fmt(v),'donate27:'+v,S.money<v,'','','heart')).join('')],
+ cho:()=>{if(P.loc!=='cho')return['Chợ Quê ba miền',`<p class=m>${tr('Chợ truyền thống với các quầy đặc sản Bắc – Trung – Nam, nước mía, chè, và góc trò chơi trúng thưởng.')}</p>`+btn('Vào chợ','zin:cho',false,'Mở cửa cả ngày','pri','bowl')];
+  return['Chợ Quê ba miền',`<p class=m>${tr('Đi tới quầy để ngồi ăn tại chỗ, hoặc chọn món bên dưới để đi tới.')}</p>`+Object.values(FOOD27).map(R=>sec(R.n,R.items.map(it=>btn(`${it[1]} · ${fmt(it[2])}`,`zgo:cho,${it[1]}`,S.money<it[2],it[4],'','bowl')).join(''))).join('')+sec('Trò chơi trúng thưởng',btn('Bắn bóng bay','zgo:cho,Bắn bóng bay',false,'20.000 ₫ · thưởng cây cảnh mini','','star')+btn('Bắn súng trúng thưởng','zgo:cho,Bắn súng trúng thưởng',false,'20.000 ₫ · thưởng cây cảnh mini','','star'))]},
+ mgame:k=>{const t=k==='shoot'?'Bắn súng trúng thưởng':'Bắn bóng bay';return[t,`<p class=m>${tr(k==='shoot'?'25 viên đạn, 30 giây. Bia tròn 1 điểm, lon đỏ 3 điểm, hàng dưới 2 điểm.':'20 phi tiêu, 30 giây. Bóng thường 1 điểm, bóng vàng 5 điểm.')}</p>`+sec('Giải thưởng',PRIZE27.map(([s,p])=>`<div class="it"><div class="nm">${tr(PLANTS27[p][0])}<small>${tr('từ')} ${s} ${tr('điểm')}</small></div></div>`).join(''))+btn('Chơi · 20.000 ₫','mgPlay:'+(k||'balloon'),S.money<20000,'','pri','star')]},
+ bar:()=>{if(P.loc!=='bar')return['Ánh Trăng Bar & Club',`<p class=m>${tr('Quầy bar, sàn nhảy LED, DJ chơi nhạc theo yêu cầu. Mở cửa 18:00–3:00.')}</p>`+btn('Vào bar','zin:bar',!barOpen27(),barOpen27()?'Đang mở cửa':'Đang đóng cửa','pri','cup')];
+  const loc=BAR27.local,ds=[...DRINKS27.filter(d=>!d[3]||!isMinor()).map(d=>btn(`${d[1]} · ${fmt(d[2])}`,'drink27:'+d[0],S.money<d[2],d[5],'','cup')),...(loc&&LOCAL27[loc]&&!isMinor()?LOCAL27[loc].map(n=>btn(`${n} · ${fmt(160000)}`,'drink27:'+n,S.money<160000,'Đặc sản về đêm nơi đây','','cup')):[])].join('');
+  return['Ánh Trăng Bar & Club',(isMinor()?`<p class=m>${tr('Bạn chưa đủ 18 tuổi: chỉ phục vụ đồ uống không cồn.')}</p>`:'')+sec('Đồ uống',ds)+sec('Vui chơi',btn('Lên sàn nhảy','dance27',false,`${tr('Đang chơi')}: ${GENRES[V27.genre][0]}`,'','party')+btn('Chọn nhạc','barMusicO',false,'EDM, Pop, Hip-hop, Jazz, Bolero, Lo-fi','','vol')+btn('Làm bartender 1 ca','bartend27',false,'5 đơn · 60.000 ₫/ly + tip','','briefcase'))]},
+ barMusic:()=>['Chọn nhạc',`<div class="chips">${Object.entries(GENRES).map(([k,[n]])=>`<button class="${V27.genre===k?'on':''}" data-do="genre27:${k}">${n}</button>`).join('')}</div>`],
+ bartend:()=>['Làm bartender',`<p class=m>${tr('Đứng quầy một ca: 5 đơn, mỗi đơn 22 giây. Pha đúng công thức được 60.000 ₫ cộng tiền tip theo tốc độ.')}</p>`+btn('Bắt đầu ca','bartend27',false,'','pri','briefcase')]});
+DO.chuaDo=()=>openSheet('chuaD');DO.barMusicO=()=>openSheet('barMusic');AIC.chuaDo='coin';AIC.barMusicO='vol';
+const abrPanel27=PANEL.abroad;PANEL.abroad=function(...a){const r=abrPanel27(...a);try{const h=hr();if(r&&r[1]&&(h>=18||h<3))r[1]=sec('Về đêm',btn('Đi bar địa phương','abrBar27',false,'Đồ uống đặc trưng · sàn nhảy','','cup'))+r[1]}catch(e){}return r};
+/* ---------- per-frame upkeep ---------- */
+function updV27(dt){hookAct27();updSpots27();updStay27();updNpc27(dt);updSpa27(dt);updBar27(dt);
+ if(P.loc==='chua'&&V27.smoke){V27.smokeT=Math.max(0,(V27.smokeT||0)-dt);for(const m of V27.smoke){m.userData.t=(m.userData.t+dt*.22)%1;const t=m.userData.t;m.position.set(Math.sin(t*9+m.id)*.15*t,1.4+t*2.4,Math.cos(t*7)*.1*t);m.scale.setScalar(.6+t*2);m.material.opacity=(1-t)*(.18+(V27.smokeT>0?.25:0))}}
+
+ if(AU.amb&&AU.amb.crowd&&ZONES[P.loc]&&ZONES[P.loc].crowd&&AU.ctx)try{AU.amb.crowd.g.gain.setTargetAtTime(ZONES[P.loc].crowd*.6,AU.ctx.currentTime,.5)}catch(e){}}
+SAFEU.push(SAFE(updV27,'v27'));
+
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
