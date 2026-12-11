@@ -436,7 +436,7 @@ function prism(F,prof,L,H,w,m){const P=prof.map(([u,v])=>[(u-.5)*L,v*H]);const c
 function box(F,a,b,m,em){const[x0,y0,z0]=a,[x1,y1,z1]=b,c=[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2],q=p=>F.push(face(p,m,c,em));
  q([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]]);q([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]);q([[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]]);
  q([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]);q([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]]);q([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]])}
-function plate(F,pts,m,ctr,em){F.push(face(pts,m,ctr,em))}
+function plate(F,pts,m,ctr,em){const f=face(pts,m,ctr,em);f.dc=1;F.push(f)}
 function wheel(F,x,z,r,tw,sd){const n=14,xo=x+sd*tw/2,xi=x-sd*tw/2,c=[x,r,z],P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([Math.cos(a),Math.sin(a)])}
  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];F.push(face([[xi,r+a[1]*r,z+a[0]*r],[xo,r+a[1]*r,z+a[0]*r],[xo,r+b[1]*r,z+b[0]*r],[xi,r+b[1]*r,z+b[0]*r]],'tire',c))}
  F.push(face(P.map(p=>[xo,r+p[1]*r,z+p[0]*r]),'tire2',c));F.push(face(P.map(p=>[xo+sd*.008,r+p[1]*r*.68,z+p[0]*r*.68]),'rim',c));
@@ -520,7 +520,7 @@ function renderMesh(c,F,o){
  const lw=[.45,.85,-.4],ll=Math.hypot(...lw),lc=tr(lw[0]/ll,lw[1]/ll*my,lw[2]/ll);const hv=[lc[0],lc[1],lc[2]-1],hl=Math.hypot(...hv);hv[0]/=hl;hv[1]/=hl;hv[2]/=hl;
  const L=[],base=o.color,dk=o.dark||0;
  for(const f of F){if(o.lit&&f.m!=='emit')continue;const n=tr(f.n[0],f.n[1],f.n[2]);if(n[2]>.001)continue;
-  const P=[];let z=0;for(const p of f.p){const q=tr(p[0],p[1],p[2]);let s=o.scale;if(o.dist)s=o.scale*o.dist/(o.dist+q[2]);P.push(o.cx+q[0]*s,o.cy-q[1]*s);z+=q[2]}L.push({P,z:z/f.p.length,n,f})}
+  const P=[];let z=0;for(const p of f.p){const q=tr(p[0],p[1],p[2]);let s=o.scale;if(o.dist)s=o.scale*o.dist/(o.dist+q[2]);P.push(o.cx+q[0]*s,o.cy-q[1]*s);z+=q[2]}L.push({P,z:z/f.p.length-(f.dc?(f.m==='deco'?.35:.2):0),n,f})}
  L.sort((a,b)=>b.z-a.z);
  if(o.lit){c.save();c.globalCompositeOperation='lighter'}
  for(const it of L){const f=it.f,n=it.n;let col;
@@ -1026,7 +1026,7 @@ function renderPane(){renderTop();renderCarbar();$$('#bnav button').forEach(b=>b
    if(gtab==='ext'){h+=`<div class="og"><div class="ogh">${CK.p}<span>${pv.p===c.color?'màu gốc':'300 $'}</span></div><div class="pg s6">${PAINTS.map(([v,n])=>`<button class="sw ${v===pv.p?'on':''}" data-ck="p" data-cv="${v}"><i style="background:${v}"></i>${n}</button>`).join('')}</div></div>`;
     h+=chips('f',FIN,2)+chips('r',RIMS,2,o=>o[0])+chips('l',LIV,2)+chips('lc',DECO,9,o=>o[0])+chips('sp',SPOIL,2)+chips('g',GLOW,2,o=>o[0]||'#333')+chips('t',TINT,2)}
    else h+=`<p class="note">Khung trên là khoang lái của ${c.name}, đổi tuỳ chọn để xem ngay.</p>`+chips('seat',SEAT,3,o=>o[2])+chips('wh',WHEELS,2)+chips('dash',DASH,2)+chips('al',AMBL,2,o=>o[0]||'#333');
-   const n=Object.keys(G.prev).length,cost=prevCost(id);if(n)h+=`<div class="apply"><span>${n} thay đổi · <b>${fmt(cost)} $</b></span><button class="sm" data-reset="1">Huỷ</button><button class="act red" data-apply="1" ${!own||S.money<cost?'disabled':''}>Áp dụng</button></div>`}
+   const n=Object.keys(G.prev).length,cost=prevCost(id);if(n)h+=`<div style="height:64px"></div><div class="apply"><span>${n} thay đổi · <b>${fmt(cost)} $</b>${!own?'<br>Mua xe để áp dụng':S.money<cost?'<br>Chưa đủ tiền':''}</span><button class="sm" data-reset="1">Huỷ</button><button class="act red" data-apply="1" ${!own||S.money<cost?'disabled':''}>Áp dụng</button></div>`}
   else{const dt_=Math.round(S.dirt[id]||0),sh=S.shine[id]||0;
    h+=`<div class="dirt"><b>${dt_}%</b><div>Độ bẩn của ${c.name}<small class="mut" style="display:block">${sh?'Đang sạch bóng: +5% tiền thưởng trong '+sh+' chặng tới':dt_>60?'Kính bẩn làm giảm 5% bám đường':'Xe bẩn dần sau mỗi chặng, mưa và sa mạc bẩn nhanh hơn'}</small></div></div>`;
    if(!own)h+=`<p class="note">Mua xe để rửa.</p>`;
