@@ -143,6 +143,17 @@ body.shoot .ui,body.shoot #camb,body.shoot #toasts{opacity:0!important;transitio
 .kn-out{opacity:0!important;transition:opacity .26s cubic-bezier(.4,0,1,1)!important;pointer-events:none!important}
 #cheer.kn-out{transform:translateY(-14px);transition:opacity .26s cubic-bezier(.4,0,1,1),transform .26s ease-in!important}
 #fly.out{transition:opacity .25s!important}
+
+/* v1.14: cinematic vignette, money pop, sheets glide away */
+#vig25{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s,background .8s;background:radial-gradient(ellipse 120% 95% at 50% 48%,transparent 58%,rgba(40,26,12,.16) 100%)}
+#vig25.n{background:radial-gradient(ellipse 115% 90% at 50% 48%,transparent 50%,rgba(6,12,34,.34) 100%)}
+body.shoot #vig25{opacity:0!important}
+#mBox.mup{animation:mup .45s ease-out}#mBox.mdn{animation:mdn .45s ease-out}
+@keyframes mup{30%{transform:scale(1.1);box-shadow:0 0 0 3px rgba(106,168,106,.45)}}
+@keyframes mdn{30%{transform:scale(.95);box-shadow:0 0 0 3px rgba(232,87,107,.4)}}
+.sheet25{pointer-events:none!important;animation:sh25 .22s cubic-bezier(.4,0,1,1) forwards!important;will-change:opacity,transform}
+.sheet25 *{pointer-events:none!important}
+@keyframes sh25{from{opacity:1;transform:none}to{opacity:0;transform:translateY(28px)}}
 </style>
 </head>
 <body>
@@ -3679,7 +3690,7 @@ const MOB=Math.min(innerWidth,innerHeight)<700;
 R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#bfe0ef');scene.fog=new THREE.Fog('#bfe0ef',50,105);
-const cam=new THREE.PerspectiveCamera(38,1,.1,400);const olU={uW:{value:.006},uA:{value:1}},OLM={},_v=new THREE.Vector3();let olVis=true;
+const cam=new THREE.PerspectiveCamera(38,1,.1,400);const olU={uW:{value:.006},uA:{value:1},uL:{value:1}},OLM={},_v=new THREE.Vector3();let olVis=true;
 
 const hemi=new THREE.HemisphereLight('#ffffff','#b9a58c',1.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#fff1dc',2.4);sun.castShadow=true;sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);
@@ -3699,7 +3710,7 @@ function RBox(w,h,d,r){const g=new THREE.BoxGeometry(w,h,d,3,3,3);const p=g.attr
 for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(clamp(v.x,-hx,hx),clamp(v.y,-hy,hy),clamp(v.z,-hz,hz));v.sub(c);if(v.lengthSq()>1e-9)v.normalize().multiplyScalar(r);p.setXYZ(i,c.x+v.x,c.y+v.y,c.z+v.z)}g.computeVertexNormals();return g}
 const rb=(w,h,d,r=.08)=>{const k='b'+[w,h,d,r];return G[k]||(G[k]=RBox(w,h,d,Math.max(.002,Math.min(r,w/2-.002,h/2-.002,d/2-.002))))};
 function olMat(c){const k=c.getHexString();if(OLM[k])return OLM[k];const h={};c.getHSL(h);const col=new THREE.Color().setHSL(h.h,Math.min(.5,h.s*.85),Math.max(.06,h.l*.38));
-const m=new THREE.MeshBasicMaterial({color:col,side:THREE.BackSide});m.onBeforeCompile=sh=>{sh.uniforms.uW=olU.uW;sh.uniforms.uA=olU.uA;sh.vertexShader='uniform float uW;uniform float uA;\nattribute vec3 olN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec3 oN=olN;\n#ifdef USE_INSTANCING\noN=mat3(instanceMatrix)*oN;\n#endif\nvec2 od=(normalMatrix*oN).xy;od=od/(length(od)+1e-4);gl_Position.xy+=od*vec2(uA,1.)*uW*clamp(20./gl_Position.w,.3,1.)*gl_Position.w;gl_Position.z+=.0006*gl_Position.w;')};m.customProgramCacheKey=()=>'kn-ol2';m.visible=olVis;return OLM[k]=m}
+const m=new THREE.MeshBasicMaterial({color:col,side:THREE.BackSide});m.onBeforeCompile=sh=>{sh.uniforms.uW=olU.uW;sh.uniforms.uA=olU.uA;sh.uniforms.uL=olU.uL;sh.fragmentShader='uniform float uL;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=uL;');sh.vertexShader='uniform float uW;uniform float uA;\nattribute vec3 olN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec3 oN=olN;\n#ifdef USE_INSTANCING\noN=mat3(instanceMatrix)*oN;\n#endif\nvec2 od=(normalMatrix*oN).xy;od=od/(length(od)+1e-4);gl_Position.xy+=od*vec2(uA,1.)*uW*clamp(20./gl_Position.w,.3,1.)*gl_Position.w;gl_Position.z+=.0006*gl_Position.w;')};m.customProgramCacheKey=()=>'kn-ol3';m.visible=olVis;return OLM[k]=m}
 function olResize(){olU.uW.value=2*(MOB?2.4:2.6)/Math.max(300,innerHeight);olU.uA.value=innerHeight/innerWidth}
 function olNorm(g){if(!g||!g.attributes)return false;if(g.attributes.olN)return true;const p=g.attributes.position,n=g.attributes.normal;if(!p||!n)return false;const cnt=p.count,out=new Float32Array(cnt*3),m=new Map();
 for(let i=0;i<cnt;i++){const k=Math.round(p.getX(i)*2e3)+'_'+Math.round(p.getY(i)*2e3)+'_'+Math.round(p.getZ(i)*2e3);let a=m.get(k);if(!a){a=[0,0,0,[]];m.set(k,a)}const nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i);if(!a[3].some(j=>Math.abs(n.getX(j)-nx)+Math.abs(n.getY(j)-ny)+Math.abs(n.getZ(j)-nz)<1e-3)){a[0]+=nx;a[1]+=ny;a[2]+=nz}a[3].push(i)}
@@ -5825,7 +5836,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.13.2';
+const APPV='1.14.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -7476,6 +7487,99 @@ dsclr:()=>{ERRS=[];ERRSEEN.clear();try{localStorage.removeItem(ERRK)}catch(e){}r
 function updV24(dt){findNear();updBall(dt);updSnug()}
 
 const SAFEU=[SAFE(updHome19,'home19'),SAFE(updLife20,'life20'),SAFE(updV21,'v21'),SAFE(updV22,'v22'),SAFE(updV24,'v24')];function updSafe(dt){for(const f of SAFEU)f(dt)}
+
+/* ================= v1.14 · cinematic light, living world, motion & sound ================= */
+const V25={t:0,trees:[],pools:[],scanT:0,bf:[],stepK:-1,money:null,ltn:0,thunder:0,vig:null,ghost:null};
+const bump25=(h,c,w)=>clamp(1-Math.abs(h-c)/w,0,1);
+const G25={daySky:new THREE.Color('#ffffff'),dayGnd:new THREE.Color('#b9a58c'),goldSky:new THREE.Color('#ffd6a6'),goldGnd:new THREE.Color('#a47a62'),
+ nightSky:new THREE.Color('#5b70ad'),nightGnd:new THREE.Color('#1f2536'),moon:new THREE.Color('#a9c1ff'),gold:new THREE.Color('#ff8f4a'),_d:new THREE.Vector3()};
+
+/* 1 · time-of-day grading: golden hour, blue night, moonlight, a sun that travels and casts long evening shadows */
+const light25=light;
+light=function(){light25();try{grade25()}catch(e){}};
+function grade25(){
+ const outdoor=S&&$('title').hidden&&P.mode!=='in';
+ if(!outdoor){R.toneMappingExposure=1.05;olU.uL.value=1;return}
+ const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t,rainy=S.ev==='rain';
+ const gm=rainy?0:Math.max(bump25(h,7.4,.9),bump25(h,16.75,1.15))*clamp(t*2.5,0,1),nd=clamp((n-.35)/.65,0,1);
+ hemi.color.copy(G25.daySky).lerp(G25.goldSky,gm*.85).lerp(G25.nightSky,nd);
+ hemi.groundColor.copy(G25.dayGnd).lerp(G25.goldGnd,gm*.7).lerp(G25.nightGnd,nd);
+ hemi.intensity*=1-nd*.38;if(gm>0){hemi.intensity*=1+gm*.12;sun.intensity*=1+gm*.25}
+ if(gm>0)sun.color.lerp(G25.gold,gm*.65);
+ if(nd>.3){sun.color.lerp(G25.moon,clamp((nd-.3)*2,0,1)*.85);sun.intensity=Math.max(sun.intensity,.42*(rainy?.5:1))}
+ if(V25.ltn>0){const f=V25.ltn>.12?1:V25.ltn/.12;hemi.intensity+=2.4*f;hemi.color.lerp(G25.moon,.6*f)}
+ R.toneMappingExposure=1.05-nd*.1+gm*.08;olU.uL.value=1-nd*.62;
+ // sun path: east in the morning, overhead at noon, low in the west at dusk; the moon sits high in the south-west at night
+ const tg=sun.target.position;let az,el;
+ if(t>0){az=clamp((h-6)/12,0,1)*Math.PI;el=.5+.75*Math.sin(clamp((h-6)/12,0,1)*Math.PI)}else{az=2.2;el=1.05}
+ G25._d.set(-Math.cos(az)*Math.cos(el),Math.sin(el),.45*Math.cos(el)+.25).normalize().multiplyScalar(38);
+ sun.position.set(tg.x+G25._d.x,G25._d.y,tg.z+G25._d.z);
+}
+
+/* 2 · street lamps pour warm light onto the ground at night */
+let POOLTX=null;
+function poolTex(){if(POOLTX)return POOLTX;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+ POOLTX=new THREE.CanvasTexture(c);POOLTX.colorSpace=THREE.SRGBColorSpace;return POOLTX}
+const POOLM=new THREE.MeshBasicMaterial({color:'#ffc768',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+const HALOM=new THREE.SpriteMaterial({color:'#ffd88a',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+const POOLG=new THREE.PlaneGeometry(8,8).rotateX(-Math.PI/2);
+function scanLamps(){POOLM.map=POOLM.map||poolTex();HALOM.map=HALOM.map||poolTex();let n=0;
+ scene.traverse(o=>{if(n>=120||!o.isMesh||o.material!==lampMat||o.userData.k25||!o.geometry||o.geometry.type!=='BoxGeometry'||!o.parent)return;o.userData.k25=1;if(o.position.y<2.4)return;
+  const p=new THREE.Mesh(POOLG,POOLM);p.position.set(o.position.x,.06,o.position.z);p.renderOrder=2;p.raycast=()=>{};p.userData.ol=0;o.parent.add(p);
+  const s=new THREE.Sprite(HALOM);s.position.copy(o.position);s.scale.setScalar(1.7);s.raycast=()=>{};o.parent.add(s);V25.pools.push(p,s);n++})}
+
+/* 3 · wind: trees and bamboo sway, harder in rain and in the cold months */
+const tree25=tree;tree=function(...a){const g=tree25(...a);g.userData.w25=Math.random()*6.28;V25.trees.push(g);return g};
+const bamboo25=bamboo;bamboo=function(...a){const r=bamboo25(...a);const g=OCC.length?OCC[OCC.length-1].g:null;if(g&&!V25.trees.includes(g)){g.userData.w25=Math.random()*6.28;V25.trees.push(g)}return r};
+function updWind25(){if(!S)return;const tg=sun.target.position,tt=V25.t,ss=seasonOf(S.day),amp=.011*(S.ev==='rain'?2.3:1)*(ss>=2?1.35:1),gust=1+.6*Math.max(0,Math.sin(tt*.23))*Math.max(0,Math.sin(tt*.71));
+ for(const g of V25.trees){if(!g.parent)continue;const dx=g.position.x-tg.x,dz=g.position.z-tg.z;if(dx*dx+dz*dz>5000){if(g.rotation.z!==0)g.rotation.z=g.rotation.x=0;continue}
+  const ph=g.userData.w25;g.rotation.z=Math.sin(tt*1.25+ph+g.position.x*.05)*amp*gust;g.rotation.x=Math.cos(tt*1.05+ph*1.3)*amp*.6*gust}}
+
+/* 4 · butterflies drift over the grass on fine days */
+let WG25=null;function WING25(){if(WG25)return WG25;const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.05,.13,.17,.15,.17,.05);sh.bezierCurveTo(.17,.0,.1,-.01,.06,-.01);sh.bezierCurveTo(.13,-.04,.12,-.13,.05,-.1);sh.bezierCurveTo(.02,-.08,0,-.03,0,0);WG25=new THREE.ShapeGeometry(sh,6);return WG25}
+const BFC=['#f2c14e','#ffffff','#e8576b','#8ec5ff','#f59fc1','#ffb347'];
+function mkBf(){const g=new THREE.Group(),c=pick(BFC),m=new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,transparent:true,opacity:.95,depthWrite:true});
+ const wg=WING25(),m0=new THREE.Mesh(wg,m),m1=new THREE.Mesh(wg,m),w0=new THREE.Group(),w1=new THREE.Group();m0.rotation.x=m1.rotation.x=-Math.PI/2;w0.add(m0);w1.add(m1);w1.rotation.y=Math.PI;
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.11,4),new THREE.MeshBasicMaterial({color:'#3a2e24'}));body.rotation.x=Math.PI/2;
+ g.add(w0,w1,body);for(const o of [m0,m1,body]){o.castShadow=false;o.userData.ol=0;o.raycast=()=>{}}
+ g.userData={w0,w1,ph:Math.random()*6.28,ax:0,az:0,sp:.5+Math.random()*.5};scene.add(g);return g}
+function updBf25(dt){if(!S)return;const h=S.min/60,ok=$('title').hidden&&P.mode==='out'&&P.loc!=='abroad'&&S.ev!=='rain'&&h>=7.5&&h<17.5&&seasonOf(S.day)!==3;
+ if(ok&&!V25.bf.length)for(let i=0;i<(MOB?6:9);i++)V25.bf.push(mkBf());
+ for(const b of V25.bf){b.visible=ok;if(!ok)continue;const u=b.userData;
+  if(!u.ax||Math.hypot(u.ax-P.x,u.az-P.z)>16){const a=Math.random()*6.28,r=3+Math.random()*9;u.ax=P.x+Math.cos(a)*r;u.az=P.z+Math.sin(a)*r}
+  u.ph+=dt*u.sp;const a=u.ph,x=u.ax+Math.sin(a*1.3)*1.8+Math.sin(a*3.1)*.3,z=u.az+Math.sin(a*.9)*1.4*Math.cos(a*.5),y=.7+Math.sin(a*2.2)*.35+Math.sin(a*7)*.08;
+  b.rotation.y=Math.atan2(x-b.position.x,z-b.position.z);b.position.set(x,y,z);const f=Math.sin(V25.t*22+u.ph*5)*1.15;u.w0.rotation.z=f;u.w1.rotation.z=f}}
+
+/* 5 · body language: lean into the walk, sway the shoulders, shift weight when idle */
+const animH25=animH;animH=function(h,dt,moving,spd=1){animH25(h,dt,moving,spd);if(h.pose)return;
+ if(moving){h.b.rotation.x+=.06*Math.min(1.4,spd);h.b.rotation.z=Math.sin(h.ph)*.035}else h.b.rotation.z=Math.sin(h.look*.8)*.012};
+
+/* 6 · footsteps, soft and different on floors, grass/road and in the rain */
+function steps25(){if(!AU.ctx||!AU.on||AU.ctx.state!=='running'||!S||!P.h||!$('title').hidden||P.lock)return;if(S.vsel&&S.vsel!=='walk'&&P.mode==='out')return;
+ const k=Math.floor(P.h.ph/Math.PI);if(V25.stepK<0||Math.abs(k-V25.stepK)>4){V25.stepK=k;return}if(k===V25.stepK)return;V25.stepK=k;
+ const t=AU.ctx.currentTime,o=AU.sfx;if(P.mode==='in')noise(t,.05,.05,o,'lowpass',700,.8);else if(S.ev==='rain'){noise(t,.07,.045,o,'highpass',2400,.7)}else noise(t,.05,.035,o,'bandpass',1100+Math.random()*300,.9)}
+
+/* 7 · storms: distant lightning and rolling thunder during evening/night rain */
+function storm25(dt){if(V25.ltn>0)V25.ltn-=dt;if(!S||S.ev!=='rain'||P.mode!=='out'||!$('title').hidden)return;const h=S.min/60;if(h>6.5&&h<17)return;
+ if(V25.thunder>0){V25.thunder-=dt;if(V25.thunder<=0&&AU.ctx&&AU.on&&AU.ctx.state==='running'){const t=AU.ctx.currentTime;noise(t,2.2,.22,AU.sfx,'lowpass',140,.6);noise(t+.15,1.4,.12,AU.sfx,'lowpass',260,.5)}return}
+ if(Math.random()<dt*.05){V25.ltn=.22;V25.thunder=.6+Math.random()*1.4}}
+
+/* 8 · screen polish: a soft cinematic vignette, money that pops, sheets that glide away instead of vanishing */
+function vig25(){if(!V25.vig){const d=document.createElement('div');d.id='vig25';document.body.appendChild(d);V25.vig=d}
+ const on=S&&$('title').hidden;V25.vig.style.opacity=on?1:0;if(!on)return;const h=S.min/60,n=P.mode==='in'?0:1-clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1);V25.vig.classList.toggle('n',n>.5)}
+function money25(){if(!S)return;const m=S.money;if(V25.money===null){V25.money=m;return}if(m===V25.money)return;const up=m>V25.money;V25.money=m;const b=$('mBox');if(!b)return;
+ b.classList.remove('mup','mdn');void b.offsetWidth;b.classList.add(up?'mup':'mdn')}
+function ghost25(){const sh=$('sheet');if(!sh||ghost25.on||typeof MutationObserver==='undefined')return;ghost25.on=1;
+ new MutationObserver(()=>{if(!sh.hidden){if(V25.ghost){V25.ghost.remove();V25.ghost=null}return}
+  if(document.body.classList.contains('shoot')||!sh.firstElementChild)return;let gh;try{gh=sh.cloneNode(true)}catch(e){return}
+  gh.hidden=false;gh.classList.add('sheet25');gh.setAttribute('aria-hidden','true');gh.inert=true;if(V25.ghost)V25.ghost.remove();sh.after(gh);V25.ghost=gh;
+  setTimeout(()=>{gh.remove();if(V25.ghost===gh)V25.ghost=null},240)}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
+const V25F=[()=>ghost25(),()=>updWind25(),dt=>updBf25(dt),dt=>storm25(dt),()=>steps25(),()=>vig25(),()=>money25()],V25X=new Set();
+function updV25(dt){V25.t+=dt;V25F.forEach((f,i)=>{if(V25X.has(i))return;try{f(dt)}catch(e){V25X.add(i);try{logErr('v25.'+i,e)}catch(_){}}});
+ V25.scanT-=dt;if(V25.scanT<=0){V25.scanT=4;scanLamps()}
+ if(V25.pools.length&&S){const h=S.min/60,n=1-clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),on=$('title').hidden&&P.mode!=='in'?clamp((n-.35)*2.2,0,1):0;POOLM.opacity=.6*on*(S.ev==='rain'?1.25:1);HALOM.opacity=.55*on}}
+SAFEU.push(SAFE(updV25,'v25'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
