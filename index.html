@@ -5376,7 +5376,7 @@ snack:async t=>{const[c,e,s,m]=t==='mi'?[20000,10,35,2]:[12000,6,8,4];if(S.money
 cafeDrink:async()=>{if(S.money<30000)return;S.money-=30000;const s=CAFESEAT[ri(CAFESEAT.length)];await perform('sit',1700,[s.x,s.z,s.r,0],true);feed(20,6,6);await fadeSkip(30,'Nhâm nhi cà phê muối…')},
 remote:async()=>{const s=CAFESEAT[0];await perform('play',1700,[s.x,s.z,s.r,0],true);const pay=Math.round(250000*(1+.05*(lv(S.skills.office)-1))/1000)*1000;S.money+=pay;S.energy-=12;gainXP('office',30);S.worked=true;await fadeSkip(120,'Làm việc online…');toast(`Nhận ${fmt(pay)} tiền dự án.`)},
 bcons:a=>{const[k,n]=a.split(','),c=CONS[k].p*n;if(S.money<c)return;S.money-=c;S.cons[k]=(S.cons[k]||0)+(+n);toast(`Đã mua ${n} ${CONS[k].n}.`)},
-use:async k=>{const c=CONS[k];if(!S.cons[k])return;S.cons[k]--;closeSheet();await perform('eat',1100,null);feed(c.en,c.sat,c.mo);fx(c.n,0,0,0,'',1.4,P.h.g)},
+use:async k=>{const c=CONS[k];if(!c||!S.cons[k])return;S.cons[k]--;closeSheet();await perform('eat',1100,null);feed(c.en,c.sat,c.mo);fx(c.n,0,0,0,'',1.4,P.h.g);toast(`${tr(c.n)}: ${[c.en?`+${c.en} ${tr('năng lượng')}`:'',c.sat?`+${c.sat} ${tr('no')}`:'',c.mo?`+${c.mo} ${tr('vui')}`:''].filter(Boolean).join(', ')}`)},
 eatOwn:async k=>{addInv(S.inv,k,-1);closeSheet();holdItem(PK(k).id,PK(k).v);await perform('eat',1100,null);holdItem(null);feed(6,20,3)},
 buy:a=>{const[k,n]=a.split(','),c=igP(k)*n;if(S.money<c)return toast('Không đủ tiền');S.money-=c;S.ig[k]+=+n},
 trade:a=>{const[k,n]=a.split(','),c=trP(k)*n;if(S.money<c)return;S.money-=c;addInv(S.inv,k+':2:0:0',+n);gainXP('biz',n/5);toast(`Đã nhập ${n} ${IT[k].n}. Bày ở cửa hàng để bán lẻ.`)},
@@ -5836,7 +5836,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.14.0';
+const APPV='1.14.1';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -6885,7 +6885,7 @@ function seaSVG(){const dots=a=>a.map(([la,lo])=>`<circle class="isl" cx="${mx(l
 {const _ms=mapSVG;mapSVG=o=>_ms(o).replace('<g class="pin',seaSVG()+'<g class="pin')}
 /* check-in */
 const CKT={view:'Đình ngắm cảnh hồ',lake2:'Hồ Gương',camp:'Khu cắm trại',fun:'Khu vui chơi',park:'Công viên',pier:'Bến câu cá',nui:'Chân núi Mây',summit:'Đỉnh Mây · biển mây',ckhoa:'Vườn hoa trái tim',spa:'Suối khoáng Tương Lai',village:'Làng Tre',forest:'Rừng thông'};
-function checkin(key,name){S.ck??={};const first=!S.ck[key];S.ck[key]=S.day;snapPhoto();S.mood=clamp(S.mood+(first?6:2),0,100);bump('ck');setTimeout(()=>{toast(`${tr('Check-in')} ${tr(name)}${first?' · '+tr('địa điểm mới!'):''}`,first);if(first&&Object.keys(S.ck).length%5===0)cheer(tr('Nhà sưu tầm check-in'),`${Object.keys(S.ck).length} ${tr('địa điểm')}`,2)},300)}
+function checkin(key,name){S.ck??={};const first=!S.ck[key];S.ck[key]=S.day;snapPhoto();S.mood=clamp(S.mood+(first?6:2),0,100);bump('ck');const ck=S.ck;setTimeout(()=>{toast(`${tr('Check-in')} ${tr(name)}${first?' · '+tr('địa điểm mới!'):''}`,first);const nk=Object.keys(ck||{}).length;if(first&&nk&&nk%5===0)cheer(tr('Nhà sưu tầm check-in'),`${nk} ${tr('địa điểm')}`,2)},300)}
 for(const id of Object.keys(CKT)){const _p=PANEL[id];if(!_p||id==='ckhoa'||id==='spa')continue;PANEL[id]=(...a)=>{const r=_p(...a);return[r[0],r[1]+sec('Check-in',btn(`${tr('Check-in tại')} ${tr(CKT[id])}`,'ckin:'+id,false,S.ck&&S.ck[id]?tr('Đã check-in, chụp thêm ảnh kỷ niệm'):tr('Chụp ảnh lưu vào album · +6 vui lần đầu'),'','star'))]}}
 /* town: flower garden & spa */
 function buildCkhoa(){const g=grp();g.position.set(78,0,0);g.rotation.y=Math.PI;world.add(g);ER(78+3.2,2.4,.7,.5);ER(78-3.6,2.4,1,1);box(g,10,.08,8,'#9fc47a',0,0,0,.05);for(let i=0;i<60;i++){const x=-4.5+(i%12)*.82,z=-3.5+Math.floor(i/12)*1.7;if(Math.abs(x)<1.6&&z>-1)continue;add(g,cyl(.02,.02,.4,4),'#4f8a3a',x,.25,z);add(g,sphS(.14),soft(pick(['#e8576b','#f2a7b8','#f2c14e','#b48fd6','#fbf8f2'])),x,.5,z).scale.y=.6}
@@ -6910,7 +6910,7 @@ let E18=false;function clearEastHills(){const bx=new THREE.Box3(),sz=new THREE.V
 function updTown17(dt){if(!E18){E18=true;try{clearEastHills();fixRoofs(scene)}catch(e){}}const t=performance.now()/1000;for(const a of abrAnimsTown){if(a.userData.steam!==undefined){a.position.y=1+((t*.4+a.userData.steam*.3)%2.4);a.material.opacity=.22*(1-((t*.4+a.userData.steam*.3)%2.4)/2.4)}else a.rotation.z+=dt*.8}}
 Object.assign(PANEL,{ckhoa:()=>['Vườn hoa trái tim',`<p class=m>${tr('Cổng hoa trái tim, xích đu gỗ và cối xay gió giữa vườn hoa bốn mùa. Điểm check-in được yêu thích nhất thành phố.')}</p>`+btn(`${tr('Check-in tại')} ${tr('Vườn hoa trái tim')}`,'ckin:ckhoa',false,tr('Chụp ảnh lưu vào album · +6 vui lần đầu'),'pri','star')+btn('Ngồi xích đu ngắm hoa','swing',false,'20 phút · +8 vui','','leaf')],
 spa:()=>{const h=hr(),open=h>=8&&h<23;if(P.loc!=='spa')return['Suối khoáng & xông hơi',`<p class=m>${tr('Nhà tắm khoáng kiểu suối nước nóng với phòng xông hơi đá muối, hồ ngoài trời và massage thư giãn.')}</p>`+btn('Vào khu suối khoáng','spaIn',!open,open?tr('Vé vào cổng miễn phí, trả tiền theo dịch vụ'):tr('Mở cửa từ 8:00 đến 23:00.'),'pri','door')];return['Suối khoáng & xông hơi',`<p class=m>${tr('Nhà tắm khoáng kiểu suối nước nóng với phòng xông hơi đá muối, hồ ngoài trời và massage thư giãn.')}${open?'':' '+tr('Mở cửa từ 8:00 đến 23:00.')}</p>`+
-SPA.map(([k,n,p,m,d])=>btn(n,'spa:'+k,!open||S.money<p,`${fmt(p)} · ${m} ${tr('phút')} · ${tr(d)}`,k==='onsen'?'pri':'',k==='onsen'?'pot':k==='sauna'?'sun':k==='mass'?'heart':'leaf')).join('')+btn(`${tr('Check-in tại')} ${tr('Suối khoáng Tương Lai')}`,'ckin:spa',false,tr('Chụp ảnh lưu vào album · +6 vui lần đầu'),'','star')]}});
+SPA.map(([k,n,p,m,d])=>btn(n,'hspa:'+k,!open||S.money<p,`${fmt(p)} · ${m} ${tr('phút')} · ${tr(d)}`,k==='onsen'?'pri':'',k==='onsen'?'pot':k==='sauna'?'sun':k==='mass'?'heart':'leaf')).join('')+btn(`${tr('Check-in tại')} ${tr('Suối khoáng Tương Lai')}`,'ckin:spa',false,tr('Chụp ảnh lưu vào album · +6 vui lần đầu'),'','star')]}});
 const SPA=[['onsen','Ngâm suối khoáng nóng',150000,60,'+15 năng lượng, +12 vui'],['sauna','Xông hơi đá muối',200000,45,'+10 năng lượng, +10 vui, +1 thể lực'],['pool','Hồ nước nóng ngoài trời',120000,45,'+8 năng lượng, +10 vui'],['mass','Massage thảo dược',350000,60,'+22 năng lượng, +16 vui']];
 const SPAE={onsen:[15,12,0],sauna:[10,10,1],pool:[8,10,0],mass:[22,16,0]};
 Object.assign(LM,{ckhoa:['heart','#e8576b','Check-in · xích đu · cối xay gió'],spa:['pot','#3f4a52','Tắm khoáng · xông hơi · massage']});
@@ -6939,7 +6939,7 @@ else x=btn('Tắm vòi sen · 15 phút','hbath:shower',false,'+6 vui, sảng kho
 return[t,b+sec('Phòng tắm, bếp và ban công',x)]}}
 const BATH={shower:[15,0,6,'Tắm vòi sen mát lạnh…'],tub:[45,8,12,'Ngâm bồn nước ấm…'],sauna:[40,12,10,'Xông hơi gỗ thông…'],balc:[30,0,8,'Hóng gió ngoài ban công…']};
 Object.assign(DO,{spaIn:async()=>{closeSheet();await fadeSkip(5,'Thay đồ, vào khu suối khoáng…');P.mode='in';P.loc='spa';P.x=SPA_O.x;P.z=SPA_O.z+6;P.ry=Math.PI;P.path=[];petsM.forEach(p=>p.g.visible=false);if(overview)toggleOverview(false);yaw=0;dist=Math.max(dist,14);elev=.5;updCam(0,true);$('exit').hidden=false;setTimeout(()=>openSheet('spa'),600)},ckin:id=>checkin(id,CKT[id]||id),swing:async()=>{closeSheet();await perform('sit',1400,null);await fadeSkip(20,'Đung đưa xích đu giữa vườn hoa…');S.mood=clamp(S.mood+8,0,100)},
-spa:async k=>{const s=SPA.find(x=>x[0]===k);if(!s||S.money<s[2])return;S.money-=s[2];closeSheet();await perform('sit',1500,null);await fadeSkip(s[3],tr(s[1])+'…');const[e,m,f]=SPAE[k];feed(e,0,m);if(f)S.fit=Math.min(100,(S.fit||10)+f);bump('spa');toast(`${tr(s[1])}: ${tr(s[4])}`,1)},
+hspa:async k=>{const s=SPA.find(x=>x[0]===k);if(!s||S.money<s[2])return;S.money-=s[2];closeSheet();await perform('sit',1500,null);await fadeSkip(s[3],tr(s[1])+'…');const[e,m,f]=SPAE[k];feed(e,0,m);if(f)S.fit=Math.min(100,(S.fit||10)+f);bump('spa');toast(`${tr(s[1])}: ${tr(s[4])}`,1)},
 annex:a=>{const p=+a?8e6:3e6;if(S.money<p||S.home.annex)return;S.money-=p;S.home.annex=1;decorateHome();cheer(tr('Nhà mới khang trang!'),tr('Có phòng tắm, bếp và ban công'),2);render()},
 sauna:()=>{if(S.money<6e6||S.home.sauna)return;S.money-=6e6;S.home.sauna=1;decorateHome();toast('Đã lắp phòng xông hơi gỗ thông.',1);render()},
 hbath:async k=>{const b=BATH[k];if(!b||!S.home.annex)return;closeSheet();await perform('sit',1200,null);await fadeSkip(b[0],b[3]);let m=b[2];if(k==='balc'&&(hr()>=19||hr()<5))m=12;feed(b[1],0,m);if(k==='sauna')S.sat=Math.max(0,S.sat-4);bump('bath');toast(`+${m} ${tr('vui')}`)},
@@ -7148,7 +7148,7 @@ else{h.arms[0].rotation.set(-1.05,0,-.3);h.arms[1].rotation.set(-1.05,0,.3);h.ar
 const PLANTS=['caycanh','chauhoa','monstera','bonsai','kenhac','caytet','sendaa'],WARD=['tuao','tuchamkhac','guongdung','bantd','guong','kegiay'],BOOKS=['kesach','giasach'];
 const dly20=k=>{S.dly=S.dly&&S.dly.d===S.day?S.dly:{d:S.day};return!S.dly[k]};const mrk20=k=>{dly20(k);S.dly[k]=1};
 function edibles(){return Object.keys(S.gro||{}).filter(k=>S.gro[k]>0&&EATR[k])}
-function useActs(idx){const it=S.home.items[idx],id=it.id,F=FURN[it.id],A=[],h=hr();const a=(lab,act,sub,ic,dis)=>A.push(btn(lab,`use:${idx},${act}`,dis,sub,'',ic));
+function useActs(idx){const it=S.home.items[idx],id=it.id,F=FURN[it.id],A=[],h=hr();const a=(lab,act,sub,ic,dis)=>A.push(btn(lab,`huse:${idx},${act}`,dis,sub,'',ic));
 if(BEDS[id]){const can=h>=20||h<6||S.energy<40;a('Nằm thư giãn','lie','Nằm nghỉ, lướt điện thoại · đứng dậy bằng nút bên dưới','bed');a(id==='vong'?'Đung đưa chợp mắt · 1 giờ':'Ngủ trưa · 1 giờ','nap',S.energy>=95?'Đang rất tỉnh táo':'+15 năng lượng','moon',S.energy>=95);a('Ngủ đến 7:00 sáng','sleep',can?'Hồi đầy năng lượng và tự lưu':'Ngủ được sau 20:00 hoặc khi dưới 40 năng lượng','moon',!can)}
 if(SEATS[id]&&!['banhoc','piano','gaming','maygame'].includes(id)){a(SEATS[id].f?'Ngồi vào bàn':'Ngồi xuống','sit','Nghỉ chân · di chuyển hoặc bấm Đứng dậy để rời','sofa');a('Lướt điện thoại · 30 phút','phone','+4 vui','chat');if(!SEATS[id].f&&homeHas('tv'))a('Ngồi xem tivi · 1 giờ','tv','+10 vui · tivi tự bật','star');if(S.home.items.some(x=>BOOKS.includes(x.id)))a('Đọc sách · 1 giờ','read','+8 vui, +10 kinh nghiệm','book')}
 if(id==='ghemassage')a('Massage toàn thân · 30 phút','massage','+10 năng lượng, +8 vui','heart');
@@ -7166,7 +7166,7 @@ if(id==='coituong')a('Chơi cờ tướng · 30 phút','chess','+6 vui','star');
 if(id==='loa'||id==='dia_than')a('Nghe nhạc · 30 phút','music','+6 vui','sparkle');
 if(F.fn==='tv'&&!F.ctl)a('Xem tivi · 1 giờ','tv','+10 vui','star');
 if(F.ctl||PALK[id])A.push(dvRow(idx));
-A.push(btn('Di chuyển món này','use:'+idx+',move',false,'Vào chế độ sắp xếp, kéo thả sang chỗ khác','','hand'));return A.join('')}
+A.push(btn('Di chuyển món này','huse:'+idx+',move',false,'Vào chế độ sắp xếp, kéo thả sang chỗ khác','','hand'));return A.join('')}
 Object.assign(PANEL,{use:i=>{const it=S.home.items[+i];if(!it)return['Đồ dùng','<p class=m>—</p>'];DVF=+i;return[FURN[it.id].n,useActs(+i)]},
 ax:k=>{const h=hr();const T={shower:['Phòng tắm',btn('Tắm vòi sen · 15 phút','hbath:shower',false,'+6 vui, sạch sẽ 100%','','drop')+btn('Ngâm bồn tắm thư giãn · 45 phút','hbath:tub',false,'+8 năng lượng, +12 vui','','heart')],sauna:['Phòng xông hơi',btn('Xông hơi · 40 phút','hbath:sauna',S.energy<8,'+12 năng lượng, +10 vui','','sun')],
 kitchen:['Bếp',useActsCook()],table:['Bàn ăn',(edibles().map(k=>btn(`${tr('Ăn')} ${GRO[k].n}`,'axeat:'+k,false,`${tr('còn')} ${S.gro[k]}`,'','bowl')).join('')||`<p class=m>${tr('Tủ lạnh chưa có món ăn liền. Ghé siêu thị hoặc tự nấu ở bếp.')}</p>`)+btn('Pha một ấm trà · 20 phút','axtea',false,'+6 vui, +3 năng lượng','','cup')],
@@ -7174,7 +7174,7 @@ balc:['Ban công',btn(h>=19||h<5?'Ngắm sao ngoài ban công · 30 phút':'Hón
 fshop:()=>['Đặt mua nội thất',`<p class=m>${tr('Đặt online giao tận nhà: phí giao 30.000 ₫, món đồ vào thẳng tay để bày ngay.')}</p>`+FCAT.map(c=>sec(c,Object.entries(FURN).filter(([,f])=>f.cat===c&&!f.prize).map(([k,f])=>`<div class="it">${itemTh('furn',k,'sofa')}<div class="nm">${f.n}<small>${fmt(f.p)} · ${tr('tiện nghi')} +${f.c}${f.wall?' · '+tr('treo tường'):''} · ${tr('có')} ${S.finv[k]||0}</small></div><button class="sb buy" data-do="fbuy:${k}" ${S.money<f.p+30000?'disabled':''}>${tr('Mua')}</button></div>`).join(''))).join('')]});
 function useActsCook(){return homeHas('cook')||S.home.annex?btn('Nấu cơm nhà · 45 phút','cook:rice',S.money<25000,`25.000 ₫ · +20 ${tr('năng lượng')}, +50 ${tr('no')}`,'','pot')+btn('Nấu canh rau củ · 45 phút','cook:veg',!vegKey(),'Cần 1 rau củ hoặc nấm','','pot')+btn('Nấu cá kho · 1 giờ','cook:fish',!Object.keys(S.inv).some(k=>['ca_ro','ca_chep','ca_loc'].includes(PK(k).id)),'Cần 1 con cá','','fish'):''}
 Object.assign(LM,{use:['sofa','#c08f84','Tương tác với đồ dùng'],ax:['home','#6fa8d0','Khu sinh hoạt'],fshop:['cart','#e8a33d','Giao tận nhà']});
-Object.assign(AIC,{use:'sparkle',fbuy:'cart',hbath:'drop',axeat:'bowl',axtea:'cup'});
+Object.assign(AIC,{huse:'sparkle',fbuy:'cart',hbath:'drop',axeat:'bowl',axtea:'cup'});
 async function useDo(idx,act){const it=S.home.items[idx];if(!it)return;const id=it.id,F=FURN[id];const[op,arg]=act.split(':');const seat=()=>seatSpot(it)||bedSpot(it);
 const nearSeat=()=>{let b=null,bd=1e9;for(const x of S.home.items){if(!SEATS[x.id]||SEATS[x.id].f)continue;const w=itemWorld(x),d=Math.hypot(w.x-P.x,w.z-P.z);if(d<bd){bd=d;b=x}}return b?seatSpot(b):null};
 const atFront=(cb,gap)=>{const f=frontSpot(it,gap);walkThen(f.x,f.z,async()=>{P.ry=f.ry;await cb(f)})};
@@ -7203,7 +7203,7 @@ case'fire':{const sp=nearSeat();const eff=()=>feed(0,0,seasonOf(S.day)===3?10:5)
 case'music':{const st=itSt(it);st.on=1;const ig=homeGroups.find(g=>g.userData.hi===idx);if(ig)applyState(ig,it,F);const sp=nearSeat();const eff=()=>feed(0,0,6);if(sp)doSeat(sp,s=>sitAct(s,30,'Thả hồn theo điệu nhạc…',eff));else atFront(async f=>{await perform('cheer',1000,[f.x,f.z,f.ry]);await fadeSkip(30,'Thả hồn theo điệu nhạc…');eff()},.9);break}
 case'move':closeSheet();decoStart();{const pos=itemWorld(it);const x=S.home.items.splice(idx,1)[0];addInv(S.finv,x.id,1);deco.sel=x.id;deco.rot=x.r;decorateHome();drawDeco();FREE.x=pos.x;FREE.z=pos.z;toast('Kéo trên sàn để chọn chỗ mới, thả tay để đặt.')}break}
 render()}
-Object.assign(DO,{use:a=>{const i=a.indexOf(',');return useDo(+a.slice(0,i),a.slice(i+1))},
+Object.assign(DO,{huse:a=>{const i=a.indexOf(',');return useDo(+a.slice(0,i),a.slice(i+1))},
 fbuy:k=>{const f=FURN[k];if(!f||S.money<f.p+30000)return;S.money-=f.p+30000;addInv(S.finv,k,1);sfx('coin');closeSheet();if(deco.on){deco.sel=k;deco.rot=0;drawDeco();toast(`${tr('Đã giao')} ${f.n} · ${tr('chạm hoặc kéo trên sàn để đặt')}`)}},
 axeat:k=>{const e=EATR[k];if(!e||!(S.gro[k]>0))return;const o=INT.home.o,sp={x:o.x+7.4+.95*Math.cos(2.1),z:o.z+1.6+.95*Math.sin(2.1),ry:Math.atan2(-Math.cos(2.1),-Math.sin(2.1)),y:0,pose:'sit',out:[o.x+6.2,o.z+3]};doSeat(sp,s=>{S.gro[k]--;return sitAct(s,20,tr(e[3])+'…',()=>feed(e[0],e[1],e[2]),'eat')})},
 axtea:()=>{const o=INT.home.o,sp={x:o.x+7.4+.95*Math.cos(2.1),z:o.z+1.6+.95*Math.sin(2.1),ry:Math.atan2(-Math.cos(2.1),-Math.sin(2.1)),y:0,pose:'sit',out:[o.x+6.2,o.z+3]};doSeat(sp,s=>sitAct(s,20,'Pha trà, nhâm nhi…',()=>feed(3,2,6),'eat'))},
