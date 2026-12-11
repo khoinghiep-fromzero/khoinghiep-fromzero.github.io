@@ -4746,7 +4746,31 @@ sổ đỏ chính chủ|full ownership papers|产权清晰
 Đất bán · lô D|Land for sale · lot D|土地出售 · D地块
 Đỉnh Mây 1.986 m|Cloud Peak 1,986 m|云峰 1,986米
 đã hoàn thành|completed|已完工
-Ống nhòm nhìn thấy cả Thành phố Tương Lai nhỏ xíu dưới chân mây.|Through the binoculars, Future City looks tiny below the clouds.|望远镜里，未来之城在云下显得小小的。`;
+Ống nhòm nhìn thấy cả Thành phố Tương Lai nhỏ xíu dưới chân mây.|Through the binoculars, Future City looks tiny below the clouds.|望远镜里，未来之城在云下显得小小的。
+Bíp! Bạn quên chìa khóa trong túi. Soi lại, mọi thứ ổn.|Beep! You left your keys in your pocket. A second scan, all clear.|哔！你口袋里忘了钥匙。重新安检，一切正常。
+Bồn gỗ thảo dược|Herbal cedar tubs|草药木桶浴
+Chuyến bay sớm nhất hiển thị trên bảng khởi hành, cửa A1–A4.|The next flights are on the departures board, gates A1–A4.|最近的航班显示在出发屏上，登机口A1–A4。
+Cà phê sân bay|Airport café|机场咖啡
+Cửa A1 · Tokyo|Gate A1 · Tokyo|A1登机口 · 东京
+Cửa A2 · Seoul|Gate A2 · Seoul|A2登机口 · 首尔
+Cửa A3 · Paris|Gate A3 · Paris|A3登机口 · 巴黎
+Cửa A4 · Sydney|Gate A4 · Sydney|A4登机口 · 悉尼
+Hỏi quầy thông tin|Ask at the information desk|咨询服务台
+Kiểm tra an ninh · Security|Security check|安检
+Ly cà phê sữa đá trước giờ bay.|An iced milk coffee before your flight.|登机前来一杯冰奶咖啡。
+Một ấm trà sen nóng, ngắm vườn đá yên ả.|A hot pot of lotus tea, gazing at the calm rock garden.|一壶热莲花茶，静赏枯山水。
+Ngâm bồn gỗ thảo dược|Soak in a herbal cedar tub|泡草药木桶浴
+Nước gỗ tuyết tùng thơm dịu, cánh hoa trôi quanh vai… (chạm Đứng dậy để ra)|Cedar-scented water, petals drifting round your shoulders… (tap Stand up to get out)|雪松木香的热水，花瓣在肩头漂浮…（点起身出来）
+Phòng chờ có ổ sạc điện thoại miễn phí cạnh quầy vé.|There are free phone chargers in the waiting area by the ticket desk.|候机区售票台旁有免费手机充电处。
+Qua cửa an ninh|Go through security|通过安检
+Qua cửa an ninh suôn sẻ. Mời bạn ra cửa ra máy bay.|Through security smoothly. Please proceed to your gate.|顺利通过安检。请前往登机口。
+Thiền trong vườn đá|Meditate in the rock garden|在枯山水冥想
+Thông tin · Information|Information|问询处
+Tiếng nước chảy, sỏi trắng, đầu óc dần tĩnh lặng.|Running water, white gravel, a mind growing quiet.|流水声，白色碎石，心渐渐平静。
+Uống cà phê sân bay|Have an airport coffee|喝机场咖啡
+Uống trà trong vườn đá|Tea in the rock garden|在枯山水喝茶
+Xe buýt về thành phố đi 40 phút, taxi 25 phút.|The bus to the city takes 40 minutes, a taxi 25.|去市区巴士40分钟，出租车25分钟。
+Đổi tiền · Exchange|Currency exchange|货币兑换`;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
 for(const line of I18N.split('\n')){const p=line.split('|');if(p.length<3)continue;TRS.en.set(p[0],p[1]);TRS.zh.set(p[0],p[2])}
@@ -6909,7 +6933,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.20.0';
+const APPV='1.21.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -10017,6 +10041,101 @@ const bSpa31=buildSpa;buildSpa=function(){bSpa31();for(const f of[summit31,marke
 const stG31=startGame;startGame=function(st){const r=stG31(st);try{for(const P0 of PLOTS31){const g=V31.hs[P0.id];if(g)g.userData.key=null}syncLand31();applyHome31()}catch(e){logErr('v31.sg',e)}return r};
 function updV31(dt){const F=[updSB31,updSummit31,updMarket31,()=>{V31.lt=(V31.lt||0)-dt;if(V31.lt<=0){V31.lt=2;syncLand31()}}];F.forEach((f,i)=>{if(V31.x&&V31.x.has(i))return;try{f(dt)}catch(e){(V31.x??=new Set()).add(i);try{logErr('v31.'+i,e)}catch(_){}}})}
 SAFEU.push(SAFE(updV31,'v31'));
+
+/* ================= v1.21 · knees and natural poses, softer nights with brighter fairy lights, a glowing ferris wheel, a busier airport, a bigger and more real spa ================= */
+const V32={walk:[],stm:[],rip:null,fall:null,hs:[],tubs:[]};
+/* ---------- 1 · people get knees: real sitting, kneeling, a phone in hand, relaxed arms ---------- */
+const human32=human;human=function(o){const h=human32(o);try{h.knees=h.legs.map(l=>{const cap=l.children[0],shoe=l.children[1];if(!cap||!shoe)return null;const m=cap.material;cap.visible=false;const up=new THREE.Mesh(capsG(.078,.27),m);up.position.set(0,-.21,0);up.castShadow=true;l.add(up);
+  const k=new THREE.Group();k.position.set(0,-.42,0);l.add(k);const lo=new THREE.Mesh(capsG(.074,.27),m);lo.position.set(0,-.21,0);lo.castShadow=true;k.add(lo);l.remove(shoe);shoe.position.y+=.42;k.add(shoe);up.userData.ol=cap.userData.ol;return k})}catch(e){}return h};
+function phone32(h){if(h.ph32)return h.ph32;const fa=h.arms[1].userData.fa;const p=new THREE.Mesh(new THREE.BoxGeometry(.09,.16,.015),new THREE.MeshStandardMaterial({color:'#1a1a22',emissive:'#5a9adf',emissiveIntensity:.35,roughness:.3}));p.position.set(-.05,-.32,.06);p.rotation.set(.3,0,.2);p.visible=false;fa.add(p);h.ph32=p;return p}
+const animH32=animH;animH=function(h,dt,moving,spd=1){animH32(h,dt,moving,spd);try{const K=h.knees;if(!K||!K[0])return;const p=h.pose||'',L=h.legs,A=h.arms,t=performance.now()/1000+(h.look||0);
+  const seated=L[0].rotation.x<-1.15&&L[1].rotation.x<-1.15&&p!=='medi';let k0=0,k1=0;
+  if(seated){k0=k1=1.45}else if(p==='kneel'||p==='kneel29'){k0=1.75;k1=p==='kneel29'?.2:1.75}else if(moving&&!p){k0=Math.max(0,L[0].rotation.x)*1.3+.05;k1=Math.max(0,L[1].rotation.x)*1.3+.05}
+  K[0].rotation.x=k0;K[1].rotation.x=k1;
+  const ph=h.ph32;if(p==='phone'||(p==='sit'&&h!==P.h&&(h.sp32??=Math.random())<.45)){const q=phone32(h);q.visible=true;A[0].rotation.set(-1.05,0,.38);A[1].rotation.set(-1.05,0,-.32);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-1.35;h.head.rotation.set(.38,Math.sin(t*.4)*.08,0)}
+  else{if(ph)ph.visible=false;if(p==='sit'){const sw=h===P.h&&SEAT&&(SEAT.ck30||(V28&&V28.swingI!=null&&SEAT.fx&&SEAT.fx.e===-1&&SEAT.fx.m===10));if(sw){A[0].rotation.set(-2.75,0,.22);A[1].rotation.set(-2.75,0,-.22);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.25}
+   else{A[0].rotation.set(-.62,0,.14);A[1].rotation.set(-.62,0,-.14);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.55;h.b.rotation.x=-.05+Math.sin(t*1.1)*.01;h.head.rotation.y=Math.sin(t*.3)*.25}}}
+  if(p==='sleep'){K[0].rotation.x=K[1].rotation.x=.05}}catch(e){}};
+/* ---------- 2 · softer nights, brighter strings of light ---------- */
+try{BULB28.scale(1.45,1.45,1.45)}catch(e){}
+const light32=light;light=function(){light32();try{if(!S||!$('title').hidden)return;const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t;if(n<=0||P.loc==='bar')return;if(P.mode==='out'||P.loc==='abroad'||P.loc==='summit'){hemi.intensity=Math.min(hemi.intensity,.5+1.05*t+.3*n);sun.intensity=Math.min(sun.intensity,Math.max(.25+2.2*t,.3+.18*n))}}catch(e){}};
+function updGlow32(){if(!S)return;const h=S.min/60,n=clamp((h>=18?(h-18)/1.2:h<6?1:0)+(S.ev==='rain'?.3:0),0,1),t=performance.now()/1000;FL28.forEach((m,i)=>m.emissiveIntensity=n*(2.3+.7*Math.sin(t*2.2+i*1.7)));if(V30&&V30.pl)V30.pl.intensity=Math.min(V30.pl.intensity,1.15);if(V32.cab)V32.cab.emissiveIntensity=n*1.4}
+/* ---------- 3 · the ferris wheel outlined in light ---------- */
+function ferris32(){if(typeof ferris==='undefined'||!ferris)return;const R=6.3;for(const z of[0,.9])for(let i=0;i<64;i++){const a=i/64*6.28,m=new THREE.Mesh(BULB30,FL28[i%5]);m.position.set(Math.cos(a)*R,Math.sin(a)*R,z);m.userData.ol=0;ferris.add(m)}
+ V32.cab=new THREE.MeshStandardMaterial({color:'#fff1c4',emissive:'#ffd27a',emissiveIntensity:0});(ferris.userData.cabs||[]).forEach(cb=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),V32.cab);l.position.set(0,-.55,0);l.userData.ol=0;cb.add(l)});
+ const hub=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,32),FL28[2]);hub.position.z=.45;ferris.add(hub)}
+/* ---------- 4 · airport: security lanes, gate signs, information and exchange desks, a café, travellers with trolleys, hangars and runway lights ---------- */
+function air32(){const I=INT.airport;if(!I)return;const G=I.g,steel=mtl('#c9ced2'),dk=mat('#2f3a44',{roughness:.5});
+ /* security checkpoint between check-in and the gates */
+ const sc=grp();sc.position.set(0,0,3.4);G.add(sc);for(const sx of[-1,1]){const x=sx*4.2;const a=grp();a.position.set(x,0,0);sc.add(a);for(const s of[-1,1])box(a,.18,2.2,.5,mat('#e8edf0',{roughness:.3}),s*.5,0,0,.04);box(a,1.2,.25,.5,mat('#e8edf0'),0,2.2,0,.04);box(a,.3,.12,.05,emi('#5aff7a'),0,2.32,.27,.02);
+  const xr=grp();xr.position.set(x+sx*2,0,0);sc.add(xr);box(xr,1.1,1.2,1.4,mat('#5a6a7a',{roughness:.4}),0,0,0,.08);box(xr,.9,.06,3.6,dk,0,.75,0,.02);for(let k=0;k<3;k++)box(xr,.55,.12,.4,mat('#9aa7b0'),0,.82,-1.3+k*1.2,.03);npc27('airport',sc,x+sx*1,-.8,0,null,{shirt:'#2f3a44',pants:'#2f3a44',acc:0})}
+ const ss=new THREE.Mesh(new THREE.PlaneGeometry(4.4,.6),signMat('Kiểm tra an ninh · Security','#2f3a44','#ffffff'));ss.position.set(0,3.4,3.4);G.add(ss);
+ /* gate signs hanging over the boarding area */
+ [['A1','Tokyo'],['A2','Seoul'],['A3','Paris'],['A4','Sydney']].forEach(([gt,c],i)=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.5),signMat(`Cửa ${gt} · ${c}`,'#f2c14e','#1a1a22'));s.position.set(-13.5+i*9,4.2,-8.5);G.add(s);add(G,cyl(.01,.01,1.5,4),'#555',-13.5+i*9,5.2,-8.5);box(G,1.4,2.4,.12,mat('#3c4a63'),-13.5+i*9,0,-8.86,.03)});
+ /* information desk, currency exchange, café, trolleys, posters, charging station */
+ const desk=(x,z,label,c)=>{const d=grp();d.position.set(x,0,z);G.add(d);box(d,2.4,1,1,mat('#f4f1ea',{roughness:.4}),0,0,0,.2);box(d,2.5,.06,1.1,c,0,1,0,.02);const s=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.45),signMat(label,'#2f6f8f','#ffffff'));s.position.set(0,2.4,0);d.add(s);add(d,cyl(.02,.02,1,4),'#555',0,2.9,0);npc27('airport',d,0,-.7,0,null,{shirt:'#2f6f8f',out:1});return d};
+ desk(-6,13.6,'Thông tin · Information','#2f6f8f');desk(6,13.6,'Đổi tiền · Exchange','#e0a820');
+ const cf=grp();cf.position.set(12.5,0,-5);G.add(cf);box(cf,3.2,1.05,1,mat('#6b4a35',{map:TX.wood}),0,0,0,.08);box(cf,3.3,.06,1.1,'#2a2a2e',0,1.05,0,.02);box(cf,.4,.45,.35,mtl('#b9c0c6'),-1,1.1,0,.03);const cs=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),signMat('Cà phê sân bay','#6b4a35','#ffe7b0'));cs.position.set(0,2.4,-.2);cf.add(cs);npc27('airport',cf,0,-.7,0,'work',{shirt:'#6b4a35',apron:'#f4efe6'});
+ for(const[x,z]of[[10.6,-2.8],[12.5,-2.8],[14.4,-2.8]]){add(G,cyl(.35,.35,.04,14),'#f4efe6',x,.74,z);add(G,cyl(.04,.04,.74,8),'#555',x,.37,z)}
+ for(let i=0;i<6;i++){const tr=grp();tr.position.set(-10+i*.55,0,15.6);G.add(tr);box(tr,.5,.06,.8,steel,0,.25,0,.02);box(tr,.5,.5,.04,steel,0,.25,-.4,.01);for(const sx of[-.2,.2])add(tr,cyl(.06,.06,.04,8),'#222',sx,.06,.3).rotation.z=Math.PI/2}
+ [['Tokyo','#e8576b'],['Paris','#3f6fbf'],['Sydney','#e8a33d'],['Seoul','#5f9a6e']].forEach(([c,col],i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.2),signMat(c,col,'#ffffff'));p.position.set(i<2?-19.75:19.75,2.2,-2+(i%2)*6);p.rotation.y=i<2?Math.PI/2:-Math.PI/2;G.add(p)});
+ const ch=grp();ch.position.set(-12,0,-4.6);G.add(ch);box(ch,.6,1.4,.4,mat('#2f6f8f'),0,0,0,.06);for(let k=0;k<4;k++)box(ch,.08,.05,.02,emi('#5aff7a'),-.18+k*.12,1.2,.21,.01);
+ try{AIRB.push([0,3.4,6.2,.3],[-6,13.6,1.3,.6],[6,13.6,1.3,.6],[12.5,-5,1.7,.6])}catch(e){}
+ /* travellers rolling suitcases along the hall */
+ const paths=[[[-14,12],[-14,-1],[-2,-1],[-2,12]],[[14,12],[14,0],[3,0],[3,12]],[[-8,10],[8,10]]];paths.forEach((pt,i)=>{for(let k=0;k<2;k++){const h=human({...randLook()});G.add(h.g);const v=grp();box(v,.36,.55,.22,mat(pick(['#c8213a','#2f6f8f','#3a3a40','#e8a33d','#9a5aa8'])),0,.05,0,.06);add(v,cyl(.012,.012,.4,4),'#333',0,.78,-.1);h.g.add(v);v.position.set(.38,0,-.35);v.scale.setScalar(1.25);V32.walk.push({h,pt,i:k*2%pt.length,t:0,sp:1+Math.random()*.4})}});
+ /* hangars instead of plain blocks, runway edge lights, a windsock, apron vehicles */
+ G.children.forEach(c=>{if(c.isMesh&&Math.abs(c.position.z+75)<.5&&c.position.y>=0)c.visible=false});
+ for(let i=0;i<6;i++){const x=-60+i*22,hg=grp();hg.position.set(x,0,-75);G.add(hg);const r=add(hg,new THREE.CylinderGeometry(6,6,10,20,1,false,0,Math.PI),mat(i%2?'#c9d2d8':'#d9d4cb',{side:THREE.DoubleSide,roughness:.5}),0,0,0);r.rotation.z=Math.PI/2;r.rotation.y=Math.PI/2;box(hg,11.8,5.5,.2,mat('#7a8690'),0,0,5,.02);const t=new THREE.Mesh(new THREE.PlaneGeometry(6,.9),signMat('Hangar '+(i+1),'#2f3a44','#ffffff'));t.position.set(0,4.5,5.12);hg.add(t)}
+ V32.rl=new THREE.MeshStandardMaterial({color:'#bfe0ff',emissive:'#9ad0ff',emissiveIntensity:1.2});for(let i=0;i<40;i++)for(const z of[-56.6,-47.4]){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,6,4),V32.rl);l.position.set(-95+i*5,.1,z);l.userData.ol=0;G.add(l)}
+ const ws=grp();ws.position.set(24,0,-30);G.add(ws);add(ws,cyl(.06,.06,5,6),'#ddd',0,2.5,0);const sk=add(ws,new THREE.ConeGeometry(.35,1.8,10,1,true),dbl('#ff7a2a'),.9,4.8,0);sk.rotation.z=Math.PI/2;V32.sock=sk;
+ for(let i=0;i<4;i++){const c=grp();c.position.set(-4+i*1.6,0,-15);G.add(c);box(c,1.3,.5,.9,mat(i?'#6a7a84':'#f2c14e'),0,.15,0,.06);for(let k=0;k<3;k++)box(c,.35,.3,.35,mat(pick(['#c8213a','#2f6f8f','#3a3a40'])),-.35+k*.35,.65,0,.04)}
+ const stairs=grp();stairs.position.set(-8.8,0,-19);G.add(stairs);box(stairs,1.6,.6,3,mat('#e8edf0'),0,0,0,.05);for(let k=0;k<8;k++)box(stairs,1.2,.08,.35,mtl('#b9c0c6'),0,.7+k*.32,-1.2+k*.3,.01);
+ /* security spot: a beep, then you're through */
+ airSpot32.push({x:-4.2,z:4.4,label:'Qua cửa an ninh',ic:'key',fn:async()=>{await perform('cheer',900,null);sfx(Math.random()<.2?'bad':'good');toast(tr(Math.random()<.2?'Bíp! Bạn quên chìa khóa trong túi. Soi lại, mọi thứ ổn.':'Qua cửa an ninh suôn sẻ. Mời bạn ra cửa ra máy bay.'))}},{x:-6,z:12.4,label:'Hỏi quầy thông tin','ic':'chat',fn:()=>toast(tr(pick(['Chuyến bay sớm nhất hiển thị trên bảng khởi hành, cửa A1–A4.','Xe buýt về thành phố đi 40 phút, taxi 25 phút.','Phòng chờ có ổ sạc điện thoại miễn phí cạnh quầy vé.'])),1)},{x:12.5,z:-3.6,label:'Uống cà phê sân bay','ic':'cup',fn:async()=>{if(S.money<55000)return toast(tr('Không đủ tiền.'));S.money-=55000;await perform('drink',1800,null);feed(6,2,5);toast(tr('Ly cà phê sữa đá trước giờ bay.'))}})}
+const airSpot32=[];const updSp32=updSpots27;updSpots27=function(){updSp32();if(ZNEAR||P.mode!=='in'||P.loc!=='airport'||SEAT||P.lock)return;const lx=P.x-AIR_O.x,lz=P.z-AIR_O.z;for(const s of airSpot32)if(Math.hypot(lx-s.x,lz-s.z)<1.4){ZNEAR=s;return}};
+function updAir32(dt){if(P.loc!=='airport')return;V32.walk.forEach(w=>{const g=w.h.g,tg=w.pt[(w.i+1)%w.pt.length],dx=tg[0]-g.position.x,dz=tg[1]-g.position.z,d=Math.hypot(dx,dz);if(d<.15){w.i=(w.i+1)%w.pt.length;return}const s=Math.min(d,1.1*w.sp*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;g.rotation.y=Math.atan2(dx,dz);animH(w.h,dt,true,.8)});if(V32.sock)V32.sock.rotation.x=Math.sin(performance.now()/700)*.15}
+/* ---------- 5 · the spa grows: waterfall into the hot spring, cedar barrel tubs, a zen garden, a reception, steam that rises around you ---------- */
+function spa32(){const I=INT.spa;if(!I)return;const S0=I.g,wd=mat('#8a5a3a',{map:TX.wood}),lt=mat('#c9a06b',{map:TX.wood}),st=matT('#a8a49a',TX.plaster);
+ /* wider grounds: stone paving and new deck wings, fence pushed out */
+ box(S0,34,.08,26,mat('#9a958a',{roughness:.9}),0,-.14,0,.02);box(S0,5.4,.2,18,mat('#b98a5a',{map:TX.wood}),13.7,-.1,0,.02);box(S0,5.4,.2,18,mat('#b98a5a',{map:TX.wood}),-13.7,-.1,0,.02);
+ S0.children.forEach(c=>{if(c.isMesh&&c.geometry&&c.geometry.type==='CylinderGeometry'&&Math.abs(c.position.y-1.5)<.01){if(Math.abs(c.position.x-11)<.01)c.position.x=16.5;else if(Math.abs(c.position.z+9)<.01&&c.position.x>=-11)c.scale.y=1}});
+ for(let i=0;i<12;i++){add(S0,cyl(.1,.1,3,8),soft('#8fa86a'),11.2+i*.48,1.5,-9);add(S0,cyl(.1,.1,3,8),soft('#8fa86a'),-11.2-i*.48,1.5,-9)}for(let i=0;i<20;i++)add(S0,cyl(.1,.1,3,8),soft('#8fa86a'),-16.5,1.5,-9+i*.95);
+ /* waterfall tumbling over rocks into the hot spring */
+ const wf=grp();wf.position.set(-3,0,-6.8);S0.add(wf);for(let i=0;i<9;i++){const r=add(wf,new THREE.IcosahedronGeometry(.8+Math.random()*.6,0),st,-2+i*.5,.4+Math.sin(i)*.6+(i>2&&i<6?1.4:0),-.6+Math.random()*.4);r.rotation.set(Math.random(),Math.random(),0)}
+ const ft=new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=32;c.height=128;const x=c.getContext('2d');for(let i=0;i<40;i++){x.fillStyle=`rgba(255,255,255,${.3+Math.random()*.5})`;x.fillRect(Math.random()*32,Math.random()*128,2,8+Math.random()*20)}return c})());ft.wrapS=ft.wrapT=THREE.RepeatWrapping;
+ const fall=new THREE.Mesh(new THREE.PlaneGeometry(1.4,2.4),new THREE.MeshBasicMaterial({map:ft,color:'#dff4ff',transparent:true,opacity:.8,depthWrite:false}));fall.position.set(0,1.5,.2);fall.userData.ol=0;wf.add(fall);V32.fall=ft;
+ for(let i=0;i<6;i++){const m=add(wf,sphS(.25),mat('#ffffff',{transparent:true,opacity:.35,depthWrite:false}),(Math.random()-.5)*1.2,.35,.6);m.castShadow=false;m.userData.ol=0;V32.stm.push({m,t:Math.random(),y0:.35,sp:.9,w:.6})}
+ /* steam drifting off the hot spring */
+ for(let i=0;i<14;i++){const a=Math.random()*6.28,m=add(S0,sphS(.5),mat('#ffffff',{transparent:true,opacity:.2,depthWrite:false}),-3+Math.cos(a)*3.2,.4,-3+Math.sin(a)*2);m.castShadow=false;m.userData.ol=0;V32.stm.push({m,t:Math.random(),y0:.4,sp:.25,w:1.6})}
+ /* cedar barrel tubs on the east wing */
+ for(let i=0;i<3;i++){const z=-5+i*4.2,tb=grp();tb.position.set(13.6,0,z);S0.add(tb);add(tb,cyl(1.05,1,1,22),lt,0,.5,0);for(const y of[.2,.8])add(tb,new THREE.TorusGeometry(1.04,.04,6,24),mtl('#5a4a3a'),0,y,0).rotation.x=Math.PI/2;const w=add(tb,cyl(.95,.95,.04,22),glz(i===1?'#c9a86a':'#9ad8c8',.8),0,.85,0);for(let k=0;k<6;k++)add(tb,sphS(.07),soft(i===1?'#e8a33d':'#f4a1b5'),Math.cos(k)*.5,.88,Math.sin(k)*.5);
+  for(let k=0;k<3;k++){const m=add(tb,sphS(.35),mat('#ffffff',{transparent:true,opacity:.18,depthWrite:false}),0,1,0);m.castShadow=false;m.userData.ol=0;V32.stm.push({m,t:k/3,y0:1,sp:.3,w:.5,p:tb})}V32.tubs.push({x:13.6,z})}
+ const tn=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),signMat('Bồn gỗ thảo dược','#5a3a2a','#ffe7b0'));tn.position.set(13.6,2.2,-7.6);S0.add(tn);
+ /* zen garden on the west wing: raked gravel, stones, a stone lantern and a tea table */
+ box(S0,4.6,.06,6,mat('#e8e2d2',{roughness:1}),-13.7,0,-3,.02);for(let i=0;i<9;i++)box(S0,4.4,.01,.04,'#cfc6b0',-13.7,.07,-5.7+i*.65);for(const[x,z,s]of[[-14.6,-4.6,.6],[-12.8,-2,.45],[-14,-.8,.35]]){const r=add(S0,new THREE.IcosahedronGeometry(s,1),soft('#7a776e'),x,s*.5,z);r.scale.y=.7}
+ const tl=grp();tl.position.set(-13.7,0,3.6);S0.add(tl);box(tl,1.4,.35,.9,lt,0,0,0,.05);for(const sx of[-.9,.9])box(tl,.5,.1,.5,soft('#8a5a3a'),sx,.02,0,.05);add(tl,cyl(.12,.1,.12,10),soft('#e8e2d6'),0,.42,0);for(const sx of[-.3,.3])add(tl,cyl(.05,.04,.06,8),soft('#e8e2d6'),sx,.39,.15);
+ /* reception with towels and a garden of bamboo lanterns */
+ const rc=grp();rc.position.set(0,0,8.4);S0.add(rc);box(rc,3,1,.8,wd,0,0,0,.06);for(let k=0;k<5;k++)box(rc,.5,.12,.35,soft(['#ffffff','#e8e2d6','#c9d8c8'][k%3]),-1+k*.5,1,0,.04);npc27('spa',rc,0,-.6,0,null,{shirt:'#5a6a4a',out:0});
+ V32.lan=new THREE.MeshStandardMaterial({color:'#fff1c4',emissive:'#ffb85a',emissiveIntensity:0});for(const[x,z]of[[-11.5,-8],[11.5,-8],[-11.5,8],[11.5,8],[16,-2],[-16,2],[16,6],[-16,-6]]){add(S0,cyl(.05,.05,1.4,6),'#5a4a3a',x,.7,z);const l=add(S0,cyl(.18,.18,.4,10),V32.lan,x,1.55,z);l.castShadow=false}
+ try{ZONES;}catch(e){}V32.ripG=null;
+ /* spots for the new features */
+ V32.tubs.forEach((t,i)=>spot27('spa',t.x-1.4,t.z,1.2,'Ngâm bồn gỗ thảo dược','pot',()=>{if(S.money<180000)return toast(tr('Không đủ tiền.'));S.money-=180000;bump('spa');stay27({x:t.x,z:t.z,y:.2,ry:-Math.PI/2,pose:'soak',out:[t.x-1.5,t.z],fx:{e:16,m:14},lim:60,label:'tub',say:tr('Nước gỗ tuyết tùng thơm dịu, cánh hoa trôi quanh vai… (chạm Đứng dậy để ra)')})}));
+ spot27('spa',-13.7,1.6,1.4,'Thiền trong vườn đá','sun',()=>stay27({x:-13.7,z:.8,y:0,ry:Math.PI,pose:'medi',out:[-13.7,1.8],fx:{m:12,e:4},lim:30,say:tr('Tiếng nước chảy, sỏi trắng, đầu óc dần tĩnh lặng.')}));
+ spot27('spa',-13.7,4.8,1.2,'Uống trà trong vườn đá','cup',()=>stay27({x:-13.7+.9,z:3.6,y:.1,ry:-Math.PI/2,pose:'sit',out:[-13.7,4.8],fx:{m:10,e:6},lim:30,say:tr('Một ấm trà sen nóng, ngắm vườn đá yên ả.')}))}
+/* steam, ripples around you as you soak, hot stones on your back during massage */
+function updSpa32(dt){if(P.loc!=='spa')return;const t=performance.now()/1000;if(V32.fall)V32.fall.offset.y-=dt*1.4;V32.stm.forEach(s=>{s.t=(s.t+dt*s.sp*.3)%1;s.m.position.y=s.y0+s.t*s.w*2;s.m.scale.setScalar(.5+s.t*1.3);s.m.material.opacity=(1-s.t)*.28});
+ if(!V32.rip){V32.rip=new THREE.Mesh(new THREE.TorusGeometry(.45,.02,6,28),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.5,depthWrite:false}));V32.rip.rotation.x=Math.PI/2;V32.rip.userData.ol=0;scene.add(V32.rip);
+  V32.stones=grp();for(let i=0;i<4;i++){const s=add(V32.stones,sphS(.07),mat('#2a2a2e',{roughness:.3}),0,0,-.12+i*.08);s.scale.set(1,.45,1)}scene.add(V32.stones)}
+ const soak=SEAT&&SEAT.pose==='soak',mass=SEAT&&SEAT.pose==='prone';V32.rip.visible=!!soak;if(soak){const k=(t*.6)%1;V32.rip.position.set(P.x,SEAT.label==='tub'?.86:.36,P.z);V32.rip.scale.setScalar(1+k*1.6);V32.rip.material.opacity=.5*(1-k)}
+ V32.stones.visible=!!mass;if(mass){V32.stones.position.set(P.x,P.y+.42,P.z);V32.stones.rotation.y=P.ry;if(SPA27&&SPA27.ms)SPA27.ms.pose='massage'}
+ if(V32.lan){const h=S.min/60;V32.lan.emissiveIntensity=h>=17.5||h<6?1.3:.15}}
+/* the spa's walkable area matches the bigger grounds */
+const bounds32=bounds;bounds=function(){if(P.loc==='spa')return[SPA_O.x-16,SPA_O.x+16,SPA_O.z-8.4,SPA_O.z+9.6];return bounds32()};
+const spaBK32=spaBlocked;spaBlocked=function(x,z){if(spaBK32(x,z))return true;const lx=x-SPA_O.x,lz=z-SPA_O.z;if(V32.tubs.some(t=>Math.hypot(lx-t.x,lz-t.z)<1.05))return true;if(Math.abs(lx)<1.6&&Math.abs(lz-8.4)<.5)return true;return Math.abs(lx+3)<2.4&&Math.abs(lz+7.2)<1}
+/* ---------- 6 · build and per-frame ---------- */
+const bSpa32=buildSpa;buildSpa=function(){bSpa32();for(const f of[ferris32,air32,spa32])try{f()}catch(e){logErr('v32.build',e)}};
+function updV32(dt){const F=[updGlow32,updAir32,updSpa32];F.forEach((f,i)=>{if(V32.x&&V32.x.has(i))return;try{f(dt)}catch(e){(V32.x??=new Set()).add(i);try{logErr('v32.'+i,e)}catch(_){}}})}
+SAFEU.push(SAFE(updV32,'v32'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
