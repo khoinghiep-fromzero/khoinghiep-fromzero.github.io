@@ -8281,7 +8281,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.32.0';
+const APPV='1.33.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -12646,7 +12646,7 @@ function trail38(){const O=TR38.O,g=grp();g.position.copy(O);scene.add(g);V38.tr
  const stp=new THREE.InstancedMesh(new THREE.BoxGeometry(1.6,.12,.3),matT('#8a6a4c',TX.wood),60),o=new THREE.Object3D();let n=0;for(let z=TR38.z0-2;z>TR38.z1+2&&n<60;z-=1.8){if(trSt38(trX38(z),z))continue;o.position.set(trX38(z),trB38(z)+.04,z);o.rotation.y=Math.atan2(trX38(z-.5)-trX38(z+.5),-1)+Math.PI/2;o.updateMatrix();stp.setMatrixAt(n++,o.matrix)}stp.count=n;stp.receiveShadow=true;g.add(stp);
  /* pines, broadleaf trees and rocks on the slopes, bamboo in the grove */
  const pts=[];for(let i=0;i<2400&&pts.length<(MOB?170:260);i++){const x=(Math.random()-.5)*W*.96,z=(Math.random()-.5)*D*.96,d=Math.abs(x-trX38(z));if(d<4.6||trSt38(x,z))continue;if(Math.abs(z-2)<9&&d<10)continue;pts.push([x,z,.8+Math.random()*.9,Math.random()])}
- const tr=new THREE.InstancedMesh(cyl(.12,.18,1.4,6),mat('#6b4a35'),pts.length),cones=[0,1,2].map(i=>new THREE.InstancedMesh(new THREE.ConeGeometry(1.2-i*.3,1.6,7),LEAFP[i],pts.length));pts.forEach(([x,z,s],i)=>{const y=trH38(x,z);o.position.set(x,y+.7*s,z);o.rotation.set(0,Math.random()*6,0);o.scale.setScalar(s);o.updateMatrix();tr.setMatrixAt(i,o.matrix);cones.forEach((m,j)=>{o.position.set(x,y+(1.6+j*.9)*s,z);o.updateMatrix();m.setMatrixAt(i,o.matrix)})});[tr,...cones].forEach(m=>{m.castShadow=true;m.userData.nf34=1;g.add(m)});
+ const trk=new THREE.InstancedMesh(cyl(.12,.18,1.4,6),mat('#6b4a35'),pts.length),cones=[0,1,2].map(i=>new THREE.InstancedMesh(new THREE.ConeGeometry(1.2-i*.3,1.6,7),LEAFP[i],pts.length));pts.forEach(([x,z,s],i)=>{const y=trH38(x,z);o.position.set(x,y+.7*s,z);o.rotation.set(0,Math.random()*6,0);o.scale.setScalar(s);o.updateMatrix();trk.setMatrixAt(i,o.matrix);cones.forEach((m,j)=>{o.position.set(x,y+(1.6+j*.9)*s,z);o.updateMatrix();m.setMatrixAt(i,o.matrix)})});[trk,...cones].forEach(m=>{m.castShadow=true;m.userData.nf34=1;g.add(m)});
  const rk=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.6,0),mat('#9a958a',{roughness:1,flatShading:true}),70);for(let i=0;i<70;i++){const z=(Math.random()-.5)*D*.95,x=trX38(z)+(Math.random()<.5?-1:1)*(2.8+Math.random()*6);o.position.set(x,trH38(x,z)+.1,z);o.rotation.set(Math.random()*3,Math.random()*3,0);o.scale.set(.6+Math.random()*1.4,.5+Math.random(),.6+Math.random()*1.2);o.updateMatrix();rk.setMatrixAt(i,o.matrix)}rk.userData.nf34=1;g.add(rk);
  const bz=2,bx=trX38(bz)-5;const bam=new THREE.InstancedMesh(cyl(.06,.07,5,6),mat('#7fae4a',{roughness:.6}),120),bl=new THREE.InstancedMesh(sphG(.5),mat('#6f9f3a'),120);let nb=0;for(let i=0;i<500&&nb<120;i++){const x=bx+(Math.random()-.5)*16,z=bz+(Math.random()-.5)*14;if(Math.hypot(x-bx,z-bz)<3.6||Math.abs(x-trX38(z))<3.2||(z>bz-1&&Math.abs(x-bx)<8))continue;const y=trH38(x,z),h=3.5+Math.random()*2.5;o.position.set(x,y+h/2,z);o.rotation.set((Math.random()-.5)*.15,0,(Math.random()-.5)*.15);o.scale.set(1,h/5,1);o.updateMatrix();bam.setMatrixAt(nb,o.matrix);o.position.set(x,y+h,z);o.scale.set(1.2,.7,1.2);o.updateMatrix();bl.setMatrixAt(nb,o.matrix);nb++}bam.count=bl.count=nb;bam.userData.nf34=bl.userData.nf34=1;g.add(bam,bl);
  const fl=new THREE.InstancedMesh(sphG(.08),mat('#ffffff'),220);for(let i=0;i<220;i++){const z=(Math.random()-.5)*D*.95,x=trX38(z)+(Math.random()<.5?-1:1)*(1.9+Math.random()*2.5);o.position.set(x,trH38(x,z)+.1,z);o.scale.setScalar(.7+Math.random()*.6);o.rotation.set(0,0,0);o.updateMatrix();fl.setMatrixAt(i,o.matrix);fl.setColorAt(i,c.set(pick(['#f2c14e','#ffffff','#e8576b','#b48fd6','#f4b6c2'])))}g.add(fl);
@@ -13661,7 +13661,7 @@ function updGov43(){const now=performance.now();if(!V43.last){V43.last=now;retur
  if(V43.slow>4000&&V43.lvl<LV43.length-1){V43.lvl++;V43.slow=0;applyPR43();V43.olDirty=1}
  else if(V43.fast>12000&&V43.lvl>0){V43.lvl--;V43.fast=0;applyPR43();V43.olDirty=1}}
 function setGfx43(m){V43.mode=m;try{localStorage.setItem('kn_gfx',m)}catch(e){}if(m==='auto')V43.lvl=0;applyPR43();V43.olDirty=1;toast(tr(m==='hi'?'Đồ hoạ: Đẹp nhất':m==='eco'?'Đồ hoạ: Tiết kiệm pin':'Đồ hoạ: Tự động theo máy'))}
-Object.assign(DO,{gfx43:a=>{setGfx43(a);if(cur==='sys')render()}});
+Object.assign(DO,{gfx43:a=>{setGfx43(a);if(cur&&cur[0]==='sys')render()}});
 {const _s=PANEL.sys;PANEL.sys=function(...a){const r=_s(...a);try{const b=(k,l,s,ic)=>btn(l,'gfx43:'+k,false,tr(s),V43.mode===k?'pri':'',ic);r[1]=sec('Đồ hoạ',b('auto','Tự động theo máy','Tự giảm độ nét khi máy chậm, tăng lại khi máy rảnh','sparkle')+b('hi','Đẹp nhất','Nét nhất, bóng đổ mượt nhất · tốn pin hơn','star')+b('eco','Tiết kiệm pin','Mượt và mát máy hơn, hình hơi mềm hơn','leaf'))+r[1]}catch(e){}return r}}
 /* the far-detail culling radius follows the setting too */
 {const _p=updPerf42;updPerf42=function(dt){if(typeof dist!=='undefined'){const k=gfx43().cull;const d0=dist;try{dist=d0*k-(1-k)*40;return _p(dt)}finally{dist=d0}}return _p(dt)}}
@@ -13682,6 +13682,18 @@ function freezeTick43(dt){const F=V43.fz;if(!F)return;if(F.step<3){const now=per
 function updV43(dt){if(!S)return;if(!V43.init&&V42.init){V43.init=1;for(const f of[olBuild43,applyPR43,freezeStart43])try{f()}catch(e){logErr('v43.init.'+f.name,e)}}
  const F=[updOL43,updShadow43,updGov43,updStuck43,freezeTick43];F.forEach((f,i)=>{if(V43.x&&V43.x.has(i))return;try{f(dt)}catch(e){(V43.x??=new Set()).add(i);try{logErr('v43.'+i,e)}catch(_){}}})}
 SAFEU.push(SAFE(updV43,'v43'));
+
+/* ================= v1.33 · activities: every action has its sound, a little more body language, and the cinema claw machine works ================= */
+const V44={init:0,x:null};
+/* ---------- 1 · the claw machine in the cinema lobby (the same game as the fun park, with its own prize chute) ---------- */
+DO.claw=async()=>{if(S.money<20000)return toast(tr('Không đủ tiền.'));const o=openSheet;let once=true;openSheet=function(k,...a){if(once&&k==='fun'){once=false;openSheet=o;return}return o.call(this,k,...a)};try{await arcade('claw')}finally{openSheet=o}};
+/* ---------- 2 · actions that were silent get a sound, and a short gesture before a time skip ---------- */
+const SND44={'Cho thú ăn cỏ khô ở máng':'pour','Đánh đàn guitar hát quanh lửa':'pluck','Câu cá trên cầu gỗ':'splash','Câu cá ở cầu cảng':'splash','Cho sóc ăn hạt dẻ':'tick','Đánh cầu lông':'click','Dạo biển hoa ngắm ong bướm':'chime','Thả diều cùng các bạn nhỏ':'chime','Xin xăm':'tick','Quét sân cùng sư thầy':'step','Làm thêm ca bán hàng':'cash','Vào Trung tâm Thị thực & Xuất cảnh':'door','Rửa mặt bên suối mát':'splash','Cho khỉ ăn chuối':'tick','Cho gấu trúc ăn măng trúc':'tick','Vuốt ve nai rừng':'chime','Ngắm thác nước':'splash'};
+const POSE44={'Dạo biển hoa ngắm ong bướm':['cheer',1200]};
+function wrap44(s){if(s.w44)return;const snd=SND44[s.label],po=POSE44[s.label];if(!snd&&!po)return;const f=s.fn;s.w44=1;s.fn=async function(...a){try{snd&&sfx(snd)}catch(e){}if(po&&!P.lock){try{await perform(po[0],po[1],null)}catch(e){}}return f.apply(this,a)}}
+function snd44(){for(const s of OUT28)wrap44(s);if(typeof V27!=='undefined'&&V27.spots)for(const k in V27.spots)for(const s of V27.spots[k])wrap44(s)}
+function updV44(dt){if(!S)return;if(!V44.init&&typeof V43!=='undefined'&&V43.init){V44.init=1;try{snd44()}catch(e){logErr('v44.snd',e)}}V44.t=(V44.t||0)+dt;if(V44.init&&V44.t>6){V44.t=0;try{snd44()}catch(e){}}}
+SAFEU.push(SAFE(updV44,'v44'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
