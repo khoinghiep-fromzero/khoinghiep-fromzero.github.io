@@ -278,6 +278,15 @@ img.pt29,.pt29{width:64px;height:64px;border-radius:50%;background:radial-gradie
 #upd40{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translateX(-50%);z-index:95;width:min(92vw,380px);background:var(--paper);border-radius:18px;padding:14px 14px 12px;box-shadow:0 14px 40px rgba(20,10,5,.35);display:flex;flex-direction:column;gap:6px;border:2px solid #e39b2a}
 #upd40[hidden]{display:none}#upd40 b{font:800 15px var(--disp);color:var(--slate)}#upd40 span{font-size:13.5px}#upd40 small{color:var(--mut);font-size:12px}#upd40 div{display:flex;gap:8px;margin-top:4px}#upd40 .go{flex:1}
 .bd40{width:min(92vw,380px);background:var(--paper);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(20,10,5,.4)}.bd40 .cr{position:relative;height:150px;border-radius:14px;background:linear-gradient(#cfe8f2,#9fd0a8)}.bd40 .cr .sh{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #f2c14e}.bd40 .hz{position:absolute;right:6%;top:15%;bottom:15%;width:12%;border-radius:10px;background:rgba(255,255,255,.55);border:2px dashed #3f8f5a}.bd40 .sc{margin:0;text-align:center;font-weight:700}
+#arr42{position:fixed;inset:0;z-index:80;background:rgba(15,22,32,.72);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:opacity .3s}
+#arr42.out{opacity:0}
+#arr42 .a42{background:#fbf8f2;border-radius:22px;padding:20px 18px 16px;max-width:360px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:inherit;color:#2f3a3a}
+#arr42 .a42h{display:flex;gap:12px;align-items:center;margin-bottom:12px}#arr42 .a42h b{display:block;font-size:19px}#arr42 .a42h small{color:#6b7575;font-size:13px}
+#arr42 ol{list-style:none;margin:0 0 14px;padding:0}#arr42 li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;opacity:.28;transition:opacity .35s,background .35s;font-size:14.5px}
+#arr42 li.on{opacity:1;background:#eef4ee}#arr42 li svg{width:20px;height:20px;flex:none;color:#4f7a6a}
+#arr42 .a42b{width:100%;border:0;border-radius:14px;padding:13px;background:#4f7a6a;color:#fff;font-weight:700;font-size:15.5px;font-family:inherit}
+#home42{position:fixed;left:14px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 15px;background:#1f5d8a;color:#fff;font-weight:700;font-size:14.5px;font-family:inherit;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+#home42 svg{width:18px;height:18px}#home42[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -6081,6 +6090,24 @@ Bánh ngọt · 25k|Pastry · 25k|甜点 · 25k
 Bánh kem · 180k|Cake · 180k|蛋糕 · 180k
 Bông lan · 30k|Sponge cake · 30k|海绵蛋糕 · 30k
 Ánh Trăng · Live Music|Moonlight · Live Music|月光 · 现场音乐
+Chào mừng về nước!|Welcome home!|欢迎回国！
+Chào mừng đến|Welcome to|欢迎来到
+ngày ở|days in|天，在
+Hạ cánh an toàn tại sân bay Thành phố Tương Lai|Landed safely at Future City airport|安全降落未来城机场
+Nhập cảnh: quét hộ chiếu, cán bộ đóng dấu "Welcome home"|Immigration: passport scanned and stamped "Welcome home"|入境：扫描护照，盖上“欢迎回家”章
+Nhận hành lý ở băng chuyền số 3|Collect your bags at carousel 3|在3号转盘领取行李
+Lên xe buýt sân bay về trung tâm thành phố|Take the airport bus into the city centre|乘机场大巴回市中心
+Hạ cánh tại|Landed in|降落在
+Kiểm tra hộ chiếu|Passport check|护照检查
+thị thực lao động|work visa|工作签证
+miễn thị thực|visa-free|免签
+thị thực du lịch|tourist visa|旅游签证
+Nhận hành lý và qua hải quan|Collect bags and clear customs|领取行李并通过海关
+Đón xe vào trung tâm|Ride into the centre|乘车前往市中心
+Bắt đầu khám phá|Start exploring|开始探索
+Về nước|Fly home|回国
+ĐANG CHIẾU TẠI RẠP|NOW SHOWING|正在上映
+Mua vé ở quầy để xem phim|Buy a ticket at the box office to watch|请到售票处购票观影
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8244,7 +8271,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.30.0';
+const APPV='1.31.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -13319,7 +13346,8 @@ function treeFix41(){const big=[];for(const L of LOC)if(L.hw)big.push({x:L.x,z:L
  for(const t of T){if(!t.g.visible)continue;const s=t.g.scale.x||1,cr=1.25*s*.85;const d0=rd(t,t.x,t.z);if(d0>=cr)continue;
   let best=null;for(const R of[.5,.9,1.3,1.8,2.4])for(let a=0;a<16&&!best;a++){const x=t.x+Math.cos(a*.3927)*R,z=t.z+Math.sin(a*.3927)*R;if(rd(t,x,z)<cr||blockedRaw(x,z,.45)||(typeof onPath==='function'&&onPath(x,z,.25)))continue;if(T.some(u=>u!==t&&u.g.visible&&Math.hypot(u.x-x,u.z-z)<1.5))continue;best=[x,z]}
   if(best){t.g.position.x+=best[0]-t.x;t.g.position.z+=best[1]-t.z;t.x=best[0];t.z=best[1];mv++}
-  else if(d0>.25){const k=Math.max(.6,d0/(1.25*.85));t.g.scale.setScalar(Math.min(s,k));t.r=1.25*t.g.scale.x;sh++}else{t.g.visible=false;hid++}}
+  else if(d0>.25){const k=Math.max(.6,d0/(1.25*.85));t.g.scale.setScalar(Math.min(s,k));t.r=1.25*t.g.scale.x;sh++}else{t.g.visible=false;t.hid41=1;hid++}}
+ for(let i=OCC.length-1;i>=0;i--)if(OCC[i].hid41){OCC[i].g.visible=false;OCC.splice(i,1)}
  V41.fix.trees={hid,mv,sh}}
 /* lamp posts that stand inside a canopy (not only right on the trunk) are hidden */
 function poleFix41(){if(!V40.dc)return;const trunks=OCC.filter(t=>t.g&&t.g.visible!==false).map(t=>[t.x,t.z,1.25*(t.g.scale.x||1)]);const v=new THREE.Vector3();let n=0;world.traverse(m=>{if(!m.isMesh||!m.visible||m.geometry.type!=='CylinderGeometry')return;const p=m.geometry.parameters;if(!(p.radiusTop<=.13&&p.radiusBottom<=.16))return;m.getWorldPosition(v);const h=p.height*(m.scale.y||1);if(h<2.2||h>6.6||Math.abs(v.y-h/2)>.5)return;const c=m.material&&m.material.color;if(!c||(.299*c.r+.587*c.g+.114*c.b)>.16)return;
@@ -13506,6 +13534,102 @@ function updV41(dt){if(!S)return;if(!V41.init&&$('title').hidden&&V38.init&&V40.
  V41.t+=dt;if(V41.init&&V41.t>5){V41.t=0;try{spotFix41()}catch(e){}}
  const F=[updNat41];F.forEach((f,i)=>{if(V41.x&&V41.x.has(i))return;try{f(dt)}catch(e){(V41.x??=new Set()).add(i);try{logErr('v41.'+i,e)}catch(_){}}})}
 SAFEU.push(SAFE(updV41,'v41'));
+
+/* ================= v1.31 · clean-up and speed: benches, seated people, light strings, roof LEDs, see-through walls indoors, the cinema screen, coming home from abroad, and a lighter scene ================= */
+const V42={init:0,x:null,t:0,fx:{},fade:new Map(),fadeT:0,rem:[],cells:null,cullT:0};
+/* ---------- 1 · the four needs can never turn into "nothing": a bad number is refused and logged, an old broken save is repaired ---------- */
+function guard42(){if(!S||S.__g42)return;for(const k of['energy','mood','sat','hyg']){let v=S[k];if(!(typeof v==='number'&&isFinite(v))){if(k==='hyg'&&v===undefined){continue}v=k==='hyg'?70:60;try{logErr('v42.fix.'+k,new Error('repaired '+String(S[k])))}catch(e){}}
+  Object.defineProperty(S,k,{configurable:true,enumerable:true,get(){return v},set(n){if(typeof n==='number'&&isFinite(n))v=n;else{try{logErr('v42.nan.'+k,new Error(String(n)))}catch(e){}}}})}
+ Object.defineProperty(S,'__g42',{value:1,enumerable:false,configurable:true})}
+/* ---------- 2 · roof LED cages are gone (they drew boxes around whole buildings at night) ---------- */
+function leds42(){if(typeof V38!=='undefined'&&V38.leds){V38.leds.visible=false;V38.leds.matrixWorldAutoUpdate=false}}
+/* ---------- 3 · light strings that run through a roof or a wall are taken down ---------- */
+function strings42(){const T=THREE,b=new T.Box3(),v=new T.Vector3();world.updateMatrixWorld(true);const trees=new Set(OCC.map(t=>t.g));const inTree=o=>{for(;o;o=o.parent)if(trees.has(o))return true;return false};
+ const G=new Map(),key=(x,z)=>Math.floor(x/4)+','+Math.floor(z/4);
+ world.traverse(m=>{if(!m.isMesh||m.isOL||!m.visible||m.geometry===BULB28||(typeof BULB30!=='undefined'&&m.geometry===BULB30)||m.isInstancedMesh)return;const ty=m.geometry.type,p=m.geometry.parameters||{};if(ty==='CylinderGeometry'&&Math.max(p.radiusTop||0,p.radiusBottom||0)<.3)return;if(ty==='SphereGeometry'||ty==='PlaneGeometry'||ty==='CircleGeometry'||ty==='RingGeometry')return;if(inTree(m))return;
+  try{b.setFromObject(m)}catch(e){return}if(b.isEmpty()||b.max.y<1.2)return;const sx=b.max.x-b.min.x,sz=b.max.z-b.min.z,sy=b.max.y-b.min.y;if(sx>30||sz>30)return;if(Math.min(sx,sz)<.25&&sy<.5)return;const B=[b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z];
+  for(let i=Math.floor(B[0]/4);i<=Math.floor(B[1]/4);i++)for(let j=Math.floor(B[4]/4);j<=Math.floor(B[5]/4);j++){const k=i+','+j;(G.get(k)||G.set(k,[]).get(k)).push(B)}});
+ const inBox=(x,y,z)=>{const L=G.get(key(x,z));if(!L)return false;return L.some(B=>x>B[0]-.12&&x<B[1]+.12&&y>B[2]-.12&&y<B[3]+.12&&z>B[4]-.12&&z<B[5]+.12)};
+ let hid=0;const par=new Map();world.traverse(m=>{if(m.isMesh&&m.geometry===BULB28)(par.get(m.parent)||par.set(m.parent,[]).get(m.parent)).push(m)});
+ for(const[,L]of par){let seg=[],last=null;const flush=()=>{if(seg.length&&seg.filter(m=>{m.getWorldPosition(v);return inBox(v.x,v.y,v.z)}).length>=2){seg.forEach(m=>m.visible=false);hid+=seg.length}seg=[]};
+  for(const m of L){m.getWorldPosition(v);const p=[v.x,v.y,v.z];{const d=last?Math.hypot(p[0]-last[0],p[1]-last[1],p[2]-last[2]):1;if(last&&(d>1.05||d<.02))flush()}seg.push(m);last=p}flush()}
+ V42.fx.bulbs=hid}
+/* ---------- 4 · benches: no twins on one spot, no "benches" that are only an invisible seat, no lamp post through the middle ---------- */
+function benches42(){const T=THREE,v=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),bb=new T.Box3();world.updateMatrixWorld(true);const seats=[],poles=[];
+ world.traverse(m=>{if(!m.isMesh||m.isOL||!m.visible||m.isInstancedMesh)return;const g=m.geometry;if(!g.boundingBox)try{g.computeBoundingBox()}catch(e){return}m.matrixWorld.decompose(v,q,s);const d=g.boundingBox,L=(d.max.x-d.min.x)*s.x,H=(d.max.y-d.min.y)*s.y,W=(d.max.z-d.min.z)*s.z;
+  const p=g.parameters||{};if(g.type==='CylinderGeometry'&&Math.max(p.radiusTop||0,p.radiusBottom||0)<=.16&&H>=2&&Math.abs(v.y-H/2)<.6){poles.push({m,x:v.x,z:v.z});return}
+  const cy=v.y+(d.max.y+d.min.y)/2*s.y;if(L>1.1&&L<2.2&&H>.04&&H<.16&&W>.3&&W<.62&&cy>.33&&cy<.56&&Math.abs(v.x)<300){const e=new T.Euler().setFromQuaternion(q,'YXZ');let gp=m.parent;seats.push({m,g:gp,x:v.x,z:v.z,r:e.y,L,W})}});
+ const near=(x,z)=>seats.find(t=>Math.hypot(t.x-x,t.z-z)<.5);let dup=0,ph=0,mv=0;
+ /* twins */for(let i=0;i<seats.length;i++)for(let j=i+1;j<seats.length;j++){const a=seats[i],b=seats[j];if(a.gone||b.gone)continue;if(Math.hypot(a.x-b.x,a.z-b.z)<1.05){const kill=BENCH.some(e=>Math.hypot(e.x-b.x,e.z-b.z)<.5)&&!BENCH.some(e=>Math.hypot(e.x-a.x,e.z-a.z)<.5)?a:b;kill.gone=1;if(kill.g&&kill.g!==world)kill.g.visible=false;else kill.m.visible=false;dup++;for(let k=BENCH.length-1;k>=0;k--)if(Math.hypot(BENCH[k].x-kill.x,BENCH[k].z-kill.z)<.5&&!BENCH[k].occ){BENCH.splice(k,1)}}}
+ /* phantom seats */for(let k=BENCH.length-1;k>=0;k--){const e=BENCH[k];if(Math.abs(e.x)>300)continue;const t=near(e.x,e.z);if(!t||t.gone){if(!e.occ){BENCH.splice(k,1);ph++}}}
+ /* lamp posts through a bench: slide the bench (and its seat spot) a little */
+ const live=seats.filter(t=>!t.gone);const clash=(x,z,r,L,W,self)=>{const c=Math.cos(r),sn=Math.sin(r);for(const p of poles){if(!p.m.visible)continue;const dx=p.x-x,dz=p.z-z,lx=dx*c-dz*sn,lz=dx*sn+dz*c;if(Math.abs(lx)<L/2+.12&&Math.abs(lz)<W/2+.16)return true}for(const o of live)if(o!==self&&Math.hypot(o.x-x,o.z-z)<1.3)return true;if(OCC.some(t=>t.g&&t.g.visible!==false&&Math.hypot(t.x-x,t.z-z)<.55))return true;return false};
+ for(const t of live){if(!clash(t.x,t.z,t.r,t.L,t.W,t))continue;if(!t.g||t.g===world||!t.g.parent)continue;const c=Math.cos(t.r),sn=Math.sin(t.r);let ok=null;
+  for(const[a,b]of[[1.1,0],[-1.1,0],[0,.7],[0,-.7],[1.7,0],[-1.7,0],[1.1,.6],[-1.1,.6]]){const dx=a*c+b*sn,dz=-a*sn+b*c,x=t.x+dx,z=t.z+dz;if(clash(x,z,t.r,t.L,t.W,t))continue;if(blockedRaw(x,z,.05)&&!blockedRaw(t.x,t.z,.05))continue;ok=[dx,dz];break}
+  if(!ok)continue;const A=new T.Vector3(t.x,0,t.z),B=new T.Vector3(t.x+ok[0],0,t.z+ok[1]);t.g.parent.worldToLocal(A);t.g.parent.worldToLocal(B);t.g.position.add(B.sub(A));
+  for(const e of BENCH)if(Math.hypot(e.x-t.x,e.z-t.z)<.5){e.x+=ok[0];e.z+=ok[1]}for(const o of OUT28)if(Math.hypot(o.x-t.x,o.z-t.z)<1.2){o.x+=ok[0];o.z+=ok[1]}for(const r of COLL)if(Math.abs(r.x-t.x)<.3&&Math.abs(r.z-t.z)<.3&&r.hw<1.2&&r.hd<1.2){r.x+=ok[0];r.z+=ok[1]}t.x+=ok[0];t.z+=ok[1];mv++}
+ V42.fx.bench={dup,ph,mv,seats:seats.length}}
+/* ---------- 5 · nobody sits on thin air: people posed sitting get a stool if nothing is under them ---------- */
+function stools42(){const T=THREE,v=new T.Vector3(),bb=new T.Box3();let n=0;const SIT=new Set(['guitar','sit','play','eat','read','knit']);
+ for(const h of statics){const idle=h.idle||[],p=h.pose;if(!(SIT.has(p)||idle.some(k=>SIT.has(k))))continue;if(!h.g||!h.g.parent||!h.g.visible)continue;h.g.updateMatrixWorld(true);h.g.getWorldPosition(v);if(Math.abs(v.x)>300)continue;
+  let under=false;const par=h.g.parent;par.traverse(m=>{if(under||!m.isMesh||m.isOL||!m.visible)return;for(let o=m;o;o=o.parent)if(o===h.g)return;try{bb.setFromObject(m)}catch(e){return}if(bb.max.y>v.y+.25&&bb.max.y<v.y+.62&&v.x>bb.min.x-.15&&v.x<bb.max.x+.15&&v.z>bb.min.z-.15&&v.z<bb.max.z+.15)under=true});if(under)continue;
+  const st=grp();st.position.copy(h.g.position);st.rotation.y=h.g.rotation.y;par.add(st);const wd=matT('#a07a52',TX.wood);add(st,cyl(.2,.2,.06,12),wd,0,.4,-.05);for(let k=0;k<3;k++){const l=add(st,cyl(.018,.022,.4,5),'#5a4a3a',Math.cos(k*2.1)*.14,.19,-.05+Math.sin(k*2.1)*.14);l.rotation.set(Math.sin(k*2.1)*.12,0,-Math.cos(k*2.1)*.12)}n++}
+ V42.fx.stools=n}
+/* ---------- 6b · floors that flicker (two surfaces at the same height, e.g. the Ánh Trăng dance floor) are separated ---------- */
+function zfight42(){const T=THREE,b=new T.Box3();let n=0;const groups=new Set();for(const id in ZONES){const g=zoneG41(id);if(g)groups.add(g)}for(const id in INT)if(INT[id]&&INT[id].g)groups.add(INT[id].g);
+ for(const g of groups){const top=g.parent===scene?g:null;if(!top)continue;g.updateMatrixWorld(true);const flats=[];g.traverse(m=>{if(!m.isMesh||m.isOL||m.isInstancedMesh)return;try{b.setFromObject(m)}catch(e){return}if(b.isEmpty())return;const sy=b.max.y-b.min.y;if(sy>.35||b.max.y-g.position.y>.6)return;flats.push({m,b:b.clone(),a:(b.max.x-b.min.x)*(b.max.z-b.min.z)})});
+  flats.sort((p,q)=>p.a-q.a);for(let i=0;i<flats.length;i++){const s=flats[i];for(let j=i+1;j<flats.length;j++){const L=flats[j];if(L.a<s.a*1.5)continue;if(Math.abs(L.b.max.y-s.b.max.y)>.012)continue;if(s.b.min.x<L.b.min.x-.01||s.b.max.x>L.b.max.x+.01||s.b.min.z<L.b.min.z-.01||s.b.max.z>L.b.max.z+.01)continue;s.m.position.y+=.018;s.m.updateMatrix&&s.m.updateMatrix();n++;break}}}
+ V42.fx.zf=n}
+/* ---------- 6 · indoors, walls and roofs between the camera and you turn see-through, and the front walls step aside so the whole room shows ---------- */
+function locG42(){if(P.mode!=='in')return null;const id=P.loc;if(id==='pt39'&&V39.ptG)return V39.ptG;if(id==='rap39'&&V39.rapG)return V39.rapG;if(ZONES[id])return zoneG41(id);if(INT[id]&&INT[id].g)return INT[id].g;return null}
+function fadeOn42(m){if(V42.fade.has(m))return V42.fade.get(m).t=.35;const o=m.material;if(!o||Array.isArray(o))return;const f=o.clone();f.transparent=true;f.opacity=Math.min(o.opacity??1,.16);f.depthWrite=false;m.material=f;const ol=m.children.filter(c=>c.isOL&&c.visible);ol.forEach(c=>c.visible=false);V42.fade.set(m,{o,f,t:.35,ol})}
+function fadeOff42(m,e){m.material=e.o;(e.ol||[]).forEach(c=>c.visible=true);try{e.f.dispose()}catch(_){}V42.fade.delete(m)}
+const RC42=new THREE.Raycaster(),FV42=new THREE.Vector3(),FD42=new THREE.Vector3(),FB42=new THREE.Box3();
+function updFade42(dt){for(const[m,e]of V42.fade){e.t-=dt;if(e.t<=0)fadeOff42(m,e)}const g=locG42();if(!g||!P.h)return;V42.fadeT-=dt;if(V42.fadeT>0){for(const[,e]of V42.fade)if(e.keep)e.t=.35;return}V42.fadeT=.15;for(const[,e]of V42.fade)e.keep=0;
+ if(g!==V42.fg){V42.fg=g;V42.cand=[];g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh||m.isOL||m.isInstancedMesh||!m.visible)return;for(let o=m;o&&o!==g;o=o.parent)if(o.userData&&o.userData.hum)return;try{FB42.setFromObject(m)}catch(e){return}if(FB42.isEmpty())return;const sy=FB42.max.y-FB42.min.y,sx=FB42.max.x-FB42.min.x,sz=FB42.max.z-FB42.min.z;if(sy<1.3&&FB42.min.y<2.4)return;if(sx>40&&sz>40)return;V42.cand.push({m,c:FB42.getCenter(new THREE.Vector3()),b:FB42.clone()})})}
+ const cp=cam.position,px=P.x,pz=P.z;FD42.set(px-cp.x,0,pz-cp.z);const L=FD42.length()||1;FD42.divideScalar(L);
+ for(const k of V42.cand){const m=k.m;if(!m.visible)continue;const b=k.b,dx=k.c.x-px,dz=k.c.z-pz,front=-(dx*FD42.x+dz*FD42.z);
+  const tall=b.max.y-b.min.y>=1.6&&b.min.y<1.2,roof=b.min.y>=2.4;let hit=false;
+  if(tall&&front>1.1){const lat=Math.abs(-dx*FD42.z+dz*FD42.x),hw=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2;if(lat<hw+7)hit=true}
+  if(!hit&&roof){if(px>b.min.x-1&&px<b.max.x+1&&pz>b.min.z-1&&pz<b.max.z+1)hit=true;else if(front>.5){const lat=Math.abs(-dx*FD42.z+dz*FD42.x),hw=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2;if(lat<hw+5)hit=true}}
+  if(hit){fadeOn42(m);const e=V42.fade.get(m);if(e)e.keep=1}}
+ FV42.set(px,1.3,pz);const d=FV42.clone().sub(cp),dl=d.length();RC42.set(cp,d.normalize());RC42.far=dl-.4;try{for(const h of RC42.intersectObject(g,true)){const m=h.object;if(!m.isMesh||m.isOL||m.isInstancedMesh)continue;let hum=false;for(let o=m;o&&o!==g;o=o.parent)if(o.userData&&o.userData.hum){hum=true;break}if(!hum){fadeOn42(m);const e=V42.fade.get(m);if(e)e.keep=1}}}catch(e){}}
+function fadeClear42(){for(const[m,e]of V42.fade)fadeOff42(m,e);V42.fg=null}
+/* ---------- 7 · the cinema screen: sharper, framed in light, and showing trailers and posters before the film ---------- */
+function screen42(){if(!V39.rapG||V42.scr)return;let mesh=null;V39.rapG.traverse(m=>{if(m.isMesh&&m.material&&m.material.map===V39.scrT)mesh=m});if(!mesh)return;const c=document.createElement('canvas');c.width=1024;c.height=432;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;try{V39.scrT.dispose()}catch(e){}V39.scrC=c;V39.scrT=t;mesh.material.map=t;mesh.material.needsUpdate=true;mesh.material.toneMapped=false;V42.scr=mesh;
+ const g=V39.rapG,fm=new THREE.MeshBasicMaterial({color:'#ffd9a0'});V42.scrFrame=fm;for(const[w,h,x,y]of[[19.4,.08,0,8.44],[19.4,.08,0,.36],[.08,8.1,-9.7,4.4],[.08,8.1,9.7,4.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),fm);b.position.set(x,y,-16.66);b.userData.nf34=1;g.add(b)}
+ const gl=new THREE.Mesh(new THREE.PlaneGeometry(22,10),new THREE.MeshBasicMaterial({color:'#9fc8ff',transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false}));gl.position.set(0,4.4,-16.6);g.add(gl);V42.scrGlow=gl}
+const PC42=new Map();function posterC42(f,i){const k=f?f.id:'i'+i;if(!PC42.has(k)){try{PC42.set(k,poster39(f,i).image)}catch(e){PC42.set(k,null)}}return PC42.get(k)}
+{const _d=drawScr39;drawScr39=function(t){if(!V39.scrC||V39.scrC.width!==1024)return _d(t);if(V39.mv){const big=V39.scrC;if(!V42.small){V42.small=document.createElement('canvas');V42.small.width=512;V42.small.height=216}V39.scrC=V42.small;try{_d(t)}finally{V39.scrC=big}big.getContext('2d').drawImage(V42.small,0,0,1024,432);V39.scrT.needsUpdate=true;return}const x=V39.scrC.getContext('2d'),W=1024,H=432,L=rapShow39(),now=performance.now()/1000,i=Math.floor(now/6)%Math.max(1,L.length),f=L[i],k=(now%6)/6;
+ const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#1a0d14');gr.addColorStop(1,'#0b1020');x.fillStyle=gr;x.fillRect(0,0,W,H);x.globalAlpha=Math.min(1,k*5,(1-k)*5);
+ const pc=posterC42(f,i);if(pc)x.drawImage(pc,90,36,240,360);x.fillStyle='#ffd27a';x.font='700 26px sans-serif';x.textAlign='left';x.fillText(tr('ĐANG CHIẾU TẠI RẠP'),380,110);x.fillStyle='#ffffff';x.font='800 52px sans-serif';const tt=f?'«'+f.t+'»':'';x.fillText(tt.length>22?tt.slice(0,21)+'…':tt,380,180);
+ if(f&&GEN39[f.g]){x.fillStyle=GEN39[f.g][1];x.fillRect(380,205,8,34);x.fillStyle='#e8e2d8';x.font='600 26px sans-serif';x.fillText(tr(GEN39[f.g][0]),400,232)}x.fillStyle='#ffd27a';x.font='600 24px sans-serif';const sc=f&&f.a;x.fillText(sc!=null?('★ '+sc+'/10 · '+tr('giới phê bình')+' '+f.c+'/10'):'★★★★',380,290);x.fillStyle='rgba(255,255,255,.55)';x.font='500 20px sans-serif';x.fillText(tr('Mua vé ở quầy để xem phim'),380,350);
+ x.globalAlpha=1;for(let n=0;n<L.length;n++){x.fillStyle=n===i?'#ffd27a':'rgba(255,255,255,.3)';x.beginPath();x.arc(W/2-(L.length-1)*12+n*24,410,5,0,6.3);x.fill()}V39.scrT.needsUpdate=true}}
+/* ---------- 8 · flying: landing, passport control, baggage and the ride into town are shown step by step, and a "Về nước" button stays on screen while abroad ---------- */
+{const _f=fly;fly=async function(a){try{const c=String(a).split(',')[0];V42.fl={from:S.w.loc||'vn',to:c,entry:S.w.entry,day:S.day}}catch(e){}return _f(a)}}
+function arrSeq42(fl,done){const c=fl.to,C=WC[c],home=!!C.home,from=WC[fl.from]||WC.vn;let el=document.createElement('div');el.id='arr42';
+ const days=fl.from!=='vn'&&fl.entry!=null?Math.max(0,fl.day-fl.entry):null;const vz=!home&&typeof visaOK==='function'?(visaOK(c,'work')?tr('thị thực lao động'):C.visa&&C.visa.t==='free'?tr('miễn thị thực'):tr('thị thực du lịch')):'';
+ const steps=home?[['plane',`${tr('Hạ cánh an toàn tại sân bay Thành phố Tương Lai')}`],['doc',tr('Nhập cảnh: quét hộ chiếu, cán bộ đóng dấu "Welcome home"')],['bag',tr('Nhận hành lý ở băng chuyền số 3')],['home',tr('Lên xe buýt sân bay về trung tâm thành phố')]]
+  :[['plane',`${tr('Hạ cánh tại')} ${tr(C.city)}`],['doc',`${tr('Kiểm tra hộ chiếu')} · ${vz}`],['bag',tr('Nhận hành lý và qua hải quan')],['map',tr('Đón xe vào trung tâm')]];
+ el.innerHTML=`<div class="a42"><div class="a42h">${typeof flagI==='function'?flagI(c,'fl big'):''}<div><b>${home?tr('Chào mừng về nước!'):tr('Chào mừng đến')+' '+tr(C.n)}</b><small>${tr(from.city)} → ${tr(C.city)}${days!=null&&home?` · ${days} ${tr('ngày ở')} ${tr(from.n)}`:''}</small></div></div><ol>${steps.map(([i,t])=>`<li>${ico(i)}<span>${t}</span></li>`).join('')}</ol><button class="a42b">${tr(home?'Về thành phố':'Bắt đầu khám phá')}</button></div>`;document.body.appendChild(el);
+ const li=el.querySelectorAll('li');let k=0,fin=false;const go=()=>{if(fin)return;fin=true;clearInterval(iv);el.classList.add('out');setTimeout(()=>el.remove(),300);try{done()}catch(e){logErr('v42.arr',e)}};
+ const iv=setInterval(()=>{if(k<li.length){li[k].classList.add('on');sfx&&sfx(k===li.length-1?'chime':'tap');k++}else{clearInterval(iv);setTimeout(go,1400)}},800);el.querySelector('.a42b').onclick=go;el.onclick=e=>{if(e.target===el)go()}}
+{const _a=arrive;arrive=function(c,load){const fl=V42.fl;if(load||!fl||fl.to!==c)return _a(c,load);V42.fl=null;arrSeq42(fl,()=>_a(c,load))}}
+function homeBtn42(){let b=$('home42');const show=!!(S&&S.w&&S.w.loc&&$('title').hidden&&$('sheet').hidden&&!P.lock&&!(typeof flying!=='undefined'&&flying));if(!b){if(!show)return;b=document.createElement('button');b.id='home42';b.innerHTML=ico('plane')+`<span>${tr('Về nước')}</span>`;b.onclick=()=>{sfx&&sfx('tap');openSheet('wfly')};document.body.appendChild(b)}if(b.hidden===show)b.hidden=!show}
+/* ---------- 9 · a lighter scene: far-away rooms sleep, small far details hide, tiny things stop casting shadows ---------- */
+function perf42(){const v=new THREE.Vector3();let sh=0;scene.traverse(m=>{if(!m.isMesh||!m.castShadow||m.isInstancedMesh)return;const g=m.geometry;if(!g.boundingSphere)try{g.computeBoundingSphere()}catch(e){return}if(!g.boundingSphere)return;const s=m.getWorldScale(v);if(g.boundingSphere.radius*Math.max(s.x,s.y,s.z)<.22){m.castShadow=false;sh++}});
+ V42.rem=scene.children.filter(c=>c!==world&&c.isGroup&&(Math.abs(c.position.x)>260||Math.abs(c.position.z)>260)&&c.position.y>-50);
+ const B=new THREE.Box3(),S0=new THREE.Sphere();const trees=new Set(OCC.map(t=>t.g));const dyn=new Set(ANIMS.map(a=>a.g));const cells=new Map();let n=0;
+ for(const c of world.children){if(trees.has(c)||dyn.has(c)||(c.userData&&(c.userData.hum||c.userData.nf34))||c.isInstancedMesh||c.isPoints||c.frustumCulled===false||!c.visible)continue;try{B.setFromObject(c)}catch(e){continue}if(B.isEmpty())continue;B.getBoundingSphere(S0);if(S0.radius>3.2||S0.radius<.05)continue;const k=Math.floor(S0.center.x/16)+','+Math.floor(S0.center.z/16);(cells.get(k)||cells.set(k,{x:(Math.floor(S0.center.x/16)+.5)*16,z:(Math.floor(S0.center.z/16)+.5)*16,o:[],on:true}).get(k)).o.push({c,p:c.position.clone()});n++}
+ V42.cells=[...cells.values()];V42.fx.perf={shadowOff:sh,remote:V42.rem.length,cull:n,cells:V42.cells.length}}
+function updPerf42(dt){const inn=P.mode==='in';for(const g of V42.rem){const on=inn&&Math.hypot(P.x-g.position.x,P.z-g.position.z)<170;if(on!==g.userData.on42){g.userData.on42=on;if(on){g.matrixWorldAutoUpdate=true;if(g.userData.hid42){g.visible=true;g.userData.hid42=0}g.updateMatrixWorld(true)}else{g.matrixWorldAutoUpdate=false;if(g.visible){g.visible=false;g.userData.hid42=1}}}}
+ V42.cullT-=dt;if(V42.cullT>0||!V42.cells)return;V42.cullT=.4;const out=P.mode==='out'&&$('title').hidden;const cx=P.x,cz=P.z,R=(typeof overview!=='undefined'&&overview)?150:60+(typeof dist!=='undefined'?dist:20)*1.6;
+ for(const C of V42.cells){const on=!out||Math.hypot(C.x-cx,C.z-cz)<R;if(on===C.on)continue;C.on=on;for(const e of C.o){const c=e.c;if(c.position.distanceToSquared(e.p)>.25)continue;if(on){if(c.userData.c42){c.visible=true;c.userData.c42=0;c.matrixWorldAutoUpdate=true}}else if(c.visible){c.visible=false;c.userData.c42=1;c.matrixWorldAutoUpdate=false}}}}
+/* ---------- 10 · build and per-frame ---------- */
+function updV42(dt){if(!S)return;guard42();if(!V42.init&&$('title').hidden&&typeof V41!=='undefined'&&V41.init){V42.init=1;for(const f of[leds42,benches42,stools42,strings42,zfight42,screen42,perf42])try{f()}catch(e){logErr('v42.init.'+f.name,e)}}
+ if(V42.init&&!V42.scr)try{screen42()}catch(e){}
+ const F=[updFade42,updPerf42,homeBtn42];F.forEach((f,i)=>{if(V42.x&&V42.x.has(i))return;try{f(dt)}catch(e){(V42.x??=new Set()).add(i);try{logErr('v42.'+i,e)}catch(_){}}})}
+SAFEU.push(SAFE(updV42,'v42'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
