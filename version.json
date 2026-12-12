@@ -1,1 +1,1 @@
-{"v":"1.33.0","msg":"Sửa 6 hoạt động ở đường mòn núi Mây bị lỗi, máy gắp thú ở rạp phim đã chơi được, thêm âm thanh và động tác cho các hoạt động còn thiếu."}
+{"v":"1.34.0","msg":"Bảo vệ tiến trình: bản sao tự động trên máy (mỗi 10 phút, mỗi ngày, trước mỗi lần cập nhật), không bao giờ mất ván cũ khi chơi ván mới, thành tích và các kiếp trước đi kèm bản lưu khi đổi máy."}

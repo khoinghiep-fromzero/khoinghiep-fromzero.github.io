@@ -6118,6 +6118,38 @@ Mượt và mát máy hơn, hình hơi mềm hơn|Smoother and cooler, slightly 
 Đồ hoạ: Đẹp nhất|Graphics: best looking|画面：最佳画质
 Đồ hoạ: Tiết kiệm pin|Graphics: battery saver|画面：省电模式
 Đồ hoạ: Tự động theo máy|Graphics: automatic|画面：自动适配
+Lưu trữ và an toàn dữ liệu|Storage and data safety|存档与数据安全
+Lưu trên máy, tạo bản sao và gửi lên đám mây|Saves on this device, makes a backup and uploads to the cloud|保存到本机、创建备份并上传云端
+Bản sao lưu trên máy|Backups on this device|本机备份
+Tự tạo mỗi 10 phút, mỗi ngày và trước mỗi lần cập nhật|Made every 10 minutes, every day and before each update|每10分钟、每天及每次更新前自动创建
+Gắn tiến trình với email để chơi tiếp trên máy khác|Tie your progress to an email to continue on another device|将进度绑定邮箱，换设备继续玩
+Tải tiến trình từ máy khác về máy này|Bring progress from another device to this one|将其他设备的进度下载到本机
+Trên iPhone, hãy thêm game vào Màn hình chính (Chia sẻ › Thêm vào MH chính) để Safari không tự xoá dữ liệu khi lâu không mở. Album ảnh chỉ lưu trên máy này.|On iPhone, add the game to your Home Screen (Share › Add to Home Screen) so Safari doesn't clear its data when you haven't opened it for a while. The photo album stays on this device only.|在iPhone上，请把游戏添加到主屏幕（分享›添加到主屏幕），以免Safari在长时间未打开时清除数据。相册只保存在本机。
+Tài khoản: chưa gắn email. Nếu đổi máy hay xoá dữ liệu trình duyệt, tiến trình có thể mất.|Account: no email linked. If you change devices or clear browser data, progress may be lost.|账号：未绑定邮箱。若更换设备或清除浏览器数据，进度可能丢失。
+Chọn một bản để quay lại. Ván đang chơi sẽ được cất thành bản sao trước khi thay, nên không mất gì.|Pick one to go back to. The game you're playing is backed up first, so nothing is lost.|选择一个存档回退。当前进度会先备份，不会丢失。
+Trình duyệt này không cho lưu bản sao (có thể đang ở chế độ riêng tư).|This browser doesn't allow backups (it may be in private mode).|此浏览器不允许备份（可能处于隐私模式）。
+Chưa có bản sao nào. Game tự tạo bản sao mỗi 10 phút chơi.|No backups yet. The game makes one every 10 minutes of play.|暂无备份。游戏每玩10分钟自动备份一次。
+Quay lại bản sao này? Ván hiện tại sẽ được cất thành bản sao trước.|Go back to this backup? Your current game will be backed up first.|回退到此备份？当前进度会先备份。
+Đã khôi phục bản sao.|Backup restored.|已恢复备份。
+Bản sao bị lỗi, không khôi phục được.|This backup is damaged and can't be restored.|备份已损坏，无法恢复。
+Đã lưu trên máy, tạo bản sao và gửi lên đám mây (nếu có kết nối).|Saved on this device, backed up and sent to the cloud (when online).|已保存到本机、已备份并上传云端（联网时）。
+Đã lưu trên máy.|Saved on this device.|已保存到本机。
+Trước khi thay bằng một ván khác|Before being replaced by another game|被其他存档替换前
+Trước khi khôi phục|Before restoring|恢复前
+Trước khi cập nhật lên|Before updating to|更新到此版本前
+Ngay trước khi cập nhật|Right before the update|即将更新前
+Đang lưu và tải bản mới…|Saving and loading the new version…|正在保存并加载新版本…
+Mẹo: tạo tài khoản email trong Cài đặt › Lưu trữ để giữ tiến trình khi đổi máy hoặc xoá dữ liệu trình duyệt.|Tip: create an email account in Settings › Storage to keep your progress when you change devices or clear browser data.|提示：在设置›存档中创建邮箱账号，换设备或清除浏览器数据也不会丢失进度。
+Bản sao tự động|Automatic backup|自动备份
+Bản sao hằng ngày|Daily backup|每日备份
+Bản sao trước cập nhật|Backup before update|更新前备份
+Bản sao ván đã thay|Backup of a replaced game|被替换存档的备份
+Bản sao lưu tay|Manual backup|手动备份
+Lưu trên máy này lần gần nhất lúc|Last saved on this device at|本机最近保存于
+Đồng bộ đám mây lần gần nhất lúc|Last cloud sync at|最近云端同步于
+Đám mây đã kết nối, đang chờ đồng bộ.|Cloud connected, waiting to sync.|云端已连接，等待同步。
+Chưa kết nối được đám mây, tiến trình vẫn được lưu trên máy này.|Cloud not connected; progress is still saved on this device.|云端未连接，进度仍保存在本机。
+Tài khoản email đã gắn|Linked email account|已绑定邮箱账号
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8281,7 +8313,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.33.0';
+const APPV='1.34.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -13211,7 +13243,7 @@ zoomUI38=function(){};
 function updCheck40(){if(typeof location==='undefined'||typeof fetch==='undefined')return;if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v)return;const a=j.v.split('.').map(Number),b=APPV.split('.').map(Number);let newer=false;for(let i=0;i<3;i++){if((a[i]||0)>(b[i]||0)){newer=true;break}if((a[i]||0)<(b[i]||0))break}if(newer)updShow40(j)}).catch(()=>{})}
 function updShow40(j){if(V40.upd&&V40.upd.v===j.v&&(V40.upd.shown||Date.now()<V40.upd.snooze))return;V40.upd={v:j.v,shown:1,snooze:0};let d=$('upd40');if(!d){d=document.createElement('div');d.id='upd40';document.body.appendChild(d)}
  d.innerHTML=`<b>${tr('Đã có phiên bản mới')} ${esc(j.v)}</b><span>${esc(tr(j.msg||'Thêm nội dung mới và sửa lỗi.'))}</span><small>${tr('Bạn vẫn chơi bình thường. Khi sẵn sàng, bấm Cập nhật: game sẽ lưu lại rồi tải bản mới.')}</small><div><button class="go alt" data-u="later">${tr('Để sau')}</button><button class="go" data-u="now">${tr('Lưu và cập nhật')}</button></div>`;d.hidden=false;
- d.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='now'){try{save(true)}catch(_){}d.innerHTML=`<b>${tr('Đang tải bản mới…')}</b>`;setTimeout(()=>location.reload(),700)}else{d.hidden=true;V40.upd.shown=0;V40.upd.snooze=Date.now()+15*60000}}}
+ d.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='now'){try{save(true)}catch(_){}d.innerHTML=`<b>${tr('Đang lưu và tải bản mới…')}</b>`;(async()=>{try{if(typeof snap45==='function')await Promise.race([snap45('update',null,tr('Ngay trước khi cập nhật')),new Promise(r=>setTimeout(r,2500))])}catch(_){}try{if(typeof CLOUD!=='undefined'&&CLOUD.ready)await Promise.race([cloudSave(true),new Promise(r=>setTimeout(r,4000))])}catch(_){}location.reload()})()}else{d.hidden=true;V40.upd.shown=0;V40.upd.snooze=Date.now()+15*60000}}}
 setTimeout(updCheck40,20000);setInterval(updCheck40,180000);
 /* ---------- 3 · tidy up: lamp posts through trees or benches go, trees step away from benches, small bulbs to scale ---------- */
 function declutter40(){const v=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();try{world.updateMatrixWorld(true)}catch(e){}
@@ -13694,6 +13726,59 @@ function wrap44(s){if(s.w44)return;const snd=SND44[s.label],po=POSE44[s.label];i
 function snd44(){for(const s of OUT28)wrap44(s);if(typeof V27!=='undefined'&&V27.spots)for(const k in V27.spots)for(const s of V27.spots[k])wrap44(s)}
 function updV44(dt){if(!S)return;if(!V44.init&&typeof V43!=='undefined'&&V43.init){V44.init=1;try{snd44()}catch(e){logErr('v44.snd',e)}}V44.t=(V44.t||0)+dt;if(V44.init&&V44.t>6){V44.t=0;try{snd44()}catch(e){}}}
 SAFEU.push(SAFE(updV44,'v44'));
+
+/* ================= v1.34 · keeping your progress safe: snapshots on this device, protection before new games and updates, achievements and past lives travel with the save, clearer cloud account status ================= */
+const V45={init:0,x:null,db:null,keyId:null,lastSnap:0,lastDay:null,remind:0,list:[]};
+/* ---------- 1 · a small IndexedDB store next to localStorage (bigger, separate, survives a full localStorage) ---------- */
+function idb45(){if(V45.db)return Promise.resolve(V45.db);return new Promise((res,rej)=>{try{const r=indexedDB.open('khoinghiep45',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('snap'))d.createObjectStore('snap',{keyPath:'id'})};r.onsuccess=()=>{V45.db=r.result;res(V45.db)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbAll45(){const d=await idb45();return new Promise((res,rej)=>{const q=d.transaction('snap').objectStore('snap').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+async function idbPut45(o){const d=await idb45();return new Promise((res,rej)=>{const t=d.transaction('snap','readwrite');t.objectStore('snap').put(o);t.oncomplete=()=>res(1);t.onerror=()=>rej(t.error)})}
+async function idbDel45(id){const d=await idb45();return new Promise(res=>{const t=d.transaction('snap','readwrite');t.objectStore('snap').delete(id);t.oncomplete=()=>res(1);t.onerror=()=>res(0)})}
+const KEEP45={auto:6,day:7,update:3,archive:6,manual:5};
+/* take a snapshot of a state (or of the current game) */
+async function snap45(kind,st,label){try{const s=st||(S?snap():null);if(!s||!validSave(s))return 0;const o={...s};o.photos=[];const p=packSave(o),t=Date.now();
+  await idbPut45({id:kind+'_'+t.toString(36),kind,t,day:s.day,money:Math.round(s.money||0),name:s.name||'',v:APPV,label:label||'',uid:s.uid45||'',p});
+  const all=(await idbAll45()).filter(x=>x.kind===kind).sort((a,b)=>b.t-a.t);for(const x of all.slice(KEEP45[kind]||5))await idbDel45(x.id);return 1}catch(e){return 0}}
+/* ---------- 2 · things that lived outside the save now travel with it: achievements, life paths, the list of past lives ---------- */
+function meta45(full){const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};const m={ach:g('kn_ach39'),path:g('kn_path39'),lives:g('kn_lives'),full:{}};
+ if(full)try{let size=0;for(const l of(m.lives||[])){const t=localStorage.getItem(LKEY(l.id));if(t&&size+t.length<full){m.full[l.id]=t;size+=t.length}}}catch(e){}return m}
+function mergeMeta45(m){if(!m||typeof m!=='object')return;const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const un=(a,b)=>{if(Array.isArray(a)||Array.isArray(b)){const L=[...(a||[])];for(const x of(b||[]))if(!L.some(y=>JSON.stringify(y)===JSON.stringify(x)))L.push(x);return L}if(a&&typeof a==='object'||b&&typeof b==='object'){const o={...(a||{})};for(const k in(b||{})){const v=b[k];o[k]=o[k]==null?v:typeof v==='number'&&typeof o[k]==='number'?Math.max(v,o[k]):typeof v==='object'?un(o[k],v):o[k]}return o}return a??b};
+ if(m.ach)put('kn_ach39',un(g('kn_ach39'),m.ach));if(m.path)put('kn_path39',un(g('kn_path39'),m.path));
+ if(Array.isArray(m.lives)){const L=g('kn_lives')||[];for(const x of m.lives)if(x&&x.id&&!L.some(y=>y.id===x.id))L.push(x);L.sort((a,b)=>String(b.id).localeCompare(String(a.id)));put('kn_lives',L.slice(0,8));for(const id in(m.full||{}))try{if(!localStorage.getItem(LKEY(id)))localStorage.setItem(LKEY(id),m.full[id])}catch(e){}}}
+{const _p=packSave;packSave=function(o){try{if(V45.meta&&o&&typeof o==='object'&&o.skills&&o.look&&!o._meta45){o={...o,_meta45:meta45(V45.meta>1?V45.meta:0)}}}catch(e){}return _p(o)}}
+const withMeta45=(f,lvl)=>function(...a){const prev=V45.meta;V45.meta=lvl;try{return f.apply(this,a)}finally{V45.meta=prev}};
+saveLocal=withMeta45(saveLocal,1);exportCode=withMeta45(exportCode,400000);
+{const _c=cleanSave;cleanSave=function(s){try{if(s&&s._meta45){mergeMeta45(s._meta45);delete s._meta45}}catch(e){}return _c(s)}}
+/* ---------- 3 · every game has an identity; a different game never silently replaces the one on this device (the old one is archived first) ---------- */
+function uid45(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+{const _s=saveLocal;saveLocal=function(){if(S&&!S.uid45)S.uid45=uid45();try{if(V45.keyId===null){const t=localStorage.getItem(KEY);V45.keyId='';if(t){const r=unpackSave(t);if(r&&r.st){V45.keyId=r.st.uid45||('old_'+(r.st.name||'')+'_'+(r.st.life&&r.st.life.born||1));V45.keySt=validSave(r.st)?r.st:null}}}
+  if(S&&V45.keyId&&V45.keyId!==S.uid45){let old=V45.keySt;if(!old){const t=localStorage.getItem(KEY);if(t){const r=unpackSave(t);if(r&&validSave(r.st))old=r.st}}V45.keySt=null;if(old)snap45('archive',old,tr('Trước khi thay bằng một ván khác'))}}catch(e){}
+ const ok=_s();if(ok&&S){V45.keyId=S.uid45;V45.keySt=null}return ok}}
+/* ---------- 4 · regular snapshots: every 10 minutes of play, one per real day, and one before each new version ---------- */
+async function updSnap45(){if(!S||!$('title').hidden)return;const now=Date.now();if(now-V45.lastSnap>600000){V45.lastSnap=now;await snap45('auto')}const d=new Date().toDateString();if(V45.lastDay!==d){V45.lastDay=d;const all=await idbAll45().catch(()=>[]);if(!all.some(x=>x.kind==='day'&&new Date(x.t).toDateString()===d))await snap45('day')}}
+async function preUpdate45(){try{const last=localStorage.getItem('kn_v45');if(last!==APPV){const t=localStorage.getItem(KEY);if(t){const r=unpackSave(t);if(r&&validSave(r.st))await snap45('update',r.st,tr('Trước khi cập nhật lên')+' '+APPV+(last?' (v'+last+')':''))}localStorage.setItem('kn_v45',APPV)}}catch(e){}}
+/* ask the browser to keep this site's storage (Safari and Chrome may clear storage of rarely used sites) */
+async function persist45(){try{if(navigator.storage&&navigator.storage.persist){V45.persisted=await navigator.storage.persisted();if(!V45.persisted)V45.persisted=await navigator.storage.persist()}}catch(e){}}
+/* ---------- 5 · cloud: a second copy of the previous cloud save, and a reminder to tie the game to an email ---------- */
+{const _c=cloudSave;cloudSave=async function(force,explicit){try{if(CLOUD.ready&&CLOUD.fb&&CLOUD.remote&&CLOUD.remote.p&&Date.now()-(V45.prevT||0)>3600000&&!CLOUD.hold){V45.prevT=Date.now();const r=CLOUD.remote;FBDB34.collection('data/users/'+NET34.uid).doc('save_prev').set({p:r.p,t:r.t||Date.now(),day:r.day||1,v:10}).catch(()=>{})}}catch(e){}return _c(force,explicit)}}
+cloudSave=withMeta45(cloudSave,150000);
+function linked45(){return!!(typeof NET34!=='undefined'&&NET34.email)}
+function updRemind45(dt){if(!S||!$('title').hidden||!CLOUD.ready||linked45()||!CLOUD.fb)return;V45.remind+=dt;if(V45.remind<240)return;V45.remind=-1e9;let last=0;try{last=+localStorage.getItem('kn_rem45')||0}catch(e){}if(Date.now()-last<3*86400000||S.day<3)return;try{localStorage.setItem('kn_rem45',String(Date.now()))}catch(e){}toast(tr('Mẹo: tạo tài khoản email trong Cài đặt › Lưu trữ để giữ tiến trình khi đổi máy hoặc xoá dữ liệu trình duyệt.'),1)}
+/* ---------- 6 · Settings › Lưu trữ: status, save now, restore a snapshot ---------- */
+const KIND45={auto:'Bản sao tự động',day:'Bản sao hằng ngày',update:'Bản sao trước cập nhật',archive:'Bản sao ván đã thay',manual:'Bản sao lưu tay'};
+function ago45(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth()+1)}`}
+async function refreshList45(){try{V45.list=(await idbAll45()).sort((a,b)=>b.t-a.t)}catch(e){V45.list=null}if(cur&&(cur[0]==='sys'||cur[0]==='bk45'))render()}
+Object.assign(PANEL,{bk45:()=>{const L=V45.list;const rows=L===null?`<p class=m>${tr('Trình duyệt này không cho lưu bản sao (có thể đang ở chế độ riêng tư).')}</p>`:!L.length?`<p class=m>${tr('Chưa có bản sao nào. Game tự tạo bản sao mỗi 10 phút chơi.')}</p>`:L.slice(0,24).map(x=>btn(`${tr(KIND45[x.kind]||x.kind)} · ${esc(x.name)} · ${tr('ngày')} ${x.day}`,'rs45:'+x.id,false,`${ago45(x.t)} · ${fmt(x.money)} · v${x.v}${x.label?' · '+esc(x.label):''}`,'','save')).join('');
+ return['Bản sao lưu trên máy',`<p class=m>${tr('Chọn một bản để quay lại. Ván đang chơi sẽ được cất thành bản sao trước khi thay, nên không mất gì.')}</p>`+rows]}});
+Object.assign(DO,{bk45:()=>{refreshList45();openSheet('bk45')},snap45:async()=>{save(true);const ok=await snap45('manual',null,'');try{await cloudSave(true,!CLOUD.hold)}catch(e){}toast(tr(ok?'Đã lưu trên máy, tạo bản sao và gửi lên đám mây (nếu có kết nối).':'Đã lưu trên máy.'),1);refreshList45()},
+ rs45:async id=>{const x=(V45.list||[]).find(y=>y.id===id);if(!x)return;if(!confirm(tr('Quay lại bản sao này? Ván hiện tại sẽ được cất thành bản sao trước.')))return;try{const r=unpackSave(x.p);if(!validSave(r.st))throw 0;if(S)await snap45('archive',snap(),tr('Trước khi khôi phục'));closeSheet();if(P.mode==='in')try{exitInt(true)}catch(e){}const st=cleanSave(r.st);startGame(st);V45.keyId=S.uid45||null;saveLocal();try{CLOUD.hold=false;await cloudSave(true,true)}catch(e){}toast(tr('Đã khôi phục bản sao.'),1)}catch(e){toast(tr('Bản sao bị lỗi, không khôi phục được.'))}},
+ acc45:m=>{try{acctUI34(m)}catch(e){toast(tr('Chưa kết nối được máy chủ, thử lại sau.'))}}});
+{const _s=PANEL.sys;PANEL.sys=function(...a){const r=_s(...a);try{const tm=t=>t?ago45(t):'—';const st=[`${tr('Lưu trên máy này lần gần nhất lúc')} ${tm(LSAVE_T)}`,CLOUD.ready?(CLOUD.ok?`${tr('Đồng bộ đám mây lần gần nhất lúc')} ${tm(CLOUD.ok)}`:tr('Đám mây đã kết nối, đang chờ đồng bộ.'))+(CLOUD.err?' · '+esc(CLOUD.err):''):tr('Chưa kết nối được đám mây, tiến trình vẫn được lưu trên máy này.'),CLOUD.fb?(linked45()?`${tr('Tài khoản email đã gắn')}: ${esc(NET34.email)}`:tr('Tài khoản: chưa gắn email. Nếu đổi máy hay xoá dữ liệu trình duyệt, tiến trình có thể mất.')):''].filter(Boolean).map(x=>`<p class=m>${x}</p>`).join('');
+  r[1]=sec('Lưu trữ và an toàn dữ liệu',st+btn('Lưu ngay','snap45',!S,'Lưu trên máy, tạo bản sao và gửi lên đám mây','pri','save')+btn('Bản sao lưu trên máy','bk45',false,'Tự tạo mỗi 10 phút, mỗi ngày và trước mỗi lần cập nhật','','clock')+(CLOUD.fb&&!linked45()?btn('Tạo tài khoản email','acc45:link',false,'Gắn tiến trình với email để chơi tiếp trên máy khác','','user')+btn('Đăng nhập email','acc45:login',false,'Tải tiến trình từ máy khác về máy này','','user'):'')+`<p class=m style="font-size:12px">${tr('Trên iPhone, hãy thêm game vào Màn hình chính (Chia sẻ › Thêm vào MH chính) để Safari không tự xoá dữ liệu khi lâu không mở. Album ảnh chỉ lưu trên máy này.')}</p>`)+r[1]}catch(e){}return r}}
+/* ---------- 7 · build and per-frame ---------- */
+function updV45(dt){if(!V45.init){V45.init=1;persist45();preUpdate45();refreshList45()}if(!S)return;V45.t=(V45.t||0)+dt;if(V45.t>20){V45.t=0;updSnap45().catch(()=>{})}try{updRemind45(dt)}catch(e){}}
+SAFEU.push(SAFE(updV45,'v45'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
