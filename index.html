@@ -8313,7 +8313,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.34.0';
+const APPV='1.34.1';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -13779,6 +13779,8 @@ Object.assign(DO,{bk45:()=>{refreshList45();openSheet('bk45')},snap45:async()=>{
 /* ---------- 7 · build and per-frame ---------- */
 function updV45(dt){if(!V45.init){V45.init=1;persist45();preUpdate45();refreshList45()}if(!S)return;V45.t=(V45.t||0)+dt;if(V45.t>20){V45.t=0;updSnap45().catch(()=>{})}try{updRemind45(dt)}catch(e){}}
 SAFEU.push(SAFE(updV45,'v45'));
+/* ---------- 8 · "Tiếp tục leo" and any other plain close button ---------- */
+if(typeof DO.close!=='function')DO.close=()=>closeSheet();
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
