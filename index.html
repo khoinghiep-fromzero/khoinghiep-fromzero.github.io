@@ -7780,7 +7780,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.27.0';
+const APPV='1.27.1';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -11227,7 +11227,7 @@ function updQT34(dt){if(!S)return;const near=P.mode==='out'&&P.x>170;const h=S.m
 /* ---------- 5 · a shared world on Firebase: accounts, cloud saves, the leaderboard, and live players in the city ---------- */
 /* Owner: paste the web app config from Firebase here once (apiKey, projectId, databaseURL). These values are public by design;
    the security rules in the Firebase console are what protect each player's data. */
-const FBCFG34={apiKey:'',projectId:'',databaseURL:''};
+const FBCFG34={apiKey:'AIzaSyCbcLLZ_BBOSSHcKg3wKl_g6jblQV20Od0',authDomain:'khoinghiep-26ae8.firebaseapp.com',projectId:'khoinghiep-26ae8',databaseURL:'https://khoinghiep-26ae8-default-rtdb.asia-southeast1.firebasedatabase.app',storageBucket:'khoinghiep-26ae8.firebasestorage.app',messagingSenderId:'274423219838',appId:'1:274423219838:web:be8eec9e7702ef3fea3a2f'};
 const NET34={cfg:undefined,uid:null,tok:null,exp:0,rt:null,email:'',busy:null,err:'',live:{t:0,pt:0,sent:'',others:new Map(),lab:new Map(),n:0,ok:0,err:''},say:null};
 const LSK34='kn_fb_auth',LSC34='kn_fb';
 function netCfg34(){if(NET34.cfg!==undefined)return NET34.cfg;let c=null;try{c=JSON.parse(localStorage.getItem(LSC34)||'null')}catch(e){}if(!(c&&c.apiKey&&c.projectId))c=FBCFG34.apiKey&&FBCFG34.projectId?FBCFG34:null;if(c&&c.databaseURL)c.databaseURL=String(c.databaseURL).replace(/\/+$/,'');NET34.cfg=c;return c}
@@ -11670,7 +11670,7 @@ function flowers37(){const g=grp();world.add(g);V37.fs=g;const F=FS37,W=F.x1-F.x
 Object.assign(LM,{bienhoa:['leaf','#3f7a34','Hoa đổi theo mùa · check-in · ong bướm']});
 Object.assign(PANEL,{bienhoa:()=>{const sn=seasonOf(S.day);return['Biển hoa bốn mùa',`<p class=m>${tr('Cánh đồng hoa đổi màu theo mùa: tulip mùa xuân, hướng dương mùa hè, cúc và cỏ hồng mùa thu, oải hương mùa đông. Tối đến đèn đom đóm và dây đèn lung linh.')}</p><p class=m><b>${tr(FSEAS37[sn][0])}</b></p>`+btn('Check-in biển hoa','fl37',false,tr('Mỗi mùa một bộ ảnh mới'),'pri','star')]}});
 Object.assign(DO,{fl37:()=>{const sn=seasonOf(S.day);checkin('bienhoa'+sn,FSEAS37[sn][0])}});
-function seasonFl37(force){const sn=seasonOf(S.day||1);if(!force&&sn===V37.season)return;V37.season=sn;const F=V37.fp;if(!F)return;const [,cols,h,r]=FSEAS37[sn],m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();
+function seasonFl37(force){const sn=seasonOf(S&&S.day||1);if(!force&&sn===V37.season)return;V37.season=sn;const F=V37.fp;if(!F)return;const [,cols,h,r]=FSEAS37[sn],m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();
  F.P0.forEach(([x,z,k,row],i)=>{const hh=h*(.75+k*.5);p.set(x,hh,z);s.set(r*(sn===1?1.4:1),r*(sn===1?.45:sn===3?1.8:1),r*(sn===1?1.4:1));m.compose(p,q,s);F.bl.setMatrixAt(i,m);c.set(cols[sn===0||sn===3?row%cols.length:Math.floor(k*cols.length)]);if(sn===1&&k<.15)c.set('#5a3a1a');F.bl.setColorAt(i,c);p.set(x,hh/2,z);s.set(1,hh,1);m.compose(p,q,s);F.st.setMatrixAt(i,m)});
  F.bl.instanceMatrix.needsUpdate=true;if(F.bl.instanceColor)F.bl.instanceColor.needsUpdate=true;F.st.instanceMatrix.needsUpdate=true}
 function updFl37(dt){if(!S||!V37.fs)return;seasonFl37(false);const h=S.min/60,n=clamp(h>=18?(h-17.6)/1.2:h<6.2?1:0,0,1);V37.flan.forEach((m,i)=>m.emissiveIntensity=n*1.6);if(V37.ffly)V37.ffly.material.opacity=n*.9;
