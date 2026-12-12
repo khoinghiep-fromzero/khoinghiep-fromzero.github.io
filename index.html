@@ -6108,6 +6108,16 @@ Bắt đầu khám phá|Start exploring|开始探索
 Về nước|Fly home|回国
 ĐANG CHIẾU TẠI RẠP|NOW SHOWING|正在上映
 Mua vé ở quầy để xem phim|Buy a ticket at the box office to watch|请到售票处购票观影
+Đồ hoạ|Graphics|画面
+Tự động theo máy|Automatic|自动适配
+Tự giảm độ nét khi máy chậm, tăng lại khi máy rảnh|Softens the picture when the phone is busy, sharpens it again when there is room|设备吃力时自动降低清晰度，空闲时恢复
+Đẹp nhất|Best looking|最佳画质
+Nét nhất, bóng đổ mượt nhất · tốn pin hơn|Sharpest picture and smoothest shadows · uses more battery|最清晰、阴影最流畅 · 更耗电
+Tiết kiệm pin|Battery saver|省电模式
+Mượt và mát máy hơn, hình hơi mềm hơn|Smoother and cooler, slightly softer picture|更流畅、更凉快，画面略柔和
+Đồ hoạ: Đẹp nhất|Graphics: best looking|画面：最佳画质
+Đồ hoạ: Tiết kiệm pin|Graphics: battery saver|画面：省电模式
+Đồ hoạ: Tự động theo máy|Graphics: automatic|画面：自动适配
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8271,7 +8281,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.31.0';
+const APPV='1.32.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -13630,6 +13640,48 @@ function updV42(dt){if(!S)return;guard42();if(!V42.init&&$('title').hidden&&type
  if(V42.init&&!V42.scr)try{screen42()}catch(e){}
  const F=[updFade42,updPerf42,homeBtn42];F.forEach((f,i)=>{if(V42.x&&V42.x.has(i))return;try{f(dt)}catch(e){(V42.x??=new Set()).add(i);try{logErr('v42.'+i,e)}catch(_){}}})}
 SAFEU.push(SAFE(updV42,'v42'));
+
+/* ================= v1.32 · optimisation pass: lighter outlines and shadows, a graphics setting with automatic quality, quicker background housekeeping, animals that never freeze ================= */
+const V43={init:0,x:null,olCells:null,olT:0,fr:0,ema:16,last:0,slow:0,fast:0,lvl:0,mode:'auto',sh:0,stk:new WeakMap()};
+try{V43.mode=localStorage.getItem('kn_gfx')||'auto'}catch(e){}
+const GFX43={hi:{pr:MOB?1.5:1.75,sh:1,ol:70,cull:1},auto:null,eco:{pr:1,sh:3,ol:24,cull:.7}};
+const LV43=[{pr:MOB?1.5:1.75,sh:1,ol:60,cull:1},{pr:1.25,sh:2,ol:42,cull:.85},{pr:1,sh:2,ol:30,cull:.75},{pr:1,sh:3,ol:22,cull:.65}];
+function gfx43(){return V43.mode==='hi'?GFX43.hi:V43.mode==='eco'?GFX43.eco:LV43[V43.lvl]}
+function applyPR43(){const g=gfx43(),pr=Math.min(devicePixelRatio||1,g.pr);if(Math.abs(R.getPixelRatio()-pr)>.01){R.setPixelRatio(pr);try{resize()}catch(e){R.setSize(innerWidth,innerHeight,false)}}}
+/* ---------- 1 · outlines are drawn only near the camera (they cost a quarter of the frame) ---------- */
+function olBuild43(){const cells=new Map(),v=new THREE.Vector3();let n=0;const dyn=new Set(ANIMS.map(a=>a.g));try{for(const k in V38.za)for(const a of V38.za[k])dyn.add(a.g)}catch(e){}world.updateMatrixWorld(true);if(V43.olCells)for(const C of V43.olCells)for(const o of C.o)if(o.userData.c43){o.visible=true;o.userData.c43=0}world.traverse(o=>{if(!o.isOL)return;const p=o.parent;if(!p)return;for(let q=p;q&&q!==world;q=q.parent)if((q.userData&&q.userData.hum)||dyn.has(q))return;p.getWorldPosition(v);const k=Math.floor(v.x/12)+','+Math.floor(v.z/12);(cells.get(k)||cells.set(k,{x:(Math.floor(v.x/12)+.5)*12,z:(Math.floor(v.z/12)+.5)*12,o:[],on:true}).get(k)).o.push(o);n++});V43.olCells=[...cells.values()];V43.olN=n;V43.olSeen=countOL43()}
+function countOL43(){let n=0;world.traverse(o=>{if(o.isOL)n++});return n}
+function updOL43(dt){V43.olT-=dt;if(V43.olT>0||!V43.olCells)return;V43.olT=.35;const out=P.mode==='out'&&$('title').hidden,R0=gfx43().ol*((typeof overview!=='undefined'&&overview)?.6:1)+(typeof dist!=='undefined'?dist:20)*.5;
+ const dirty=V43.olDirty;V43.olDirty=0;for(const C of V43.olCells){const on=!out||Math.hypot(C.x-P.x,C.z-P.z)<R0;if(on===C.on&&!dirty)continue;C.on=on;for(const o of C.o){if(on){if(o.userData.c43){o.visible=true;o.userData.c43=0}}else if(o.visible){o.visible=false;o.userData.c43=1}}}}
+/* ---------- 2 · the shadow map is redrawn every frame only on the best setting ---------- */
+function updShadow43(){const k=gfx43().sh;if(k<=1){if(!R.shadowMap.autoUpdate)R.shadowMap.autoUpdate=true;return}if(R.shadowMap.autoUpdate)R.shadowMap.autoUpdate=false;V43.sh=(V43.sh+1)%k;if(V43.sh===0)R.shadowMap.needsUpdate=true}
+/* ---------- 3 · automatic quality: if frames get slow the picture gets a little softer, and comes back when there is room ---------- */
+function updGov43(){const now=performance.now();if(!V43.last){V43.last=now;return}const ft=now-V43.last;V43.last=now;if(ft>250||document.hidden)return;V43.ema+=(ft-V43.ema)*.04;if(V43.mode!=='auto')return;
+ if(V43.ema>30){V43.slow+=ft;V43.fast=0}else if(V43.ema<17){V43.fast+=ft;V43.slow=0}else{V43.slow=Math.max(0,V43.slow-ft);V43.fast=Math.max(0,V43.fast-ft)}
+ if(V43.slow>4000&&V43.lvl<LV43.length-1){V43.lvl++;V43.slow=0;applyPR43();V43.olDirty=1}
+ else if(V43.fast>12000&&V43.lvl>0){V43.lvl--;V43.fast=0;applyPR43();V43.olDirty=1}}
+function setGfx43(m){V43.mode=m;try{localStorage.setItem('kn_gfx',m)}catch(e){}if(m==='auto')V43.lvl=0;applyPR43();V43.olDirty=1;toast(tr(m==='hi'?'Đồ hoạ: Đẹp nhất':m==='eco'?'Đồ hoạ: Tiết kiệm pin':'Đồ hoạ: Tự động theo máy'))}
+Object.assign(DO,{gfx43:a=>{setGfx43(a);if(cur==='sys')render()}});
+{const _s=PANEL.sys;PANEL.sys=function(...a){const r=_s(...a);try{const b=(k,l,s,ic)=>btn(l,'gfx43:'+k,false,tr(s),V43.mode===k?'pri':'',ic);r[1]=sec('Đồ hoạ',b('auto','Tự động theo máy','Tự giảm độ nét khi máy chậm, tăng lại khi máy rảnh','sparkle')+b('hi','Đẹp nhất','Nét nhất, bóng đổ mượt nhất · tốn pin hơn','star')+b('eco','Tiết kiệm pin','Mượt và mát máy hơn, hình hơi mềm hơn','leaf'))+r[1]}catch(e){}return r}}
+/* the far-detail culling radius follows the setting too */
+{const _p=updPerf42;updPerf42=function(dt){if(typeof dist!=='undefined'){const k=gfx43().cull;const d0=dist;try{dist=d0*k-(1-k)*40;return _p(dt)}finally{dist=d0}}return _p(dt)}}
+/* ---------- 4 · background tidy-up (outlines for new things) looks only where you are, not at every far-away room ---------- */
+{const _o=outlineAll;outlineAll=function(root){if(root!==scene||!V43.init)return _o(root);_o(world);try{const g=locG42();if(g)_o(g)}catch(e){}if(P.h)_o(P.h.g);for(const c of scene.children){if(c===world||(V42.rem&&V42.rem.includes(c)))continue;if(c.isGroup||c.isMesh)_o(c)}
+  if(V43.olCells&&(V43.olTick=(V43.olTick||0)+1)%20===0){const n=countOL43();if(n!==V43.olSeen)olBuild43()}}}
+/* ---------- 5 · animals that got stuck behind something pick a new spot ---------- */
+function updStuck43(dt){if(P.mode!=='out')return;for(const a of ANIMS){const g=a.g;if(!g||!g.visible||a.k==='fly'||a.fly>0||a.gl>0||a.wait>0||a.tx==null)continue;if(Math.abs(g.position.x-P.x)>60||Math.abs(g.position.z-P.z)>60)continue;let s=V43.stk.get(a);if(!s){s={x:g.position.x,z:g.position.z,t:0};V43.stk.set(a,s)}
+  if(Math.hypot(g.position.x-s.x,g.position.z-s.z)>.15){s.x=g.position.x;s.z=g.position.z;s.t=0;continue}if(Math.hypot(a.tx-g.position.x,a.tz-g.position.z)<.3)continue;s.t+=dt;if(s.t>3){s.t=0;try{const[x,z]=target(a);a.tx=x;a.tz=z}catch(e){a.tx=g.position.x;a.tz=g.position.z}a.wait=1+Math.random()*2}}}
+/* ---------- 7 · things that never move stop recomputing their position every frame (a watchdog wakes anything that starts moving) ---------- */
+function snap43(o){const p=o.position,q=o.quaternion,s=o.scale;return[p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z]}
+function same43(o,a){const p=o.position,q=o.quaternion,s=o.scale;return p.x===a[0]&&p.y===a[1]&&p.z===a[2]&&q.x===a[3]&&q.y===a[4]&&q.z===a[5]&&q.w===a[6]&&s.x===a[7]&&s.y===a[8]&&s.z===a[9]}
+function freezeStart43(){const L=[];world.traverse(o=>{L.push([o,snap43(o)])});V43.fz={L,t:performance.now(),step:0}}
+function freezeTick43(dt){const F=V43.fz;if(!F)return;if(F.step<3){const now=performance.now();if(now-F.t<3000)return;F.t=now;F.step++;F.L=F.L.filter(([o,a])=>o.parent&&same43(o,a));if(F.step<3)return;
+  let n=0;for(const[o]of F.L){if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false;n++}}scene.matrixAutoUpdate=false;scene.updateMatrix();scene.updateMatrixWorld(true);V43.frozen=F.L;V43.fi=0;V43.fzN=n;return}
+ const L=V43.frozen;if(!L||!L.length)return;const N=Math.min(L.length,900);for(let k=0;k<N;k++){V43.fi=(V43.fi+1)%L.length;const e=L[V43.fi];if(!e)continue;const o=e[0];if(o.matrixAutoUpdate)continue;if(!same43(o,e[1])){o.matrixAutoUpdate=true;V43.woke=(V43.woke||0)+1}}}
+/* ---------- 6 · build and per-frame ---------- */
+function updV43(dt){if(!S)return;if(!V43.init&&V42.init){V43.init=1;for(const f of[olBuild43,applyPR43,freezeStart43])try{f()}catch(e){logErr('v43.init.'+f.name,e)}}
+ const F=[updOL43,updShadow43,updGov43,updStuck43,freezeTick43];F.forEach((f,i)=>{if(V43.x&&V43.x.has(i))return;try{f(dt)}catch(e){(V43.x??=new Set()).add(i);try{logErr('v43.'+i,e)}catch(_){}}})}
+SAFEU.push(SAFE(updV43,'v43'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
