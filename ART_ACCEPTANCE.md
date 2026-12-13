@@ -44,3 +44,10 @@ Scope: art-refresh-preview. Do not merge or publish to main until runtime accept
 - 25 quoted color slots in three scoped regions: park28 playground/garden/plaza (16), gym30 equipment/sign and floor (4), gym30 fountain basin/water (5). Existing geometry, animation timing, interaction handlers and save code unchanged by this pass. No new external requests or assets.
 - PASS: unique target regions, full-source equality after normalizing quoted six-digit hex literals, exact reversal, length unchanged (3,103,021 characters), persisted blob readback, main unchanged at 04038f61bee80b0d94bb8ac93970ba7653985e28.
 - NOT TESTED: actual rendered quality, browser gameplay/save/travel/animation regression, material-cache/classification effects, FPS/RAM/GPU, real iPhone Safari. Release remains blocked; do not merge or publish.
+
+## Night market and residential palette pass — 2026-12-13
+- Art commit: a6599cc1f6faeb1a397b429883719294d6784353; source blob before 0fb2578d37c2e046c668ac60581d92fe2ab88b55; after f1d6998038a0360d024db87c6a66f783e20b7325.
+- Reference: Nintendo official Happy Home Paradise overview (https://animalcrossing.nintendo.com/new-horizons/happy-home-paradise/); adapt the principle of differentiated exterior/interior themes; no copied assets or direct playthrough.
+- 31 existing quoted color slots: night market lanterns, food-cart bodies/canopies, stage signage and entrance arch (11); finished garden house, townhouse, villa and headquarters facade materials (20). No construction-stage colors, geometry, animation timers, interaction handlers, routes, save code, asset paths or network requests modified.
+- PASS: unique scoped regions, exact reversal of both regions, full-source equality after normalizing quoted six-digit hex literals, unchanged source length (3,103,021 characters), exact persisted readback, main unchanged at 04038f61bee80b0d94bb8ac93970ba7653985e28.
+- NOT TESTED: rendered visuals/contrast, browser startup and playthrough, save/travel/construction/animation regression, FPS/RAM/GPU, material-cache effects, real iPhone Safari. Release blocked pending runtime evidence; do not merge/publish.
