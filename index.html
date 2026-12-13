@@ -578,6 +578,26 @@ textarea{min-height:90px;font:13px/1.4 ui-monospace,monospace}
 #title .logo h1 {
   text-shadow: 0 3px 0 #37694c, 0 6px 0 rgba(55,105,76,.3), 0 9px 20px rgba(25,45,30,.26);
 }
+/* Stage 2: paint-only, preserve semantic state and existing control geometry. */
+#hud .money {
+  background-image: linear-gradient(150deg,#fff8e9,#f0e2c6);
+  box-shadow: inset 0 1px 0 #fff,0 1px 0 rgba(121,95,54,.18);
+}
+#hud .clk {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.2);
+}
+#hud .quest:not(.del) {
+  background-image: linear-gradient(145deg,rgba(40,67,65,.97),rgba(57,90,84,.97));
+}
+#sheet .shead .si {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.36);
+}
+#sheet .gd {
+  background-image: linear-gradient(150deg,#f5faf1,#e8f2e4);
+}
+#sheet .b:not(.pri):not(:disabled):not(:active) {
+  box-shadow: 0 3px 0 var(--line),0 3px 9px rgba(73,53,27,.09);
+}
 </style>
 <div id="title"><div class="logo"><h1>Khởi Nghiệp</h1><div class="sub">From Zero!</div></div>
 <div class="form" id="form">
@@ -13295,7 +13315,7 @@ function hydra40(g,x,z,s=1,ci){const b=grp();b.position.set(x,0,z);b.scale.setSc
  for(let h=0;h<7;h++){const a=h/7*6.28,r=h?.38:0,hx=Math.cos(a)*r,hz=Math.sin(a)*r,hy=.62+(h?0:.12)+Math.random()*.08;for(let p=0;p<7;p++){const pa=p/7*6.28,pr=p?.11:0;add(b,sphS(.085),soft(P0[(h+p)%3]),hx+Math.cos(pa)*pr,hy+(p?0:.05),hz+Math.sin(pa)*pr)}}V40.hyd.push(b);return b}
 function bed40(g,cx,cz,r0,r1,n,chk){const bg=new THREE.SphereGeometry(1,6,4),bm=new THREE.MeshStandardMaterial({roughness:.7}),im=new THREE.InstancedMesh(bg,bm,n),o=new THREE.Object3D(),c=new THREE.Color(),PC=['#e9a5c6','#f5db88','#bca9df','#fff8eb','#a9d5ed','#eab997'];let k=0;
  for(let i=0;i<n*3&&k<n;i++){const a=Math.random()*6.28,r=r0+Math.random()*(r1-r0),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(chk&&!free40(x,z,.15))continue;o.position.set(x,.18+Math.random()*.1,z);{const s=.09+Math.random()*.05;o.scale.set(s,s*.55,s)}o.updateMatrix();im.setMatrixAt(k,o.matrix);im.setColorAt(k,c.set(PC[Math.floor(a/6.28*12)%PC.length]));k++}im.count=k;im.castShadow=false;im.userData.ol=0;im.userData.nf34=1;g.add(im)}
-function mkSparrow40(){const g=grp(),c='#8a6a4a';add(g,sphG(.06),soft(c),0,.07,0).scale.set(.85,.8,1.3);addD(g,sphG(.04),'#e8dcc8',0,.06,.03);const h=grp();h.position.set(0,.12,.05);g.add(h);add(h,sphG(.035),soft('#6a4a3a'),0,0,0);addD(h,new THREE.ConeGeometry(.01,.03,4),'#e8a33d',0,-.005,.035).rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const w=grp();w.position.set(s*.045,.09,0);g.add(w);boxD(w,.09,.01,.06,c,s*.045,0,0,.003);return w});g.userData={head:h,ws};return g}
+function mkSparrow40(){const g=grp(),c='#896b50';add(g,sphG(.06),soft(c),0,.07,0).scale.set(.85,.8,1.3);addD(g,sphG(.04),'#f1e6d0',0,.06,.03);const h=grp();h.position.set(0,.12,.05);g.add(h);add(h,sphG(.035),soft('#59493d'),0,0,0);addD(h,new THREE.ConeGeometry(.01,.03,4),'#d6a050',0,-.005,.035).rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const w=grp();w.position.set(s*.045,.09,0);g.add(w);boxD(w,.09,.01,.06,c,s*.045,0,0,.003);return w});g.userData={head:h,ws};return g}
 function kite40(g,x,z,c){const k={x,z,ph:Math.random()*6};const kid=npc27(null,g,x,z,Math.PI,'cheer',{shirt:pick(['#e8576b','#3fa8c4','#f2c14e']),pants:'#3a3a4a'});kid.g.scale.setScalar(.62);const kt=grp();g.add(kt);const sh=new THREE.Shape();sh.moveTo(0,.45);sh.lineTo(.32,0);sh.lineTo(0,-.55);sh.lineTo(-.32,0);sh.lineTo(0,.45);let geo;try{geo=new THREE.ShapeGeometry(sh)}catch(e){geo=new THREE.PlaneGeometry(.6,.8)}const m=new THREE.Mesh(geo,mat(c,{side:THREE.DoubleSide}));kt.add(m);for(let i=0;i<5;i++)box(kt,.12,.06,.01,pick(['#ffffff','#f2c14e','#e8576b']),0,-.65-i*.18,0,.005);
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0],3));const ln=new THREE.Line(lg,new THREE.LineBasicMaterial({color:'#ffffff'}));ln.frustumCulled=false;g.add(ln);k.kt=kt;k.ln=ln;V40.kites.push(k)}
 function park40(){const g=grp();world.add(g);obst40();const EX={x:138,z:24};
