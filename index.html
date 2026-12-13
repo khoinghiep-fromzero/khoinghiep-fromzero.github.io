@@ -6339,7 +6339,8 @@ case'sweep':A0x=A1x=-.7+Math.sin(t*2)*.4;F0=F1=-.4;hx=.2;break}
 if(h.wave>0){h.wave-=dt;A1x=0;A1z=2.6+Math.sin(h.wave*14)*.25;F1=0}
 h.legs[0].rotation.x=L0;h.legs[1].rotation.x=L1;h.arms[0].rotation.set(A0x,0,A0z);h.arms[1].rotation.set(A1x,0,A1z);h.arms[0].userData.fa.rotation.x=F0;h.arms[1].userData.fa.rotation.x=F1;
 h.b.position.y=by;h.b.rotation.set(bx,moving?s*.07:0,0);h.head.rotation.set(hx,hy,0);
-h.blink-=dt;if(h.blink<-.14)h.blink=rand(2,5);const closed=h.blink<0||h.pose==='sleep';for(const e of h.eyes)e.scale.y=closed?.12:1}
+/* Art motion: ease the existing blink, without changing its timer or RNG. */
+h.blink-=dt;if(h.blink<-.14)h.blink=rand(2,5);const bt=h.blink>=0?clamp(1-h.blink/.06,0,1):clamp(1+h.blink/.14,0,1),be=bt*bt*(3-2*bt);for(const e of h.eyes)e.scale.y=h.pose==='sleep'?.12:1-.88*be}
 function randLook(){return{skin:SKIN[ri(4)],hair:HAIRS[ri(5)],hs:ri(12),shoe:SHOES[ri(7)][1],out:[0,0,1,2,3,4,5,6,7,8,9,10][ri(12)],shirt:SHIRTS[ri(8)],pants:PANTS[ri(5)],acc:[0,0,0,1,2,3,4,5,6,7,8][ri(11)],accC:SHIRTS[ri(8)]}}
 const randHuman=apron=>human({...randLook(),apron});
 
@@ -6727,7 +6728,7 @@ if(a.wait>0){a.wait-=dt;idleA(a);continue}
 const dx=a.tx-g.position.x,dz=a.tz-g.position.z,d=Math.hypot(dx,dz);
 if(d<.08){if(a.fly>0)continue;a.flee=0;a.wait=rand(a.w0,a.w1);const[x,z]=target(a);a.tx=x;a.tz=z;if(u.ws)u.ws.forEach(w=>w.rotation.z=0);g.position.y=a.y||0;continue}
 const sp=a.sp*(a.flee?2.4:1)*(a.fly>0?4:1),s=Math.min(d,sp*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;g.rotation.y=Math.atan2(dx,dz);moveA(a)}}
-function idleA(a){const g=a.g,u=g.userData;if(a.k==='duck'||a.k==='frog')g.position.y=(a.y||0)+Math.sin(a.ph*2)*.015;if(u.head&&(a.k==='chick'||a.k==='pigeon'))u.head.rotation.x=Math.sin(a.ph*9)>.5?.9:0;if(u.head&&(a.k==='cow'||a.k==='deer'))u.head.rotation.x=Math.sin(a.ph*.6)>.3?.7:0;if(u.legs)u.legs.forEach(l=>l.rotation.x=0)}
+function idleA(a){const g=a.g,u=g.userData;if(a.k==='duck'||a.k==='frog')g.position.y=(a.y||0)+Math.sin(a.ph*2)*.015;if(u.head&&(a.k==='chick'||a.k==='pigeon')){const q=clamp((Math.sin(a.ph*9)-.35)/.65,0,1);u.head.rotation.x=.9*q*q*(3-2*q)}if(u.head&&(a.k==='cow'||a.k==='deer')){const q=clamp((Math.sin(a.ph*.6)-.15)/.85,0,1);u.head.rotation.x=.7*q*q*(3-2*q)}if(u.legs)u.legs.forEach(l=>l.rotation.x=0)}
 function moveA(a){const g=a.g,u=g.userData;if(a.k==='rabbit'||a.k==='frog'||a.k==='squirrel'||a.k==='soc')g.position.y=(a.y||0)+Math.abs(Math.sin(a.ph*(a.k==='rabbit'||a.k==='frog'?9:16)))*(a.k==='rabbit'||a.k==='frog'?.22:.08);else if(a.k==='capy'&&g.position.y>-.05)g.position.y=Math.abs(Math.sin(a.ph*5))*.025;else if(a.k==='duck')g.position.y=a.y+Math.sin(a.ph*3)*.01;
 if(u.legs)u.legs.forEach((l,i)=>l.rotation.x=Math.sin(a.ph*(a.flee?12:6)+(i%2?Math.PI:0)+(i>1?Math.PI/2:0))*.4);if(u.head)u.head.rotation.x=0}
 let rT=0,fishT=3;
@@ -8376,7 +8377,8 @@ function updHomePets(dt){const t=performance.now()/1000;for(const p of homePM){p
 if(p.hop>0){p.hop-=dt;p.g.position.y=Math.abs(Math.sin(p.hop*9))*.18}else p.g.position.y=0;
 if(p.tx!=null){const dx=p.tx-p.g.position.x,dz=p.tz-p.g.position.z;if(Math.hypot(dx,dz)>.05){p.g.position.x+=dx*Math.min(1,dt*2);p.g.position.z+=dz*Math.min(1,dt*2);p.g.rotation.y=Math.atan2(dx,dz)}}
 if(p.cage&&p.cage.userData.w)p.cage.userData.w.rotation.x=t*6}}
-function updPetIdle(dt){for(const p of petsM){if(!(p.hop>0)&&Math.random()<dt*.12)p.hop=.5}const t=performance.now()/1000;for(const p of[...petsM,...homePM]){const u=p.g.userData;if(u.tail)u.tail.rotation.x=Math.sin(t*3+(p.i||0))*.2;if(u.head&&u.critter)u.head.rotation.y=Math.sin(t*.8+(p.i||0))*.25}}
+/* Art motion: existing pet joints only; preserve hop RNG, path, interaction and reward logic. */
+function updPetIdle(dt){for(const p of petsM){if(!(p.hop>0)&&Math.random()<dt*.12)p.hop=.5}const t=performance.now()/1000;for(const p of[...petsM,...homePM]){const u=p.g.userData,id=u.pet||p.id,ph=(p.i??p.g.id)*.71;const resting=p.mode==='rest'&&(p.kind==='bed'||p.kind==='sofa'),reacting=p.hop>0||p.kind==='you';const a=resting?.45:1;if(u.tail){u.tail.rotation.x=Math.sin(t*3+ph)*.2*a;if(id==='dog'||id==='cat')u.tail.rotation.y=Math.sin(t*(id==='dog'?5:2.1)+ph)*(reacting?(id==='dog'?.42:.22):(id==='dog'?.26:.12))*a}if(u.head&&u.critter)u.head.rotation.y=Math.sin(t*.8+ph)*.25*a;else if(u.head&&['cat','dog','hamster','rabbit','alpaca'].includes(id)){u.head.rotation.y=Math.sin(t*.85+ph)*(reacting?.18:.10)*a;u.head.rotation.z=Math.sin(t*.64+ph+.7)*(reacting?.08:.035)*a}}}
 /* cross-tab protection: a second open tab would overwrite progress */
 addEventListener('storage',e=>{if(e.key===KEY&&S&&$('title').hidden){toast('Game đang được mở ở một tab khác. Hãy chỉ chơi ở một tab để không bị ghi đè tiến trình.',1)}});
 /* busy guard so a double tap cannot run the same action twice */
@@ -12411,7 +12413,7 @@ function updFn38(dt){const F=V38.fn;if(!F||!S)return;const near=P.mode==='out'&&
  F.jets.forEach((j,i)=>{const k=.82+.18*Math.sin(t*2+i*.8);j.m.scale.set(1,k,1)});
  const hue=(t*.05)%1,col=new THREE.Color().setHSL(hue,.85,.62);F.lights.forEach((m,i)=>{m.color.setHSL((hue+i/10)%1,.9,.6);m.opacity=.25+n*.75});F.glow.color.copy(col);F.glow.opacity=n*.32;F.pl.color.copy(col);F.pl.intensity=n*3.2;
  const wc=new THREE.Color('#e6f7ff').lerp(col,n*.55);F.mats.forEach(m=>m.color.copy(wc));F.pm.color.copy(new THREE.Color('#f2fbff').lerp(col,n*.4));F.pm.size=.06+n*.03;
- if(F.surf)F.surf.rotation.y+=dt*.05;F.surf&&(F.surf.material.color.setScalar(1-n*.55));F.rip.forEach(r=>{const k=(t*.9+r.ph)%1;r.r.scale.setScalar(1+k*3.2);r.m.opacity=(1-k)*.55});
+ if(F.surf)F.surf.rotation.y+=dt*.05;F.surf&&(F.surf.material.color.setScalar(1-n*.55));F.rip.forEach(r=>{const k=(t*.9+r.ph)%1;r.r.scale.setScalar(1+k*3.2);const rise=Math.min(1,k/.13);r.m.opacity=rise*rise*(3-2*rise)*(1-k)*.55});
  const P0=F.P,d=Math.min(dt,.05);for(let i=0;i<P0.N;i++){const k=i*3;P0.life[i]+=d;if(P0.pos[k+1]<.55||P0.life[i]>2.2){spawn38(F,i);continue}P0.vel[k+1]-=9.8*d;P0.pos[k]+=P0.vel[k]*d;P0.pos[k+1]+=P0.vel[k+1]*d;P0.pos[k+2]+=P0.vel[k+2]*d;if(P0.pos[k+1]<1.82&&P0.pos[k+1]>1.7&&Math.hypot(P0.pos[k],P0.pos[k+2])<.5){P0.vel[k+1]=Math.abs(P0.vel[k+1])*.2;P0.vel[k]*=1.6;P0.vel[k+2]*=1.6}}
  F.pts.geometry.attributes.position.needsUpdate=true}
 
