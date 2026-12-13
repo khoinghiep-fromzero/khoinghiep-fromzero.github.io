@@ -6268,7 +6268,7 @@ const winMat=new THREE.MeshStandardMaterial({color:'#9cc6da',roughness:.3});
 const lampMat=new THREE.MeshStandardMaterial({color:'#fff3d0',emissive:'#ffd27a',emissiveIntensity:0});
 const lanR=new THREE.MeshStandardMaterial({color:'#d8453b',emissive:'#ff5a3c',emissiveIntensity:.15});
 const lanY=new THREE.MeshStandardMaterial({color:'#f2c14e',emissive:'#ffc14a',emissiveIntensity:.15});
-const blushM=new THREE.MeshStandardMaterial({color:'#f2a09a',transparent:true,opacity:.55,roughness:1});
+const blushM=new THREE.MeshStandardMaterial({color:'#f2a09a',transparent:true,opacity:.38,roughness:1});
 const glassM=new THREE.MeshStandardMaterial({color:'#9fd3e6',transparent:true,opacity:.45,roughness:.1});
 const OCC=[];function tree(p,x,z,s=1,pink){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);if(p===world)OCC.push({g,x,z,y:2.2*s,r:1.25*s});add(g,cyl(.12,.17,1.4,8),'#8a5a3c',0,.7,0);
 const C=pink?PINKM:LEAF;
@@ -6304,7 +6304,7 @@ const longS=[1,2,4,5,7,8,11].includes(ot);
 const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.225,1.43,0);b.add(a);add(a,sphG(.07),o.shirt,0,-.02,0);if(longS)add(a,capsG(.064,.2),o.shirt,0,-.15,0);else{add(a,capsG(.056,.22),sk,0,-.16,0);add(a,cyl(.066,.072,.15,14),o.shirt,0,-.09,0)}const fa=new THREE.Group();fa.position.y=-.3;a.add(fa);add(fa,sphG(longS?.062:.056),longS?o.shirt:sk,0,0,0);add(fa,capsG(longS?.058:.053,.18),longS?o.shirt:sk,0,-.11,0);if(longS)add(fa,cyl(.064,.062,.04,12),o.shirt,0,-.2,0);const hd=add(fa,sphG(.064),sk,0,-.27,0);hd.scale.set(.95,1.1,.85);a.userData.fa=fa;return a});
 const head=new THREE.Group();head.position.y=1.56;b.add(head);add(head,capsG(.062,.08),sk,0,-.04,0);add(head,sphG(.2),sk,0,.19,0);
 for(const x of[-.195,.195])addD(head,sphG(.045),sk,x,.18,0);
-const eyes=[-.07,.07].map(x=>{const e=new THREE.Group();e.position.set(x,.2,.178);head.add(e);addD(e,sphG(.036),'#ffffff',0,0,0).scale.set(1,1.15,.45);addD(e,sphG(.024),o.eye||'#3a2a22',0,-.003,.012).scale.set(1,1.1,.4);addD(e,sphG(.008),'#ffffff',.008,.01,.022);return e});
+const eyes=[-.07,.07].map(x=>{const e=new THREE.Group();e.position.set(x,.2,.178);head.add(e);addD(e,sphG(.036),mat('#ffffff',{roughness:.68}),0,0,0).scale.set(1,1.15,.45);addD(e,sphG(.024),mat(o.eye||'#3a2a22',{roughness:.46}),0,-.003,.012).scale.set(1,1.1,.4);addD(e,sphG(.008),'#ffffff',.008,.01,.022);return e});
 for(const x of[-.07,.07]){const br=boxD(head,.065,.014,.014,o.hair,x,.26,.172,.006);br.rotation.z=x>0?-.12:.12}
 addD(head,sphG(.022),sk,0,.15,.19);const mo=addD(head,new THREE.TorusGeometry(.032,.008,6,12,Math.PI),'#a15a50',0,.1,.18);mo.rotation.z=Math.PI;
 for(const x of[-.11,.11])addD(head,sphG(.032),blushM,x,.13,.152).scale.set(1,.7,.35);
@@ -6742,7 +6742,7 @@ addInv(S.inv,`${k}:${q}:0:0`,y);fx(`+${y} ${IT[k].n}`,f.x,1.2,f.z,'money',1.8);p
 /* ---------- realistic hair ---------- */
 const HAIRTX=canvasTex(128,(x,s)=>{x.fillStyle='#ffffff';x.fillRect(0,0,s,s);for(let i=0;i<240;i++){const xx=Math.random()*s;x.strokeStyle='rgba(0,0,0,'+(Math.random()*.28).toFixed(2)+')';x.lineWidth=Math.random()*1.4+.4;x.beginPath();x.moveTo(xx,0);x.bezierCurveTo(xx+rand(-5,5),s*.33,xx+rand(-5,5),s*.66,xx+rand(-3,3),s);x.stroke()}
 for(let i=0;i<70;i++){const xx=Math.random()*s;x.strokeStyle='rgba(255,255,255,'+(Math.random()*.3).toFixed(2)+')';x.lineWidth=1;x.beginPath();x.moveTo(xx,0);x.lineTo(xx+rand(-2,2),s);x.stroke()}},1);
-const HM={};const hairMat=c=>HM[c]||(HM[c]=new THREE.MeshStandardMaterial({color:c,map:HAIRTX,roughness:.62,metalness:.01,side:THREE.DoubleSide}));
+const HM={};const hairMat=c=>HM[c]||(HM[c]=new THREE.MeshStandardMaterial({color:c,map:HAIRTX,roughness:.56,metalness:0,side:THREE.DoubleSide}));
 const LOCKG=new THREE.LatheGeometry([[.001,0],[.34,-.05],[.44,-.18],[.42,-.42],[.32,-.68],[.15,-.9],[.001,-1]].map(([x,y])=>new THREE.Vector2(x,y)),12);
 const HCAPG=new THREE.SphereGeometry(.214,30,16,0,Math.PI*2,0,Math.PI*.56);
 const TORSOG=new THREE.LatheGeometry([[.001,.8],[.16,.81],[.176,.87],[.165,.98],[.168,1.1],[.186,1.24],[.196,1.33],[.188,1.41],[.15,1.48],[.085,1.525],[.001,1.54]].map(([x,y])=>new THREE.Vector2(x,y)),28);
