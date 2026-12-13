@@ -13806,5 +13806,27 @@ init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố
 }
 })().catch(e=>{console.error(e);window.__knFail&&window.__knFail('Lỗi khi khởi động: '+(e.message||e))});
 </script>
+<style id="fz-art-review-20261213">
+/* Visual-only layer: no geometry, hit areas, animation, state, or external assets. */
+#hud #stat.glass,#hud #tools.glass,#hud #camb.glass,#deco.glass{
+ background:linear-gradient(155deg,rgba(255,255,251,.98),rgba(244,239,224,.95));
+ border-color:rgba(255,255,255,.94);
+ box-shadow:0 3px 0 rgba(91,85,64,.15),0 7px 18px rgba(42,54,42,.16),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#hud #tools button:hover i,#hud #camb button:hover:not(.on){background-color:#e7eee0}
+#hud #tools button:focus-visible,#hud #camb button:focus-visible,#sheet button:focus-visible,#title button:focus-visible{outline:2px solid #305c49;outline-offset:-3px}
+#title .logo h1{text-shadow:0 3px 0 #315e49,0 6px 0 rgba(49,94,73,.38),0 10px 22px rgba(24,42,35,.30)}
+#title .logo .sub{background:linear-gradient(165deg,#ffe2a1,#edb65c);border-color:rgba(255,255,255,.8)}
+#title #form,#sheet .sh{background:linear-gradient(170deg,#fffdf8,#f6f0e5)}
+#sheet .sh .b:not(.pri):not(:disabled),#sheet .sh .it,#sheet .sh .qr,#sheet .sh .kpi>div{
+ background:linear-gradient(150deg,#fff,#faf7ef);
+ box-shadow:0 2px 0 #e3dac9,inset 0 0 0 1px rgba(151,135,108,.14);
+}
+#sheet .sh .b:not(.pri):not(:disabled):active{box-shadow:inset 0 0 0 1px rgba(151,135,108,.14)}
+#sheet .sh .th,#sheet .sh .b .bi{box-shadow:inset 0 0 0 1px rgba(132,117,92,.13)}
+#sheet .sh .b.pri,#title .go:not(.alt){background:linear-gradient(165deg,#639d78,#407553)}
+#hud #act:not(:active){background:linear-gradient(165deg,#ffdb87,#e9a33b)}
+#mg .mgc,#job .jw{background:linear-gradient(155deg,#fffdf7,#f4eddf)}
+</style>
 </body>
 </html>
