@@ -6285,17 +6285,17 @@ const OUT=['Áo thun','Sơ mi','Áo khoác','Váy liền','Áo dài','Vest công
 const ACC=['Không','Kính','Mũ lưỡi trai','Băng đô','Ba lô','Nón lá','Khăn quàng','Mũ len','Tai nghe'],ACCP=[0,300000,250000,150000,600000,120000,200000,180000,900000];
 const capG=new THREE.SphereGeometry(.215,22,12,0,Math.PI*2,0,Math.PI*.5),backG=new THREE.SphereGeometry(.214,22,8,Math.PI,Math.PI,Math.PI*.5,Math.PI*.28);
 function human(o){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.scale.setScalar(.8);const sk=o.skin,ot=o.out|0,dress=ot===3||ot===9,aodai=ot===4,sport=ot===6;
-const legC=dress||sport?sk:aodai?'#f6f3ee':ot===11?o.shirt:(o.pants||'#4b5c5c');
-const legs=[-.1,.1].map(x=>{const l=new THREE.Group();l.position.set(x,.86,0);b.add(l);add(l,capsG(.078,.6),legC,0,-.42,0);box(l,.15,.1,.28,o.shoe||(sport?'#f3ebe0':'#3b3530'),0,-.86,.045,.045);return l});
+const legC=dress||sport?sk:aodai?'#f8f4ec':ot===11?o.shirt:(o.pants||'#4b5c5c');
+const legs=[-.1,.1].map(x=>{const l=new THREE.Group();l.position.set(x,.86,0);b.add(l);add(l,capsG(.078,.6),legC,0,-.42,0);box(l,.15,.1,.28,o.shoe||(sport?'#f5f1e9':'#413a35'),0,-.86,.045,.045);return l});
 if(dress)add(b,cyl(.18,.34,.55,20),ot===9?(o.pants||'#3c4a63'):o.shirt,0,.8,0);else if(sport)add(b,rb(.4,.3,.26,.08),o.pants||'#3c4a63',0,.8,0);else add(b,rb(.33,.17,.19,.085),legC,0,.84,0);
 const torso=add(b,TORSOG,o.shirt,0,0,0);torso.scale.set(ot===7?1.08:1,1,ot===7?.86:.76);
-if(ot===1){boxD(b,.2,.07,.1,'#ffffff',0,1.46,.08,.03);for(let i=0;i<3;i++)addD(b,sphG(.016),'#ffffff',0,1.36-i*.12,.142)}
-if(ot===2){boxD(b,.11,.5,.03,'#f3ebe0',0,.98,.13,.01);boxD(b,.42,.07,.26,o.shirt,0,.92,0,.03)}
+if(ot===1){boxD(b,.2,.07,.1,'#faf6ed',0,1.46,.08,.03);for(let i=0;i<3;i++)addD(b,sphG(.016),'#e8e0d2',0,1.36-i*.12,.142)}
+if(ot===2){boxD(b,.11,.5,.03,'#eee5d7',0,.98,.13,.01);boxD(b,.42,.07,.26,o.shirt,0,.92,0,.03)}
 if(aodai){for(const z of[.12,-.12])box(b,.3,.72,.02,o.shirt,0,.24,z,.01);add(b,cyl(.07,.08,.08,12),o.shirt,0,1.5,0)}
-if(ot===5){boxD(b,.12,.42,.02,'#ffffff',0,.92,.135,.01);boxD(b,.05,.34,.025,'#b4473b',0,.95,.145,.01)}
-if(sport)for(const x of[-.19,.19])boxD(b,.025,.5,.15,'#ffffff',x,.95,0,.01);
+if(ot===5){boxD(b,.12,.42,.02,'#f9f6f0',0,.92,.135,.01);boxD(b,.05,.34,.025,'#97483f',0,.95,.145,.01)}
+if(sport)for(const x of[-.19,.19])boxD(b,.025,.5,.15,'#e8eee9',x,.95,0,.01);
 if(ot===7)boxD(b,.42,.08,.3,o.shirt,0,.84,0,.03);
-if(ot===8){const hd=add(b,new THREE.TorusGeometry(.12,.06,8,16),o.shirt,0,1.47,-.1);hd.rotation.x=1.25;boxD(b,.26,.13,.03,o.shirt,0,.93,.145,.04);for(const x of[-.04,.04])addD(b,cyl(.006,.006,.16,4),'#f3ebe0',x,1.32,.155)}
+if(ot===8){const hd=add(b,new THREE.TorusGeometry(.12,.06,8,16),o.shirt,0,1.47,-.1);hd.rotation.x=1.25;boxD(b,.26,.13,.03,o.shirt,0,.93,.145,.04);for(const x of[-.04,.04])addD(b,cyl(.006,.006,.16,4),'#e6d9c8',x,1.32,.155)}
 if(ot===9){boxD(b,.24,.25,.03,o.pants||'#3c4a63',0,1.03,.14,.02);for(const x of[-.1,.1])boxD(b,.045,.34,.02,o.pants||'#3c4a63',x,1.17,.15,.01)}
 if(ot===10){boxD(b,.2,.07,.1,o.shirt,0,1.46,.08,.03);for(let i=0;i<12;i++)addD(b,sphG(.02),['#ffffff','#e8576b','#f2c14e'][i%3],((i*37)%7/7-.5)*.26,.92+((i*53)%9)/9*.44,.152)}
 if(ot===11)for(let i=0;i<4;i++)boxD(b,.4,.02,.3,'#ffffff',0,.95+i*.13,0,.01);
@@ -6313,8 +6313,8 @@ const ac=o.accC||'#c08f84';
 if(o.acc===1){for(const x of[-.07,.07])addD(head,new THREE.TorusGeometry(.046,.009,6,18),'#394049',x,.2,.205);boxD(head,.05,.01,.01,'#394049',0,.2,.205,.004)}
 if(o.acc===2){add(head,new THREE.SphereGeometry(.222,22,12,0,Math.PI*2,0,Math.PI*.5),ac,0,.21,-.01);const br=box(head,.26,.025,.18,ac,0,.26,.2,.01);br.rotation.x=-.12}
 if(o.acc===3){const t=add(head,new THREE.TorusGeometry(.208,.028,8,28),ac,0,.3,-.02);t.rotation.x=Math.PI/2-.35}
-if(o.acc===4){box(b,.32,.38,.15,'#ac886e',0,.98,-.22,.07);boxD(b,.04,.38,.02,'#80634d',-.12,1.1,-.15,.01);boxD(b,.04,.38,.02,'#80634d',.12,1.1,-.15,.01)}
-if(o.acc===5){add(head,new THREE.ConeGeometry(.46,.3,28,1,true),cer('#ead6a0'),0,.44,0);addD(head,new THREE.TorusGeometry(.19,.012,6,24),'#b4473b',0,.34,0).rotation.x=Math.PI/2}
+if(o.acc===4){box(b,.32,.38,.15,'#ac9177',0,.98,-.22,.07);boxD(b,.04,.38,.02,'#765e4b',-.12,1.1,-.15,.01);boxD(b,.04,.38,.02,'#765e4b',.12,1.1,-.15,.01)}
+if(o.acc===5){add(head,new THREE.ConeGeometry(.46,.3,28,1,true),cer('#e4cf9e'),0,.44,0);addD(head,new THREE.TorusGeometry(.19,.012,6,24),'#a34b43',0,.34,0).rotation.x=Math.PI/2}
 if(o.acc===6){const t=add(b,new THREE.TorusGeometry(.12,.05,8,18),ac,0,1.5,0);t.rotation.x=Math.PI/2;box(b,.1,.34,.04,ac,.08,1.08,.17,.02)}
 if(o.acc===7){add(head,new THREE.SphereGeometry(.224,22,12,0,Math.PI*2,0,Math.PI*.5),ac,0,.21,-.01);const f=add(head,new THREE.TorusGeometry(.215,.035,8,26),ac,0,.22,-.01);f.rotation.x=Math.PI/2;add(head,sphG(.06),'#fcf2e3',0,.45,-.01)}
 if(o.acc===8){add(head,new THREE.TorusGeometry(.215,.02,8,24,Math.PI),'#2b2b30',0,.2,0);for(const x of[-.21,.21]){const c=add(head,cyl(.07,.07,.06,16),ac,x,.18,0);c.rotation.z=Math.PI/2}}
@@ -11874,13 +11874,13 @@ const OUT35=[['Đầm dạ hội',1800000,3],['Đầm xòe',750000,3],['Jumpsuit
 const O35=OUT.length;OUT35.forEach(([n,p])=>{OUT.push(n);OUTP.push(p)});
 {const _h=human;human=function(o){const ot=o?o.out|0:0;if(!(ot>=O35&&ot<O35+OUT35.length))return _h(o);const k=ot-O35,oo={...o,out:OUT35[k][2]};if(k===2)oo.pants=o.shirt;const r=_h(oo);try{dress35(r,o,k)}catch(e){}try{r.lk=o;r.g.userData.hum=1}catch(e){}return r}}
 function dress35(r,o,k){const b=r.b;let tm=null;b.traverse(m=>{if(!tm&&m.isMesh&&m.geometry===TORSOG)tm=m.material});tm=tm||mat(o.shirt);const A=o.accC||'#e2b54a',T=(g,rt,rb,h,y)=>{const m=new THREE.Mesh(cyl(rt,rb,h,22),tm);m.position.y=y;m.castShadow=true;g.add(m);return m};
- if(k===0){T(b,.19,.52,.94,.47);box(b,.37,.05,.27,A,0,.9,0,.02);for(let i=0;i<7;i++)add(b,sphG(.014),shiny('#fff6d8'),Math.sin(i*1.7)*.17,1.05+(i%3)*.12,.15)}
+ if(k===0){T(b,.19,.52,.94,.47);box(b,.37,.05,.27,A,0,.9,0,.02);for(let i=0;i<7;i++)add(b,sphG(.014),shiny('#f4e4bb'),Math.sin(i*1.7)*.17,1.05+(i%3)*.12,.15)}
  else if(k===1){T(b,.17,.5,.34,.79);add(b,cyl(.19,.53,.07,22),o.pc&&o.pat!=='tron'?o.pc:'#fbf8f2',0,.61,0);box(b,.36,.05,.26,A,0,.95,0,.02)}
- else if(k===2){box(b,.37,.06,.25,A,0,.9,0,.02);add(b,sphG(.03),shiny('#e2b54a'),0,.93,.13);box(b,.18,.06,.1,o.shirt,0,1.45,.08,.03)}
- else if(k===3){T(b,.2,.29,.62,.69);box(b,.38,.06,.27,A,0,.98,0,.02);for(let i=0;i<4;i++)add(b,sphG(.018),'#3a2a22',(i%2?.06:-.06),1.25-Math.floor(i/2)*.16,.15);for(const s of[-1,1]){const l=box(b,.08,.3,.03,o.shirt,s*.07,1.24,.15,.01);l.rotation.z=s*.35}}
+ else if(k===2){box(b,.37,.06,.25,A,0,.9,0,.02);add(b,sphG(.03),shiny('#d7b16a'),0,.93,.13);box(b,.18,.06,.1,o.shirt,0,1.45,.08,.03)}
+ else if(k===3){T(b,.2,.29,.62,.69);box(b,.38,.06,.27,A,0,.98,0,.02);for(let i=0;i<4;i++)add(b,sphG(.018),'#493c34',(i%2?.06:-.06),1.25-Math.floor(i/2)*.16,.15);for(const s of[-1,1]){const l=box(b,.08,.3,.03,o.shirt,s*.07,1.24,.15,.01);l.rotation.z=s*.35}}
  else if(k===4){T(b,.2,.27,.96,.48);box(b,.4,.17,.29,A,0,.92,0,.02);box(b,.26,.16,.08,A,0,.95,-.17,.02);for(const s of[-1,1]){const l=box(b,.06,.42,.03,o.pc||'#fbf8f2',s*.05,1.2,.152,.01);l.rotation.z=s*.42}}
- else if(k===5){for(const s of[-1,1]){box(b,.12,.55,.03,'#1b1b22',s*.09,.62,-.13,.01);box(b,.07,.07,.04,A,s*.045,1.45,.16,.01)}add(b,sphG(.02),A,0,1.45,.17)}
- else if(k===6){const c=add(b,new THREE.TorusGeometry(.15,.07,8,18),'#f5efe6',0,1.44,0);c.rotation.x=Math.PI/2;for(const a of r.arms){const f=a.userData.fa;if(f){const t=add(f,new THREE.TorusGeometry(.07,.035,6,14),'#f5efe6',0,-.2,0);t.rotation.x=Math.PI/2}}}}
+ else if(k===5){for(const s of[-1,1]){box(b,.12,.55,.03,'#272730',s*.09,.62,-.13,.01);box(b,.07,.07,.04,A,s*.045,1.45,.16,.01)}add(b,sphG(.02),A,0,1.45,.17)}
+ else if(k===6){const c=add(b,new THREE.TorusGeometry(.15,.07,8,18),'#f1e7d9',0,1.44,0);c.rotation.x=Math.PI/2;for(const a of r.arms){const f=a.userData.fa;if(f){const t=add(f,new THREE.TorusGeometry(.07,.035,6,14),'#f1e7d9',0,-.2,0);t.rotation.x=Math.PI/2}}}}
 const fs35=fashionScore33;fashionScore33=function(){let s=fs35();const k=(S.look.out|0)-O35;if(k>=0&&k<OUT35.length)s+=[0,1,4,5].includes(k)?10:6;return Math.min(100,s)};
 /* full-body thumbnail of any look */
 function fig35(look,key,cls='th fb35'){try{return lzImg(lzKey('fb35:'+key,()=>{const g=grp();const h=human({...look});g.add(h.g);return g},{t:[0,.66,0],r:.78,dir:[.28,.12,1]}),cls)}catch(e){return ico('user')}}
