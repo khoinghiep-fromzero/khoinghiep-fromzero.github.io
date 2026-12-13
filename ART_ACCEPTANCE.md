@@ -30,3 +30,10 @@ Scope: art-refresh-preview. Do not merge or publish to main until runtime accept
 - 31 existing color slots across six unique regions: bakery, pottery, office, shop shell, bakery decor, shop shell decor. No changes to geometry, state, user-owned item layouts, timing, asset files or external requests in this pass.
 - PASS: source length unchanged (3,103,021 characters); full-source equality after normalizing quoted hex color literals; unique region checks; persisted blob readback; main remains 04038f61bee80b0d94bb8ac93970ba7653985e28.
 - NOT TESTED: browser screenshots, final visual quality, actual gameplay/save/travel/animation regression, material cache and FPS/RAM/GPU, real iPhone Safari. Release blocked; do not merge/publish.
+
+## Terminal and market palette pass — 2026-12-13
+- Art commit: 7c71de769234ecde90da1fbdb725a0e9cd313508; source blob before b143b2b75741ca09eabff2f6b387350499e5f846; after 5e6ef55d39c032744f643d2d63090e5ca40cb92b.
+- Reference: Paradox Interactive Cities: Skylines Airports (https://www.paradoxinteractive.com/games/cities-skylines/add-ons/cities-skylines-airports); apply coherent transit-hub design principles, not copied assets. No direct gameplay or screenshot comparison.
+- Changed 34 existing quoted hex color slots in four isolated regions: airport terminal (21), bus shelter (6), rural market stall (3), overseas market stall (4). No plane colors, runway markings, transport route/state, animation timing, geometry, asset paths or save code modified.
+- PASS: full-source equality after normalizing quoted hex literals, exact reversal, 34 changed slots, source length unchanged (3,103,021 characters), persisted blob readback, unchanged main commit 04038f61bee80b0d94bb8ac93970ba7653985e28.
+- NOT TESTED: rendered quality, browser startup/playthrough, both flight directions, save/load, animations, material cache effects, FPS/RAM/GPU, real iPhone Safari. Release blocked pending runtime evidence; do not merge or publish.
