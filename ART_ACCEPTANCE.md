@@ -15,3 +15,11 @@ Scope: art-refresh-preview. Do not merge or publish to main until runtime accept
 - PASS: exact reversal, allowed CSS property check, unique source targets, persisted blob readback, main unchanged at 04038f61bee80b0d94bb8ac93970ba7653985e28.
 - NOT TESTED: browser rendering, actual visual improvement, full gameplay/save regression, frame time and memory, real-device Safari, comparison to external visual references in this round.
 - Acceptance: source-scope only. Release blocked pending runtime evidence. Do not merge or publish.
+
+## Art Refresh 11 — 2026-12-13
+- Commit: e0e5f7f8c23138b02648c7b5357556d95189c41c; blob before f0a06bc65ca1f32e4601eef5b0ae2eaf76c78052; after c34a86f1ecea751deb71d9823ccbefc78c9ac706.
+- Reference: Nintendo's official island gardening guide (https://animalcrossing.nintendo.com/new-horizons/explore/). Adapt the landscaping/color variety principle only; no copied assets. No direct gameplay or visual screenshot comparison performed.
+- 31 color slots across eight isolated code regions: flower field ground/path, decorative lights, two butterfly palettes, deer, florist interior, flower beds, picnic blankets. No geometry or animation change. Source length remains 3,102,717 characters.
+- PASS: unique targets, color-only normalization across full source, exact reversal, persisted SHA readback, unchanged main commit. No added asset files or external requests.
+- NOT TESTED: rendered art quality, gameplay/save behavior, FPS/RAM/GPU, browser and real iPhone Safari. Material cache effects are unmeasured.
+- ACCEPTANCE: source-scope pass only, release remains blocked pending runtime tests.
