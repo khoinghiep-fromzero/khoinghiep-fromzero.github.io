@@ -326,10 +326,6 @@ img.pt29,.pt29{width:64px;height:64px;border-radius:50%;background:radial-gradie
 #arr42 .a42b{background:#285b50;color:#fff}
 #home42{background:#285b50;box-shadow:0 6px 16px rgba(25,58,48,.25)}
 .wmap .land{fill:#e5e6cb;stroke:#a5b69c}
-.wmap .wr{stroke:#285b50}
-.wmap .pin.sel circle{fill:#285b50}
-.wmap .pin.at circle{fill:#c9453a}
-.wmap .pin.vis:not(.at):not(.sel) circle{fill:#e8a33d}
 .wmap .pin text{fill:#253e39;stroke:#fffdf5}
 </style>
 </head>
@@ -13876,7 +13872,6 @@ init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố
 <style id="art-refresh-03">
 /* Paint-only: accounting, progression and minigame clarity. Keep state, dimensions and timing intact. */
 #sheet .kpi small,#sheet .stg small,#sheet .qr small{color:#53665d}
-#sheet .kpi b{font-variant-numeric:tabular-nums}
 #sheet .kpi .up,#sheet .ledger26 .up{color:#27633f}
 #sheet .kpi .dn,#sheet .ledger26 .dn{color:#a33b32}
 #sheet .pg{background:#dce5d8;box-shadow:inset 0 1px 3px rgba(34,65,51,.19)}
@@ -13891,6 +13886,21 @@ init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố
 #mgH:not(:active):not(:disabled){background:linear-gradient(155deg,#f6d599,#e9b56b);color:#483321;box-shadow:0 4px 0 #a9793e}
 #mgA:not(:active):not(:disabled){background:#f3f1e6;color:#334c52;box-shadow:0 3px 0 #d5ded0}
 #mg button:focus-visible{outline:2px solid #386b59;outline-offset:2px}
+</style>
+
+<style id="art-refresh-04">
+/* Preserve original map route/pin state cascade; paint-only ledger and product cards. */
+#sheet .ledger26>div{background-color:#eef2e9;box-shadow:inset 0 0 0 1px #dde5d8}
+#sheet .ledger26>div:nth-child(even){background-color:#f8f7ef}
+#sheet .pcard{background:linear-gradient(150deg,#fffefa,#f2f5ed);box-shadow:inset 0 0 0 1px #dce5d7,0 2px 0 #dce3d7}
+#sheet .pcard .bi{background:linear-gradient(145deg,#fbefda,#e9d7b9);color:#815321}
+#sheet .pcard .pn small{color:#53665d}
+#sheet .pcard .sick{background-color:#f8dcd6;color:#94382f}
+#sheet .pcard .cmp{background-color:#dff0dc;color:#2c6438}
+#sheet .supb .sb:not(.on):not(.buy):not(:active):not(:disabled){box-shadow:inset 0 0 0 1px #dce5d7,0 2px 0 #d6dfd1}
+#fly .fp{background-color:#dce5d8;box-shadow:inset 0 1px 2px rgba(34,65,51,.14)}
+#fly .fh b{color:#285b50}
+#fly .fh em{background-color:#285b50}
 </style>
 </body>
 </html>
