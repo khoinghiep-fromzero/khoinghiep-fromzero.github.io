@@ -12203,7 +12203,7 @@ function sauna37(){const S0=INT.spa&&INT.spa.g;if(!S0)return;const old=SPA27.roo
  box(sa,6.1,.06,4.3,lt,0,.02,0,.01);for(let i=0;i<12;i++)box(sa,.02,.01,4.3,'#a07a4a',-3+i*.52,.09,0);
  box(sa,6,.45,.9,dk,0,0,-1.2,.03);box(sa,6,.45,.55,dk,0,.45,-1.88,.03);box(sa,6,.04,.9,lt,0,.45,-1.2,.01);box(sa,6,.04,.55,lt,0,.9,-1.88,.01);for(let i=0;i<7;i++)box(sa,.06,.45,.05,'#7a5232',-2.8+i*.93,0,-.76,.01);
  box(sa,.9,.45,2.2,dk,-2.55,0,.4,.03);box(sa,.9,.04,2.2,lt,-2.55,.45,.4,.01);
- const salt=new THREE.MeshStandardMaterial({color:'#f2a46a',emissive:'#ff7a2a',emissiveIntensity:.55,roughness:.6});V37.salt=salt;for(let r=0;r<5;r++)for(let k=0;k<7;k++){const b=box(sa,.08,.32,.5,salt,3.0,.55+r*.36,-1.7+k*.56+(r%2)*.12,.02);b.castShadow=false}
+ const salt=new THREE.MeshStandardMaterial({color:'#edb183',emissive:'#ff7a2a',emissiveIntensity:.55,roughness:.6});V37.salt=salt;for(let r=0;r<5;r++)for(let k=0;k<7;k++){const b=box(sa,.08,.32,.5,salt,3.0,.55+r*.36,-1.7+k*.56+(r%2)*.12,.02);b.castShadow=false}
  const st=grp();st.position.set(2.2,0,1.4);sa.add(st);box(st,.8,.75,.7,mtl('#3a3a3e'),0,0,0,.05);box(st,.95,.08,.85,mtl('#55555a'),0,.75,0,.02);for(let i=0;i<14;i++){const r=add(st,sphS(.11),mat('#6a5a50',{emissive:'#ff5a1f',emissiveIntensity:i%3?.05:.6}),-.28+(i%4)*.19,.86+Math.floor(i/4)*.07,-.22+Math.floor(i/4)*.15);r.scale.y=.7}for(const sx of[-.5,.5])box(st,.06,.9,.9,lt,sx,0,0,.02);
  add(sa,cyl(.2,.16,.32,14),dk,1.3,.16,1.6);const ld=add(sa,cyl(.025,.025,.6,6),dk,1.38,.48,1.6);ld.rotation.z=.6;add(sa,sphS(.06),dk,1.6,.68,1.6);
  const th=grp();th.position.set(-1.2,1.75,-2.1);sa.add(th);box(th,.36,.6,.05,lt,0,0,0,.02);add(th,cyl(.02,.02,.45,6),emi('#e8392b'),0,.3,.04);const hg=grp();hg.position.set(.9,1.75,-2.08);sa.add(hg);box(hg,.3,.05,.15,dk,0,0,0,.01);box(hg,.3,.05,.15,dk,0,.55,0,.01);add(hg,new THREE.ConeGeometry(.1,.25,10),glz('#f4e2b8',.6),0,.15,0).rotation.x=Math.PI;add(hg,new THREE.ConeGeometry(.1,.25,10),glz('#f4e2b8',.6),0,.4,0);
@@ -12731,7 +12731,7 @@ function trail38(){const O=TR38.O,g=grp();g.position.copy(O);scene.add(g);V38.tr
   const hut=grp();hut.position.set(x+4.6,y,z-.5);hut.rotation.y=-Math.PI/2;g.add(hut);box(hut,2.6,2,2.2,matT('#a07a52',TX.wood),0,0,0,.05);const rf=add(hut,new THREE.ConeGeometry(2.2,1.2,4),'#5a3a2a',0,2.6,0);rf.rotation.y=Math.PI/4;box(hut,.9,1.4,.05,'#3a2a20',0,0,1.11,.02);const bd=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),signMat('Bản đồ đường mòn · 8 điểm dừng','#ffffff','#3f4d4d'));bd.position.set(x-3.2,y+1.3,z);bd.rotation.y=Math.PI/2;g.add(bd);add(g,cyl(.05,.05,1.4,6),'#6b4a35',x-3.25,y+.7,z-.6);add(g,cyl(.05,.05,1.4,6),'#6b4a35',x-3.25,y+.7,z+.6);
   npc27('trail38',g,x+3,z-.6,-Math.PI/2,null,{shirt:'#4f6a3a',pants:'#3a3a2a',hat:1},y)}
  /* 2 · stream, footbridge and a little waterfall */
- {const[x,y,z]=at(30);const wm=new THREE.MeshStandardMaterial({color:'#7fc4e0',roughness:.1,metalness:.1,transparent:true,opacity:.85});const st=new THREE.Mesh(new THREE.PlaneGeometry(40,2.6),wm);st.rotation.x=-Math.PI/2;st.position.set(0,y-.25,z);g.add(st);V38.trWater=st;
+ {const[x,y,z]=at(30);const wm=new THREE.MeshStandardMaterial({color:'#68b7c5',roughness:.1,metalness:.1,transparent:true,opacity:.85});const st=new THREE.Mesh(new THREE.PlaneGeometry(40,2.6),wm);st.rotation.x=-Math.PI/2;st.position.set(0,y-.25,z);g.add(st);V38.trWater=st;
   const br=grp();br.position.set(x,y,z);g.add(br);box(br,2,.12,3.4,matT('#8a6a4c',TX.wood),0,.12,0,.02);for(const s of[-1,1]){box(br,.08,.5,3.4,matT('#6b4a35',TX.wood),s*1,.4,0,.01);for(let k=-1;k<=1;k++)add(br,cyl(.04,.04,.6,5),'#6b4a35',s*1,.4,k*1.5)}
   const wf=grp();wf.position.set(x-8,y,z-1.8);g.add(wf);for(let k=0;k<4;k++)add(wf,new THREE.IcosahedronGeometry(1.4,0),mat('#8f8a80',{flatShading:true}),(k-1.5)*1.6,1+k%2*.6,-.6);const fm=new THREE.MeshBasicMaterial({map:streak38(),color:'#e6f7ff',transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide});fm.map.repeat.set(2,1);V38.trFall=fm;const fp=new THREE.Mesh(new THREE.PlaneGeometry(2,2.6),fm);fp.position.set(0,1.1,.4);wf.add(fp)}
  /* 3 · macaques on the rocks */
@@ -13923,6 +13923,16 @@ init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố
 .sheet2 tr:nth-child(even):not(.ok):not(.no) td{background-color:#f6f8f3}
 .cartb{background-color:#fffdf7}
 .cartb small{color:#53665d}
+</style>
+
+<style id="art-refresh-10">
+/* Local paint only: travel planning, business summaries and life choices. */
+#sheet .wst span{background-color:#eef2e9}
+#sheet .tp38 div,#sheet .fx38,#sheet .fm39{background-color:#f8faf5}
+#sheet .tp38 span,#sheet .fm39 small{color:#53665d}
+#sheet .lb38:not(.me){background-color:#f8faf5}
+#life .lfch button:not(:active):not(:disabled){background:linear-gradient(155deg,#fffefa,#f2f5ed)}
+#life .lfch button:focus-visible{outline:2px solid #386b59;outline-offset:2px}
 </style>
 </body>
 </html>
