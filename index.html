@@ -13850,5 +13850,27 @@ init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố
 }
 })().catch(e=>{console.error(e);window.__knFail&&window.__knFail('Lỗi khi khởi động: '+(e.message||e))});
 </script>
+
+<style id="art-refresh-02">
+/* Visual-only: paint surfaces; no layout, visibility, hit targets or state changes. */
+#sheet .prof,#sheet .calb,#sheet .qr:not(.done){background:linear-gradient(155deg,#fffefa,#f2f5ed);box-shadow:inset 0 0 0 1px #dce5d7,0 2px 0 #dce3d7}
+#sheet .prof .av{box-shadow:0 0 0 1px #b9cbbd,0 3px 8px rgba(44,78,67,.15)}
+#sheet img.th[data-k]{box-shadow:inset 0 0 0 1.5px #c5a268}
+#sheet .hint{background:linear-gradient(145deg,#fff7e6,#f9eed6)}
+#sheet .req{background:linear-gradient(145deg,#fff8e7,#faefd5);border-color:#e8ca89}
+#sheet .tag{background-color:#e8eee3;color:#334c52}
+#sheet .sb:not(.on):not(.buy):not(:disabled):not(:active):not([class~="danger"]):not([class~="del"]){box-shadow:inset 0 0 0 1px rgba(71,112,94,.13),0 2px 0 #d6dfd1}
+#deco{background:linear-gradient(145deg,#fffdf7,#edf2e8);box-shadow:inset 0 0 0 1px #d5e2d3,0 5px 20px rgba(32,62,52,.2)}
+#deco .dh i{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 4px rgba(50,75,62,.16)}
+#decoL img{background:linear-gradient(145deg,#faf5e6,#e2eadc);box-shadow:inset 0 0 0 1px #d5decf}
+#hud #camb.open{background:linear-gradient(145deg,#fffdf7,#eaf1e6);box-shadow:inset 0 0 0 1px #d1dfd1,0 4px 12px rgba(32,62,52,.16)}
+#mg .mgc,#cfm .cfc,#story .stc,#ovl27 .c29{background:linear-gradient(150deg,#fffdf7,#f0f3e9);box-shadow:0 14px 36px rgba(29,54,47,.27)}
+#mg .mgh>i{background:linear-gradient(150deg,#f1c47c,#ce9550);box-shadow:0 3px 0 #a9763b}
+#life .lfc{background:linear-gradient(145deg,#fffdf7,#f0f3e9);box-shadow:0 20px 50px rgba(55,76,59,.23)}
+#life .lftr{background:linear-gradient(145deg,#fffefa,#f5f4eb)}
+#life .lfimg{background:linear-gradient(180deg,#dcebe9,#f2ead8)}
+#sheet button:focus-visible,#deco button:focus-visible,#hud button:focus-visible,#title button:focus-visible{outline:2px solid #386b59;outline-offset:2px}
+</style>
+
 </body>
 </html>
