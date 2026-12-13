@@ -37,3 +37,10 @@ Scope: art-refresh-preview. Do not merge or publish to main until runtime accept
 - Changed 34 existing quoted hex color slots in four isolated regions: airport terminal (21), bus shelter (6), rural market stall (3), overseas market stall (4). No plane colors, runway markings, transport route/state, animation timing, geometry, asset paths or save code modified.
 - PASS: full-source equality after normalizing quoted hex literals, exact reversal, 34 changed slots, source length unchanged (3,103,021 characters), persisted blob readback, unchanged main commit 04038f61bee80b0d94bb8ac93970ba7653985e28.
 - NOT TESTED: rendered quality, browser startup/playthrough, both flight directions, save/load, animations, material cache effects, FPS/RAM/GPU, real iPhone Safari. Release blocked pending runtime evidence; do not merge or publish.
+
+## Playground and outdoor fitness palette pass — 2026-12-13
+- Art commit: 011c2780554db587e58848773ddc62164b06de0c; source blob before 5e6ef55d39c032744f643d2d63090e5ca40cb92b; after 0fb2578d37c2e046c668ac60581d92fe2ab88b55.
+- Reference: Xbox Wire Planet Coaster 2 customization overview (https://news.xbox.com/en-us/2024/09/13/planet-coaster-2-the-diary-of-a-park-management-intern/). Apply coordinated color themes only; no copied assets or direct playthrough.
+- 25 quoted color slots in three scoped regions: park28 playground/garden/plaza (16), gym30 equipment/sign and floor (4), gym30 fountain basin/water (5). Existing geometry, animation timing, interaction handlers and save code unchanged by this pass. No new external requests or assets.
+- PASS: unique target regions, full-source equality after normalizing quoted six-digit hex literals, exact reversal, length unchanged (3,103,021 characters), persisted blob readback, main unchanged at 04038f61bee80b0d94bb8ac93970ba7653985e28.
+- NOT TESTED: actual rendered quality, browser gameplay/save/travel/animation regression, material-cache/classification effects, FPS/RAM/GPU, real iPhone Safari. Release remains blocked; do not merge or publish.
