@@ -555,6 +555,30 @@ textarea{min-height:90px;font:13px/1.4 ui-monospace,monospace}
 #load{margin:10px 0 0;color:var(--mut);font-size:13px;text-align:center}
 @media(min-width:900px){#title{flex-direction:row;align-items:center;padding:24px 44px}.logo{flex:1;text-align:left;align-self:flex-start;margin-top:30px}.form{border-radius:28px;max-height:88vh;width:450px;margin:0}}
 </style>
+<style id="kn-art-polish-20261213">
+/* Scoped paint-only polish. No layout, input, animation or canvas overrides. */
+#hud #stat.glass, .dock.glass {
+  background-color: rgba(255,250,240,.97);
+  border-color: rgba(255,255,255,.94);
+  box-shadow: 0 3px 0 rgba(96,79,52,.13), 0 7px 20px rgba(48,40,30,.17);
+}
+#sheet .sh, #title .form, #mg .mgc {
+  background-color: #fffaf1;
+  box-shadow: 0 -3px 0 rgba(255,255,255,.32), 0 9px 28px rgba(55,40,25,.22);
+}
+#sheet .shead {
+  background-image: linear-gradient(155deg,rgba(255,255,255,.16),rgba(0,0,0,.22));
+}
+#sheet .b:not(.pri):not(:disabled):not(:active) .bi {
+  box-shadow: inset 0 0 0 1px rgba(126,102,71,.13);
+}
+#sheet .th:not(img) {
+  background-image: linear-gradient(155deg,#fff8ed,#eee0cc);
+}
+#title .logo h1 {
+  text-shadow: 0 3px 0 #37694c, 0 6px 0 rgba(55,105,76,.3), 0 9px 20px rgba(25,45,30,.26);
+}
+</style>
 <div id="title"><div class="logo"><h1>Khởi Nghiệp</h1><div class="sub">From Zero!</div></div>
 <div class="form" id="form">
 <p class="tagl">Chung một thế giới, riêng một cuộc đời.</p>
@@ -13266,10 +13290,10 @@ function swing40(){if(!(SEAT&&SEAT.ck30&&P.h&&V30.ckSw)){if(V40.swOn&&P.h){P.h.g
 /* ---------- 5 · parks come alive: hydrangeas, pastel beds, picnics, kites, birds and squirrels, group exercise, chatting friends, a real badminton rally ---------- */
 function free40(x,z,r=.8){if(blockedRaw(x,z,r))return false;for(const o of(V40.obst||[]))if(Math.hypot(o[0]-x,o[1]-z)<o[2]+r)return false;return true}
 function obst40(){const L=[],v=new THREE.Vector3();try{for(const b of BENCH)L.push([b.x,b.z,.9]);for(const o of OCC)L.push([o.x,o.z,.6]);(V38.lamps||[]).forEach(l=>L.push([l[0],l[1],.4]))}catch(e){}V40.obst=L;return L}
-const HYC40=[['#9fc7f2','#b9d8f8','#7fb0e8'],['#f6b8d4','#f9cfe2','#ee9fc4'],['#c9b6f0','#dccdf6','#b39ee8'],['#fbf8f2','#f1eadf','#ffffff']];
-function hydra40(g,x,z,s=1,ci){const b=grp();b.position.set(x,0,z);b.scale.setScalar(s);g.add(b);const P0=HYC40[ci%HYC40.length];for(let k=0;k<6;k++)add(b,sphS(.32),soft(k%2?'#4f8a45':'#5f9a50'),Math.cos(k)*.35,.3,Math.sin(k)*.35).scale.y=.7;
+const HYC40=[['#83b4df','#c5e1f6','#6599d0'],['#e9a5c6','#f8d7e5','#cc80ab'],['#b6a4de','#e0d5f4','#927fc8'],['#f7ecd6','#fff8eb','#d9c9af']];
+function hydra40(g,x,z,s=1,ci){const b=grp();b.position.set(x,0,z);b.scale.setScalar(s);g.add(b);const P0=HYC40[ci%HYC40.length];for(let k=0;k<6;k++)add(b,sphS(.32),soft(k%2?'#3f764b':'#71965a'),Math.cos(k)*.35,.3,Math.sin(k)*.35).scale.y=.7;
  for(let h=0;h<7;h++){const a=h/7*6.28,r=h?.38:0,hx=Math.cos(a)*r,hz=Math.sin(a)*r,hy=.62+(h?0:.12)+Math.random()*.08;for(let p=0;p<7;p++){const pa=p/7*6.28,pr=p?.11:0;add(b,sphS(.085),soft(P0[(h+p)%3]),hx+Math.cos(pa)*pr,hy+(p?0:.05),hz+Math.sin(pa)*pr)}}V40.hyd.push(b);return b}
-function bed40(g,cx,cz,r0,r1,n,chk){const bg=new THREE.SphereGeometry(1,6,4),bm=new THREE.MeshStandardMaterial({roughness:.7}),im=new THREE.InstancedMesh(bg,bm,n),o=new THREE.Object3D(),c=new THREE.Color(),PC=['#f7b8cf','#fff1a8','#d9c2f0','#fbf8f2','#bfe3f7','#ffc9a8'];let k=0;
+function bed40(g,cx,cz,r0,r1,n,chk){const bg=new THREE.SphereGeometry(1,6,4),bm=new THREE.MeshStandardMaterial({roughness:.7}),im=new THREE.InstancedMesh(bg,bm,n),o=new THREE.Object3D(),c=new THREE.Color(),PC=['#e9a5c6','#f5db88','#bca9df','#fff8eb','#a9d5ed','#eab997'];let k=0;
  for(let i=0;i<n*3&&k<n;i++){const a=Math.random()*6.28,r=r0+Math.random()*(r1-r0),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(chk&&!free40(x,z,.15))continue;o.position.set(x,.18+Math.random()*.1,z);{const s=.09+Math.random()*.05;o.scale.set(s,s*.55,s)}o.updateMatrix();im.setMatrixAt(k,o.matrix);im.setColorAt(k,c.set(PC[Math.floor(a/6.28*12)%PC.length]));k++}im.count=k;im.castShadow=false;im.userData.ol=0;im.userData.nf34=1;g.add(im)}
 function mkSparrow40(){const g=grp(),c='#8a6a4a';add(g,sphG(.06),soft(c),0,.07,0).scale.set(.85,.8,1.3);addD(g,sphG(.04),'#e8dcc8',0,.06,.03);const h=grp();h.position.set(0,.12,.05);g.add(h);add(h,sphG(.035),soft('#6a4a3a'),0,0,0);addD(h,new THREE.ConeGeometry(.01,.03,4),'#e8a33d',0,-.005,.035).rotation.x=Math.PI/2;const ws=[-1,1].map(s=>{const w=grp();w.position.set(s*.045,.09,0);g.add(w);boxD(w,.09,.01,.06,c,s*.045,0,0,.003);return w});g.userData={head:h,ws};return g}
 function kite40(g,x,z,c){const k={x,z,ph:Math.random()*6};const kid=npc27(null,g,x,z,Math.PI,'cheer',{shirt:pick(['#e8576b','#3fa8c4','#f2c14e']),pants:'#3a3a4a'});kid.g.scale.setScalar(.62);const kt=grp();g.add(kt);const sh=new THREE.Shape();sh.moveTo(0,.45);sh.lineTo(.32,0);sh.lineTo(0,-.55);sh.lineTo(-.32,0);sh.lineTo(0,.45);let geo;try{geo=new THREE.ShapeGeometry(sh)}catch(e){geo=new THREE.PlaneGeometry(.6,.8)}const m=new THREE.Mesh(geo,mat(c,{side:THREE.DoubleSide}));kt.add(m);for(let i=0;i<5;i++)box(kt,.12,.06,.01,pick(['#ffffff','#f2c14e','#e8576b']),0,-.65-i*.18,0,.005);
@@ -13294,7 +13318,7 @@ function park40(){const g=grp();world.add(g);obst40();const EX={x:138,z:24};
  Object.assign(PET_LINES,{sparrow:'Chú chim sẻ nghiêng đầu nhìn bạn rồi nhảy lò cò.'});
  ospot28(130,20,1.6,'Rắc thóc cho chim sẻ và bồ câu','leaf',async()=>{if(S.money<10000)return toast(tr('Không đủ tiền.'));S.money-=10000;await perform('feed',2200,null);ANIMS.filter(a=>(a.k==='pigeon'||a.k==='sparrow')&&Math.hypot(a.g.position.x-P.x,a.g.position.z-P.z)<16).forEach((a,i)=>{a.tx=P.x+Math.cos(i)*1.2;a.tz=P.z+Math.sin(i)*1.2;a.wait=0;a.flee=0});feed(0,0,8);toast(tr('Chim sẻ và bồ câu sà xuống mổ thóc quanh chân bạn.'))});
  /* butterflies over the hydrangeas */
- V40.bf=[];const BF=['#fbf8f2','#f7b8cf','#bfe3f7','#fff1a8','#d9c2f0'];for(let i=0;i<18;i++){const b=grp(),c=BF[i%5],wm=new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide});for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(.13,.1),wm);w.geometry.translate(.065*s,0,0);w.rotation.x=-Math.PI/2;b.add(w)}g.add(b);const a=Math.random()*6.28;V40.bf.push({g:b,cx:EX.x+Math.cos(a)*9,cz:EX.z+Math.sin(a)*9,r:.8+Math.random()*1.5,ph:Math.random()*9})}
+ V40.bf=[];const BF=['#fff4df','#e7a1c7','#a4d3ed','#f2d17c','#b8a7e3'];for(let i=0;i<18;i++){const b=grp(),c=BF[i%5],wm=new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide});for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(.13,.1),wm);w.geometry.translate(.065*s,0,0);w.rotation.x=-Math.PI/2;b.add(w)}g.add(b);const a=Math.random()*6.28;V40.bf.push({g:b,cx:EX.x+Math.cos(a)*9,cz:EX.z+Math.sin(a)*9,r:.8+Math.random()*1.5,ph:Math.random()*9})}
  group40(g);chats40(g);badm40()}
 /* ---------- group exercise: aerobic in the morning, tai chi in the evening ---------- */
 function group40(g){const C={x:138,z:30.4},E={L:[],me:0,on:false};V40.ex=E;const gg=grp();gg.position.set(C.x,0,C.z);g.add(gg);E.g=gg;
