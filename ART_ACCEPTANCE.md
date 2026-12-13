@@ -23,3 +23,10 @@ Scope: art-refresh-preview. Do not merge or publish to main until runtime accept
 - PASS: unique targets, color-only normalization across full source, exact reversal, persisted SHA readback, unchanged main commit. No added asset files or external requests.
 - NOT TESTED: rendered art quality, gameplay/save behavior, FPS/RAM/GPU, browser and real iPhone Safari. Material cache effects are unmeasured.
 - ACCEPTANCE: source-scope pass only, release remains blocked pending runtime tests.
+
+## Interior palette pass — 2026-12-13
+- Commit: 8024a79a9c05ede375448cf241b0fef9ded6f611; source blob before 96fb431320d5491affadc658c129d6235c67aa4c; after b143b2b75741ca09eabff2f6b387350499e5f846.
+- Reference: Nintendo official Animal Crossing interior customization overview (https://www.nintendo.com/us/store/products/animal-crossing-new-horizons-switch/); apply differentiated floor/wall/furnishing palettes without copying assets. No direct gameplay or rendered visual comparison.
+- 31 existing color slots across six unique regions: bakery, pottery, office, shop shell, bakery decor, shop shell decor. No changes to geometry, state, user-owned item layouts, timing, asset files or external requests in this pass.
+- PASS: source length unchanged (3,103,021 characters); full-source equality after normalizing quoted hex color literals; unique region checks; persisted blob readback; main remains 04038f61bee80b0d94bb8ac93970ba7653985e28.
+- NOT TESTED: browser screenshots, final visual quality, actual gameplay/save/travel/animation regression, material cache and FPS/RAM/GPU, real iPhone Safari. Release blocked; do not merge/publish.
