@@ -6150,6 +6150,7 @@ Lưu trên máy này lần gần nhất lúc|Last saved on this device at|本机
 Đám mây đã kết nối, đang chờ đồng bộ.|Cloud connected, waiting to sync.|云端已连接，等待同步。
 Chưa kết nối được đám mây, tiến trình vẫn được lưu trên máy này.|Cloud not connected; progress is still saved on this device.|云端未连接，进度仍保存在本机。
 Tài khoản email đã gắn|Linked email account|已绑定邮箱账号
+Cần ít nhất 18 năng lượng: nghỉ ngơi hoặc ăn uống trước đã|Needs at least 18 energy: rest or eat first|至少需要18点体力：先休息或吃点东西
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8313,7 +8314,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.34.3';
+const APPV='1.35.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -13162,7 +13163,7 @@ async function work39(k){const j=JOB39.find(x=>x[0]===k);if(!j)return;const m=jo
  await perform(j[4]==='act'?'cheer':'work',1800,null);await fadeSkip(240,tr({staff:'Khuân đạo cụ, phát nước, dọn trường quay…',extra:'Đứng làm khách qua đường trong cảnh quay…',light:'Dựng đèn, kéo dây, chỉnh khẩu độ máy quay…',support:'Diễn vai phụ cùng dàn diễn viên chính…',writer:'Viết lại trường đoạn theo yêu cầu của đạo diễn…',lead:'Diễn những cảnh quan trọng nhất của phim…',dir:'Chỉ đạo diễn xuất và góc máy cho cả đoàn…'}[k]));
  const p=pay39(j);S.money+=p;feed(-15,k==='staff'?20:-8,4);xp39(j[4],k==='lead'||k==='dir'?40:k==='support'||k==='writer'?28:18);if(k==='support')S.rep=Math.min(100,(S.rep||0)+1);if(k==='lead')S.rep=Math.min(100,(S.rep||0)+3);F.jobs[k]=(F.jobs[k]||0)+1;bump('filmjob');fx('+'+fmt(p),P.x,2,P.z,'money',1.8);toast(`${tr(j[1])}: +${fmt(p)} · ${tr(j[5])}`,1)}
 PANEL.job39=()=>{const F=f39();return['Việc làm ở đoàn phim',`<p class=m>${tr('Mỗi ca 4 giờ. Tùy kinh nghiệm và danh tiếng mà bạn nhận được vị trí phù hợp; làm càng lâu kỹ năng càng cao, lương càng tăng.')}</p><div class="wst"><span><b>${tr('Diễn xuất')} ${lv39(F.xp.act)}</b></span><span><b>${tr('Biên kịch')} ${lv39(F.xp.write)}</b></span><span><b>${tr('Đạo diễn')} ${lv39(F.xp.dir)}</b></span><span><b>${tr('Kỹ thuật')} ${lv39(F.xp.crew)}</b></span><span><b>${tr('Danh tiếng')} ${Math.round(S.rep||0)}</b></span></div>`+
- JOB39.map(j=>{const m=jobReq39(j);return btn(`${tr(j[1])} · ${fmt(pay39(j))}/${tr('ca')}`,'wk39:'+j[0],m.length>0||S.energy<18,m.length?`${tr('Cần')}: ${m.join(', ')}`:tr(j[5]),'','briefcase')}).join('')]};
+ JOB39.map(j=>{const m=jobReq39(j);return btn(`${tr(j[1])} · ${fmt(pay39(j))}/${tr('ca')}`,'wk39:'+j[0],m.length>0||S.energy<18,m.length?`${tr('Cần')}: ${m.join(', ')}`:S.energy<18?tr('Cần ít nhất 18 năng lượng: nghỉ ngơi hoặc ăn uống trước đã'):tr(j[5]),'','briefcase')}).join('')]};
 Object.assign(DO,{wk39:k=>work39(k)});
 /* ---------- 6 · venture investing: film slates, startups and restaurant chains, alongside property and stocks ---------- */
 const INVK39={film:['Dự án phim','#b8323a','camera'],start:['Công ty khởi nghiệp','#3f6b8a','bolt'],rest:['Chuỗi nhà hàng','#e8a33d','bowl']};
@@ -13803,6 +13804,28 @@ function crownLamps46(){const T=THREE,v=new T.Vector3(),s=new T.Vector3(),q=new 
   if(g.type==='SphereGeometry'||g.type==='IcosahedronGeometry'){const r=(p.radius||1)*Math.max(s.x,s.z);const c=m.material&&m.material.color;if(!c||r<.55||r>3.2||v.y<1.4||v.y>7)return;if(!((c.g>c.r&&c.g>c.b*1.05)||(c.r>.6&&c.b>.45&&c.g<.8)))return;crowns.push([v.x,v.y,v.z,r]);return}
   if(g.type==='CylinderGeometry'&&Math.max(p.radiusTop||0,p.radiusBottom||0)<=.12){const h=p.height*s.y;if(h<2.4||h>6.6||Math.abs(v.y-h/2)>.5)return;const c=m.material&&m.material.color;if(!c||(.299*c.r+.587*c.g+.114*c.b)>.2)return;poles.push({m,x:v.x,z:v.z,top:v.y+h/2})}});
  let n=0;for(const p of poles){if(!p.m.visible)continue;if(crowns.some(([x,y,z,r])=>Math.hypot(p.x-x,p.top+.3-y,p.z-z)<r*.95)){p.m.visible=false;n++;for(const o of p.m.parent.children){if(o===p.m)continue;o.getWorldPosition(v);if(Math.hypot(v.x-p.x,v.z-p.z)<.6&&v.y>p.top-1.2)o.visible=false}}}V46.crown=n}
+
+/* ================= v1.35 · natural sitting and lying: cross-legged on floors and cushions, meditation with hands on the knees, the massage table the right way round, a clear reason on locked film jobs ================= */
+const V47={init:0};
+/* ---------- 1 · a real cross-legged pose (thighs out, shins folded in, hands resting) ---------- */
+{const _a=animH;animH=function(h,dt,moving,spd=1){_a(h,dt,moving,spd);try{const p=h.pose;const L=h.legs;if(p!=='cross'&&p!=='medi'){if(L[0].rotation.order!=='XYZ'){L[0].rotation.order=L[1].rotation.order='XYZ'}return}
+  const K=h.knees,A=h.arms,t=performance.now()/1000+(h.look||0);L[0].rotation.order=L[1].rotation.order='YXZ';L[0].rotation.set(-1.5,-.95,0);L[1].rotation.set(-1.45,.95,0);if(K&&K[0]){K[0].rotation.set(2.55,0,0);K[1].rotation.set(2.55,0,0)}
+  h.b.position.y=-.68+Math.sin(t*1.2)*.004;h.b.rotation.set(-.03,0,0);
+  if(p==='medi'){A[0].rotation.set(-.28,0,.55);A[1].rotation.set(-.28,0,-.55);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.32;h.head.rotation.set(.1,0,0);for(const e of h.eyes)e.scale.y=.12}
+  else{A[0].rotation.set(-.4,0,.32);A[1].rotation.set(-.4,0,-.32);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.5;h.head.rotation.set(.05,Math.sin(t*.3)*.25,0)}}catch(e){}}}
+/* ---------- 2 · sitting with no seat underneath becomes sitting on the floor ---------- */
+function seatUnder47(x,z,y){if(P.mode==='out'){if(BENCH.some(b=>Math.hypot(b.x-x,b.z-z)<.7))return true}const g=P.mode==='out'?world:(typeof locG42==='function'?locG42():null)||(P.loc==='spa'&&INT.spa?INT.spa.g:null);if(!g)return true;const b=new THREE.Box3();let hit=false;
+ g.traverse(m=>{if(hit||!m.isMesh||m.isOL||!m.visible||m.isInstancedMesh)return;for(let o=m;o;o=o.parent)if(o.userData&&o.userData.hum)return;const p=m.geometry.boundingSphere||(m.geometry.computeBoundingSphere(),m.geometry.boundingSphere);if(!p)return;m.getWorldPosition(b.min);if(Math.abs(b.min.x-x)>3||Math.abs(b.min.z-z)>3)return;try{b.setFromObject(m)}catch(e){return}const top=b.max.y;if(top>y+.25&&top<y+.64&&x>b.min.x-.2&&x<b.max.x+.2&&z>b.min.z-.2&&z<b.max.z+.2)hit=true});return hit}
+{const _s=sitIn;sitIn=function(sp){try{if(sp&&sp.pose==='sit'&&(sp.y??0)<=.12&&!sp.ck30&&!seatUnder47(sp.x,sp.z,Math.max(0,sp.y||0))){sp.pose='cross';sp.y=Math.max(0,sp.y||0)}}catch(e){}return _s(sp)}}
+/* ---------- 3 · the spa: herbal massage lies along the table, tea in the rock garden is taken on the cushion ---------- */
+function spa47(){const L=V27.spots.spa||[];const g=INT.spa&&INT.spa.g;for(const n of V27.npc||[]){if(n.zone!=='spa'||n.h.pose!=='prone')continue;const p=n.h.g.position;if(Math.abs(p.x-4.35)<.1&&Math.abs(p.z-6.3)<.1){const fw=Math.cos(n.h.g.rotation.y);p.z=6.3-fw*.65;}}
+ for(const s of L){if(s.label==='Massage thảo dược'&&!s.f47){s.f47=1;const f0=s.fn;s.fn=function(...a){const r=f0.apply(this,a);try{if(SEAT&&P.loc==='spa'&&P.h&&P.h.pose==='prone'){SEAT.x=SPA_O.x+2.45;SEAT.z=SPA_O.z+6.3-.68;SEAT.ry=0;P.x=SEAT.x;P.z=SEAT.z;P.ry=0}}catch(e){}return r}}
+  if(s.label==='Uống trà trong vườn đá'&&!s.f47&&g){s.f47=1;let cu=null,tb=null;const b=new THREE.Box3(),c=new THREE.Vector3();g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh||m.isOL)return;try{b.setFromObject(m)}catch(e){return}b.getCenter(c);const lx=c.x-SPA_O.x,lz=c.z-SPA_O.z;if(Math.hypot(lx+12.8,lz-3.6)>2.2)return;const sx=b.max.x-b.min.x,sz=b.max.z-b.min.z,sy=b.max.y-b.min.y,col=m.material&&m.material.color;
+   if(sy<.12&&b.max.y<.2&&sx>.3&&sx<1&&sz>.3&&sz<1&&col&&col.r>col.b*1.4&&col.r>col.g)(!cu||Math.hypot(lx+12.8,lz-3.6)<Math.hypot(cu[0]+12.8,cu[1]-3.6))&&(cu=[lx,lz]);
+   if(b.max.y>.2&&b.max.y<.55&&sx>.6&&sz>.4&&sx<2&&sz<2)tb=[lx,lz]});
+  if(cu){const ry=tb?Math.atan2(tb[0]-cu[0],tb[1]-cu[1]):-Math.PI/2;s.fn=()=>stay27({x:cu[0],z:cu[1],y:.04,ry,pose:'cross',out:[-13.7,4.8],fx:{m:10,e:6},lim:30,say:tr('Một ấm trà sen nóng, ngắm vườn đá yên ả.')});V47.tea=cu}}}}
+function updV47(dt){if(!S)return;if(!V47.init&&V27&&V27.spots&&V27.spots.spa&&V27.spots.spa.length){V47.init=1;try{spa47()}catch(e){logErr('v47.spa',e)}}}
+SAFEU.push(SAFE(updV47,'v47'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
