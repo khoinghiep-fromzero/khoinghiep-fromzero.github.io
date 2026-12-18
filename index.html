@@ -13841,7 +13841,11 @@ SAFEU.push(SAFE(updV47,'v47'));
   ].map(([id,sky,ground,key,fill,power,exposure]) =>
     [id,{sky:new THREE.Color(sky),ground:new THREE.Color(ground),key:new THREE.Color(key),fill,power,exposure}]));
   const previousLight = light;
+  const previousGround = new THREE.Color();
+  let applied = false;
   light = function(){
+    // Restore the inherited fill before running the original lighting chain.
+    if(applied){hemi.groundColor.copy(previousGround);applied=false;}
     previousLight();
     // Exclude the title stage, outside, travel and all unprofiled interiors.
     if(!S || !$('title').hidden || P.mode !== 'in') return;
@@ -13849,6 +13853,8 @@ SAFEU.push(SAFE(updV47,'v47'));
     if(!p) return;
     // Set from fixed targets each frame (no cumulative tint/intensity drift).
     // Keep existing time/weather grading visible through the key-light blend.
+    previousGround.copy(hemi.groundColor);
+    applied=true;
     hemi.color.copy(p.sky);
     hemi.groundColor.copy(p.ground);
     sun.color.lerp(p.key,.55);
