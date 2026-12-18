@@ -554,6 +554,19 @@ textarea{min-height:90px;font:13px/1.4 ui-monospace,monospace}
 .go.alt{background:#fff;color:var(--ink);border:2px solid var(--line);margin-top:10px;box-shadow:0 3px 0 var(--line)}
 #load{margin:10px 0 0;color:var(--mut);font-size:13px;text-align:center}
 @media(min-width:900px){#title{flex-direction:row;align-items:center;padding:24px 44px}.logo{flex:1;text-align:left;align-self:flex-start;margin-top:30px}.form{border-radius:28px;max-height:88vh;width:450px;margin:0}}
+
+/* From Zero — art refinement 2026-12-18. Presentation only. */
+#sheet .shead{background:linear-gradient(115deg,#fffdf7,#f0eee3);box-shadow:0 1px 0 rgba(77,96,79,.14)}
+#sheet .shead h2{color:#304c42;letter-spacing:.01em}
+#sheet .shead .si{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 4px rgba(47,65,53,.12)}
+#sheet img.th[data-k]{background-color:#f4f1e7;box-shadow:inset 0 0 0 1px rgba(120,110,86,.2)}
+#hud #stat{box-shadow:0 3px 12px rgba(33,48,39,.17),inset 0 1px 0 rgba(255,255,255,.65)}
+#v3d .vw{background:radial-gradient(ellipse at 45% 35%,#fffdf7 0%,#eee8d9 65%,#e3dac5 100%)}
+#v3d .vw canvas{box-shadow:inset 0 0 0 1px rgba(92,90,75,.12)}
+.wmap{background:#a6ced5}.wmap .land{fill:#f4e9ce;stroke:#b6a47f}.wmap .wr{stroke:#226580;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}
+#fly .fc{background:linear-gradient(150deg,#fffdf7,#f3f0e5);box-shadow:0 12px 32px rgba(40,63,74,.23)}
+#fly .fp i{background:linear-gradient(90deg,#31788c,#62b4a6)}
+@media (prefers-contrast:more){#sheet .shead h2{color:#1a3129}.wmap .wr{stroke:#164c65;stroke-width:3}}
 </style>
 <div id="title"><div class="logo"><h1>Khởi Nghiệp</h1><div class="sub">From Zero!</div></div>
 <div class="form" id="form">
@@ -9985,7 +9998,7 @@ function grade25(){
  if(gm>0)sun.color.lerp(G25.gold,gm*.65);
  if(nd>.3){sun.color.lerp(G25.moon,clamp((nd-.3)*2,0,1)*.85);sun.intensity=Math.max(sun.intensity,.42*(rainy?.5:1))}
  if(V25.ltn>0){const f=V25.ltn>.12?1:V25.ltn/.12;hemi.intensity+=2.4*f;hemi.color.lerp(G25.moon,.6*f)}
- R.toneMappingExposure=1.05-nd*.1+gm*.08;olU.uL.value=1-nd*.62;
+ R.toneMappingExposure=1.05-nd*.075+gm*.065;olU.uL.value=1-nd*.62;
  // sun path: east in the morning, overhead at noon, low in the west at dusk; the moon sits high in the south-west at night
  const tg=sun.target.position;let az,el;
  if(t>0){az=clamp((h-6)/12,0,1)*Math.PI;el=.5+.75*Math.sin(clamp((h-6)/12,0,1)*Math.PI)}else{az=2.2;el=1.05}
@@ -13792,11 +13805,11 @@ function inWater46(x,z,m=.5){for(const w of V46.water){if(w.r!=null){if(Math.hyp
 /* people who were placed on what is now water step out to the shore */
 function shore46(){let n=0;const v=new THREE.Vector3();world.traverse(o=>{if(!o.userData||!o.userData.hum||!o.visible)return;o.getWorldPosition(v);if(v.y>.4||!inWater46(v.x,v.z,0))return;for(const w of V46.water){if(w.r==null)continue;const d=Math.hypot(v.x-w.x,v.z-w.z);if(d<w.r){const k=(w.r+.9)/Math.max(d,.01),nx=w.x+(v.x-w.x)*k,nz=w.z+(v.z-w.z)*k;const A=new THREE.Vector3(v.x,0,v.z),B=new THREE.Vector3(nx,0,nz);o.parent.worldToLocal(A);o.parent.worldToLocal(B);o.position.add(B.sub(A));n++;break}}});V46.shore=n}
 /* ---------- 2 · lamps round the cattle pen and the vegetable plots of Nông trại Hoa Lúa ---------- */
-function farm46(){const g=grp();world.add(g);V46.farm=g;const pm=new THREE.MeshBasicMaterial({color:'#ffd88a',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});V46.pool=pm;let n=0;
- for(const[x,z]of[[37.4,20.4],[52.6,20.4],[37.4,33],[52.6,33],[45,33.4],[37.2,26.7],[52.8,26.7],[45,20.2],[30.6,26],[56.2,12.2],[45.4,7.6]]){if(blockedRaw(x,z,.35))continue;lampPost38(g,x,z);const p=new THREE.Mesh(new THREE.CircleGeometry(4.2,24),pm);p.rotation.x=-Math.PI/2;p.position.set(x,.06,z);p.renderOrder=2;g.add(p);COLL.push({x,z,hw:.15,hd:.15});n++}
+function farm46(){const g=grp();world.add(g);V46.farm=g;const pm=new THREE.MeshBasicMaterial({color:'#ffd88a',map:poolTex(),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});V46.pool=pm;let n=0;
+ for(const[x,z]of[[37.4,20.4],[52.6,20.4],[37.4,33],[52.6,33],[45,33.4],[37.2,26.7],[52.8,26.7],[45,20.2],[30.6,26],[56.2,12.2],[45.4,7.6]]){if(blockedRaw(x,z,.35))continue;lampPost38(g,x,z);const p=new THREE.Mesh(new THREE.CircleGeometry(4.2,24),pm);p.rotation.x=-Math.PI/2;p.position.set(x,.06,z);p.renderOrder=2;p.raycast=()=>{};p.userData.ol=0;g.add(p);COLL.push({x,z,hw:.15,hd:.15});n++}
  V46.farmN=n}
 function updV46(dt){if(!S)return;if(!V46.init&&typeof V45!=='undefined'&&V38.init){V46.init=1;for(const f of[water46,shore46,farm46,crownLamps46])try{f()}catch(e){logErr('v46.'+f.name,e)}}
- if(V46.pool&&V38.lampM){const k=Math.min(1,(V38.lampM.emissiveIntensity||0)/1.6);V46.pool.opacity=.42*k}}
+ if(V46.pool&&V38.lampM){const k=Math.min(1,(V38.lampM.emissiveIntensity||0)/1.6);V46.pool.opacity=.54*k}}
 SAFEU.push(SAFE(updV46,'v46'));
 function crownLamps46(){const T=THREE,v=new T.Vector3(),s=new T.Vector3(),q=new T.Quaternion();world.updateMatrixWorld(true);const crowns=[],poles=[];
  world.traverse(m=>{if(!m.isMesh||m.isOL||!m.visible||m.isInstancedMesh)return;const g=m.geometry,p=g.parameters||{};m.matrixWorld.decompose(v,q,s);
