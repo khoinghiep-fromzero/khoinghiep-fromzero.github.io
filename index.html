@@ -6560,7 +6560,7 @@ stall(-10.4,-3.4,Math.PI/2);stall(-10.4,3.6,Math.PI/2);
 add(g,cyl(.03,.03,1.8,6),'#4b5c5c',.65,1.5,0);add(g,new THREE.ConeGeometry(1.1,.45,10),'#e8574a',.65,2.5,0);for(let i=0;i<4;i++){const p=prod('banhmi');p.scale.setScalar(2.2);p.position.set(-.48+i*.32,1.1,0);g.add(p)}
 const sm=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.3),signMat('Bánh mì Cô Ba','#c56a45','#fbf5ec'));sm.position.set(0,.8,.51);g.add(sm);
 const v=human({...randLook(),apron:'#c56a45',hs:2,acc:5});v.g.position.set(0,0,-1);g.add(v.g);statics.push(v);v.idle=['work',null,'phone']}
-{add(world,cyl(6.9,6.9,.04,48),'#e3dccf',LK.x,.02,LK.z);add(world,cyl(LK.r,LK.r,.06,48),mat('#6fb3d1',{roughness:.1,metalness:.15}),LK.x,.04,LK.z);
+{add(world,cyl(6.9,6.9,.04,48),'#e3dccf',LK.x,.02,LK.z);waterFinish48(add(world,cyl(LK.r,LK.r,.06,48),mat('#6fb3d1',{roughness:.1,metalness:.15}),LK.x,.04,LK.z),3,3,.018);
 box(world,1.5,.18,4.3,'#a8774f',PIER.x,.05,24.8,.03);for(const z of[23.4,25,26.6])for(const s of[-.7,.7])add(world,cyl(.06,.06,.5,8),'#8b6a4c',PIER.x+s,.1,z);
 for(let i=0;i<9;i++){const a=rnd()*Math.PI*2,r=1.5+rnd()*3.3;addD(world,cyl(.32,.32,.02,14),'#6f9f5d',LK.x+Math.cos(a)*r,.08,LK.z+Math.sin(a)*r);if(rnd()<.5)addD(world,sphG(.1),'#f4b6c2',LK.x+Math.cos(a)*r,.15,LK.z+Math.sin(a)*r)}
 for(const a of[2.2,2.8,3.6,4.2,5.4]){bench(world,LK.x+Math.cos(a)*6.4,LK.z+Math.sin(a)*6.4,Math.atan2(-Math.cos(a),-Math.sin(a)))}
@@ -7354,7 +7354,7 @@ async function travel(a){const[mode,id]=a.split(',');const L=LBY[id],T=TRAVEL(id
 /* ---------- camping & mirror lake (north) ---------- */
 const LK2={x:14,z:-70,r:11};let WM=null,boatM=null,fireL=null,fireM=[];
 function buildCamp(){const gr=box(world,112,.4,44,GRASSM,0,-.4,-74,.05);gr.castShadow=false;
-const wat=new THREE.Mesh(new THREE.CircleGeometry(LK2.r,48),mat('#6fa8c4',{roughness:.15,metalness:.1,transparent:true,opacity:.92}));wat.rotation.x=-Math.PI/2;wat.position.set(LK2.x,.06,LK2.z);world.add(wat);
+const wat=new THREE.Mesh(new THREE.CircleGeometry(LK2.r,48),mat('#6fa8c4',{roughness:.15,metalness:.1,transparent:true,opacity:.92}));wat.rotation.x=-Math.PI/2;wat.position.set(LK2.x,.06,LK2.z);world.add(wat);waterFinish48(wat,5,5,.012);
 const shore=new THREE.Mesh(new THREE.RingGeometry(LK2.r,LK2.r+1.1,48),matT('#e8d6a8',texRep(TX.soil,6,6)));shore.rotation.x=-Math.PI/2;shore.position.set(LK2.x,.04,LK2.z);world.add(shore);
 const beach=new THREE.Mesh(new THREE.CircleGeometry(3.2,24),mat('#efe0b5'));beach.rotation.x=-Math.PI/2;beach.position.set(LK2.x-1,.045,LK2.z+LK2.r+.6);world.add(beach);
 {const g=new THREE.Group();g.position.set(LK2.x-LK2.r-1.4,0,LK2.z);world.add(g);box(g,3.2,.12,1.2,matT('#c9a06b',TX.wood),1.2,.3,0,.02);for(const x of[0,2.4])for(const z of[-.5,.5])add(g,cyl(.06,.06,.5,6),'#8b6a4c',x,.15,z);
@@ -11954,7 +11954,7 @@ function boat35(g,x,z,ry,sail,col,s=1){const b=grp();b.position.set(x,-.25,z);b.
  else{box(b,1.2,.7,1.8,hull,0,.75,-.3,.12);box(b,1.24,.24,1.6,glz('#2d3b4a',.85),0,1.15,-.2,.02);box(b,1,.1,1.2,hull,0,1.45,-.4,.03)}V35.boats.push({b,y0:-.25,ph:Math.random()*6,yt:!sail&&!V35.boats.some(o=>o.yt)?1:0,x0:x,z0:z});return b}
 function buildMarina35(){const g=world,sand=matT('#e9d8b4',TX.tile),deck=matT('#b98a5a',TX.wood);const gp=new THREE.Mesh(new THREE.PlaneGeometry(62,12),GRASSM);gp.rotation.x=-Math.PI/2;gp.position.set(206,-.004,54);gp.receiveShadow=true;g.add(gp);
  box(g,3,.03,27,sand,203,0,38.5,.02);box(g,62,.12,7.4,deck,206,0,54.7,.02);box(g,62,1.2,.6,matT('#9a958c',TX.tile),206,-1.1,58.6,.02);
- const water=new THREE.Mesh(new THREE.PlaneGeometry(260,120),new THREE.MeshStandardMaterial({color:'#2f7fa8',roughness:.12,metalness:.15,emissive:'#123a55',emissiveIntensity:0}));water.rotation.x=-Math.PI/2;water.position.set(220,-.42,118.6);water.receiveShadow=true;water.userData.ol=0;g.add(water);V35.water=water.material;
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(260,120),new THREE.MeshStandardMaterial({color:'#2f7fa8',roughness:.12,metalness:.15,emissive:'#123a55',emissiveIntensity:0}));water.rotation.x=-Math.PI/2;water.position.set(220,-.42,118.6);water.receiveShadow=true;water.userData.ol=0;g.add(water);waterFinish48(water,52,24,.008);V35.water=water.material;
  for(let x=177;x<=235;x+=1.2){if(Math.abs(x-192)<1.6||Math.abs(x-214)<1.6)continue;add(g,cyl(.035,.035,.9,6),'#f3ede2',x,.57,58.2)}for(const[a,b]of[[176.6,190.5],[193.5,212.5],[215.5,235.6]]){const r=add(g,cyl(.04,.04,b-a,6),'#f3ede2',(a+b)/2,1,58.2);r.rotation.z=Math.PI/2}
  for(const px of[192,214]){box(g,2.8,.14,18.4,deck,px,0,67.6,.02);for(let z=60;z<=76;z+=2.6)for(const s of[-1.3,1.3])add(g,cyl(.12,.12,1.4,8),'#6b4a35',px+s,-.6,z);for(const s of[-1.35,1.35]){const r=add(g,cyl(.035,.035,17.6,6),'#f3ede2',px+s,.95,67.8);r.rotation.x=Math.PI/2;for(let z=59.4;z<=76.4;z+=2.2)add(g,cyl(.03,.03,.85,6),'#f3ede2',px+s,.55,z)}
   const lm=new THREE.Mesh(BULB30,lampMat);lm.scale.setScalar(1.8);lm.position.set(px+1.3,1.2,76.5);g.add(lm)}
@@ -13826,6 +13826,47 @@ function spa47(){const L=V27.spots.spa||[];const g=INT.spa&&INT.spa.g;for(const 
   if(cu){const ry=tb?Math.atan2(tb[0]-cu[0],tb[1]-cu[1]):-Math.PI/2;s.fn=()=>stay27({x:cu[0],z:cu[1],y:.04,ry,pose:'cross',out:[-13.7,4.8],fx:{m:10,e:6},lim:30,say:tr('Một ấm trà sen nóng, ngắm vườn đá yên ả.')});V47.tea=cu}}}}
 function updV47(dt){if(!S)return;if(!V47.init&&V27&&V27.spots&&V27.spots.spa&&V27.spots.spa.length){V47.init=1;try{spa47()}catch(e){logErr('v47.spa',e)}}}
 SAFEU.push(SAFE(updV47,'v47'));
+
+/* ================= art preview · water surface detail, isolated from gameplay ================= */
+const waterArt48={textures:[],reduced:typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null};
+function waterNormals48(){
+ const n=64, pixels=new Uint8Array(n*n*4), tau=2*Math.PI;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=x/n*tau,v=y/n*tau,a=2*u+v,b=-u+3*v,c=4*u-2*v;
+  const dx=.25*Math.cos(a)-.09*Math.cos(b)+.10*Math.cos(c);
+  const dy=.125*Math.cos(a)+.27*Math.cos(b)-.05*Math.cos(c);
+  const inv=1/Math.hypot(dx,dy,1),i=(y*n+x)*4;
+  pixels[i]=Math.round(127.5*(1-dx*inv));pixels[i+1]=Math.round(127.5*(1-dy*inv));
+  pixels[i+2]=Math.round(127.5*(1+inv));pixels[i+3]=255;
+ }
+ return new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
+}
+function waterFinish48(mesh,rx,ry,speed){
+ // Never modify the shared mat() cache or change mesh geometry, opacity or hit targets.
+ if(!mesh||!mesh.material||!mesh.material.isMeshStandardMaterial||mesh.material.normalMap)return mesh;
+ const original=mesh.material;
+ let tex=null,material=null;
+ try{
+  tex=waterNormals48();tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
+  tex.repeat.set(rx,ry);tex.needsUpdate=true;
+  material=original.clone();material.normalMap=tex;
+  material.normalScale.set(.46,.46);
+  material.roughness=Math.max(.24,material.roughness);
+  mesh.material=material;
+  waterArt48.textures.push({tex,mesh,speed});
+ }catch(e){mesh.material=original;if(material)material.dispose();if(tex)tex.dispose();console.warn('Water art fallback',e)}
+ return mesh;
+}
+function updWaterArt48(dt){
+ if(!S||P.mode!=='out'||document.hidden||$('title').hidden===false||waterArt48.reduced?.matches)return;
+ if(V43.mode==='eco'||(V43.mode==='auto'&&V43.lvl>=2))return;
+ for(const {tex,speed} of waterArt48.textures){
+  tex.offset.x=(tex.offset.x+dt*speed)%1;
+  tex.offset.y=(tex.offset.y+dt*speed*.38)%1;
+ }
+}
+SAFEU.push(SAFE(updWaterArt48,'waterArt48'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
