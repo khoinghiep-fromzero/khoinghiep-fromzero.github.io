@@ -13827,6 +13827,44 @@ function spa47(){const L=V27.spots.spa||[];const g=INT.spa&&INT.spa.g;for(const 
 function updV47(dt){if(!S)return;if(!V47.init&&V27&&V27.spots&&V27.spots.spa&&V27.spots.spa.length){V47.init=1;try{spa47()}catch(e){logErr('v47.spa',e)}}}
 SAFEU.push(SAFE(updV47,'v47'));
 
+/* ================ Art pass: distinct interior lighting, no gameplay state ================ */
+{
+  // Values are presentation-only: sky fill, reflected ground, key light, fill,
+  // key intensity and exposure. No light objects, meshes, textures or timers added.
+  function artPalette(sky,ground,key,fill,power,exposure){
+    return {sky:new THREE.Color(sky),ground:new THREE.Color(ground),key:new THREE.Color(key),fill:fill,power:power,exposure:exposure};
+  }
+  const palettes = new Map([
+    ['home',artPalette('#fff3e4','#bda28b','#ffe0b5',1.42,1.48,1.04)],
+    ['bakery',artPalette('#fff2df','#c4a486','#ffddb0',1.48,1.62,1.06)],
+    ['pottery',artPalette('#f3eee5','#ad8f7c','#ffe2c2',1.32,1.75,1.03)],
+    ['office',artPalette('#eaf4ff','#aabac1','#fff8ed',1.68,1.36,1.06)],
+    ['shop',artPalette('#fff7ed','#b6a390','#ffe9cf',1.52,1.58,1.06)],
+    ['flower',artPalette('#f1fff5','#a4b7a0','#fff1da',1.62,1.48,1.05)]
+  ]);
+  const previousLight = light;
+  const previousGround = new THREE.Color();
+  let applied = false;
+  light = function(){
+    // Restore the inherited fill before running the original lighting chain.
+    if(applied){hemi.groundColor.copy(previousGround);applied=false;}
+    previousLight();
+    // Exclude the title stage, outside, travel and all unprofiled interiors.
+    if(!S || !$('title').hidden || P.mode !== 'in') return;
+    const p = palettes.get(P.loc);
+    if(!p) return;
+    // Set from fixed targets each frame (no cumulative tint/intensity drift).
+    // Keep existing time/weather grading visible through the key-light blend.
+    previousGround.copy(hemi.groundColor);
+    applied=true;
+    hemi.color.copy(p.sky);
+    hemi.groundColor.copy(p.ground);
+    sun.color.lerp(p.key,.55);
+    hemi.intensity = p.fill;
+    sun.intensity = clamp(sun.intensity*.65+p.power*.35,.9,2.5);
+    R.toneMappingExposure = p.exposure;
+  };
+}
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
 buildWorld();buildInteriors();bakeGrid();spawnNPCs();buildPreview();initLabels();olResize();scene.updateMatrixWorld(true);outlineAll(scene);
