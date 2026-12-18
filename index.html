@@ -13831,15 +13831,17 @@ SAFEU.push(SAFE(updV47,'v47'));
 {
   // Values are presentation-only: sky fill, reflected ground, key light, fill,
   // key intensity and exposure. No light objects, meshes, textures or timers added.
+  function artPalette(sky,ground,key,fill,power,exposure){
+    return {sky:new THREE.Color(sky),ground:new THREE.Color(ground),key:new THREE.Color(key),fill:fill,power:power,exposure:exposure};
+  }
   const palettes = new Map([
-    ['home',    ['#fff3e4','#bda28b','#ffe0b5',1.42,1.48,1.04]],
-    ['bakery',  ['#fff2df','#c4a486','#ffddb0',1.48,1.62,1.06]],
-    ['pottery', ['#f3eee5','#ad8f7c','#ffe2c2',1.32,1.75,1.03]],
-    ['office',  ['#eaf4ff','#aabac1','#fff8ed',1.68,1.36,1.06]],
-    ['shop',    ['#fff7ed','#b6a390','#ffe9cf',1.52,1.58,1.06]],
-    ['flower',  ['#f1fff5','#a4b7a0','#fff1da',1.62,1.48,1.05]]
-  ].map(([id,sky,ground,key,fill,power,exposure]) =>
-    [id,{sky:new THREE.Color(sky),ground:new THREE.Color(ground),key:new THREE.Color(key),fill,power,exposure}]));
+    ['home',artPalette('#fff3e4','#bda28b','#ffe0b5',1.42,1.48,1.04)],
+    ['bakery',artPalette('#fff2df','#c4a486','#ffddb0',1.48,1.62,1.06)],
+    ['pottery',artPalette('#f3eee5','#ad8f7c','#ffe2c2',1.32,1.75,1.03)],
+    ['office',artPalette('#eaf4ff','#aabac1','#fff8ed',1.68,1.36,1.06)],
+    ['shop',artPalette('#fff7ed','#b6a390','#ffe9cf',1.52,1.58,1.06)],
+    ['flower',artPalette('#f1fff5','#a4b7a0','#fff1da',1.62,1.48,1.05)]
+  ]);
   const previousLight = light;
   const previousGround = new THREE.Color();
   let applied = false;
