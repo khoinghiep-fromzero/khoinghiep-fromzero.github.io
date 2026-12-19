@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="app-version" content="2026.12.19-850cf72">
+<meta name="app-version" content="2026.12.19-66e9043">
 
 <title>Vận mệnh!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2823,11 +2823,13 @@ $('#profIc').innerHTML = ICON.scroll || ICON.psy;
 $('#profSel').addEventListener('change', e => { const p = PROF.list.find(x => x.id === e.target.value); if (!p) return; PROF.active = p.id; STORE.set(PROF_KEY, PROF); formLoad(p.form); run(false); STORE.set(KEY, p.form); $('#profMsg').textContent = 'Đã mở hồ sơ ' + profLabel(p) + '.'; });
 $('#profNew').addEventListener('click', () => { PROF.active = null; STORE.set(PROF_KEY, PROF); $('#fName').value = ''; $('#fName').focus(); profUI(); $('#profSel').value = ''; $('#profMsg').textContent = 'Nhập thông tin rồi bấm "Lập lá số" — hồ sơ mới sẽ được lưu.'; });
 $('#profDel').addEventListener('click', () => { const b = $('#profDel'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Xóa hồ sơ'; }, 4000); return; } delete b.dataset.sure; b.textContent = 'Xóa hồ sơ'; PROF.list = PROF.list.filter(x => x.id !== PROF.active); PROF.active = PROF.list.length ? PROF.list[PROF.list.length - 1].id : null; STORE.set(PROF_KEY, PROF); if (PROF.active) { const p = PROF.list.find(x => x.id === PROF.active); formLoad(p.form); run(false); } profUI(); $('#profMsg').textContent = 'Đã xóa hồ sơ.'; });
+let DL = null; try { window.claude && window.claude.use && window.claude.use('downloads').then(d => { DL = d; }, () => { }); } catch (e) { }
 $('#bkOut').addEventListener('click', () => {
   const data = {}; for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (/^boi-/.test(key)) data[key] = localStorage.getItem(key); }
-  const blob = new Blob([JSON.stringify({ app: 'van-menh', v: 1, at: new Date().toISOString(), data }, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = 'van-menh-sao-luu-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
-  $('#profMsg').textContent = 'Đã tạo tệp sao lưu gồm ' + Object.keys(data).length + ' mục dữ liệu.';
+  const txt = JSON.stringify({ app: 'van-menh', v: 1, at: new Date().toISOString(), data }, null, 1), fn = 'van-menh-sao-luu-' + new Date().toISOString().slice(0, 10) + '.json', n = Object.keys(data).length;
+  const plain = () => { const u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); $('#profMsg').textContent = 'Đã tạo tệp sao lưu gồm ' + n + ' mục dữ liệu.'; };
+  if (DL) DL.save({ filename: fn, data: txt }).then(() => { $('#profMsg').textContent = 'Đã lưu tệp sao lưu gồm ' + n + ' mục dữ liệu.'; }, () => { $('#profMsg').textContent = 'Chưa lưu được tệp sao lưu (đã hủy hoặc bị chặn).'; });
+  else plain();
 });
 $('#bkIn').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return; const rd = new FileReader();
@@ -4601,7 +4603,7 @@ try { psyRender(); } catch (e) { console.error(e); }
 <style>.upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:999px;background:#1a1238;border:1px solid rgba(232,192,99,.5);color:#f6ecd0;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.6)}.upd button{border:0;border-radius:999px;padding:7px 14px;background:linear-gradient(180deg,#f6dc9a,#c99a3e);color:#1a1238;font-weight:700;cursor:pointer}.vtag{opacity:.6;font-size:12px}</style>
 <script>
 (function(){
-  var V='2026.12.19-850cf72';
+  var V='2026.12.19-66e9043';
   try{var f=document.querySelector('footer');if(f){var s=document.createElement('div');s.className='vtag';s.textContent='Phiên bản '+V+' · dữ liệu của bạn chỉ lưu trên thiết bị này';f.appendChild(s);}}catch(e){}
   window.addEventListener('error',function(e){try{var k='boi-errlog',l=JSON.parse(localStorage.getItem(k)||'[]');l.push({t:Date.now(),v:V,m:String(e.message).slice(0,200)});localStorage.setItem(k,JSON.stringify(l.slice(-20)));}catch(_){}});
   if('serviceWorker' in navigator && location.protocol==='https:'){
