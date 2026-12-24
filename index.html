@@ -660,6 +660,17 @@ window.addEventListener('error',function(e){if(!window.__knOK)__knFail('Lỗi kh
 #sheet .sh{background:linear-gradient(150deg,#fffaf1,#f7f0e5);box-shadow:0 -10px 30px rgba(36,49,42,.22)}
 #sheet .shead{box-shadow:0 4px 12px rgba(38,51,45,.16)}
 #sheet .th{background:radial-gradient(ellipse at 50% 34%,#fffdf6,#ede1ce);box-shadow:inset 0 0 0 1px rgba(163,137,105,.16)}
+/* v1.40 · readable sheet header, toolbar names for newcomers, chat, tricks, tax */
+#sheet .shead .si{background:var(--bc);color:#fff;border-color:rgba(255,255,255,.9)}
+#sheet .shead p{color:#5b6d62;opacity:1}
+#sheet #shX{background:#fff;color:#304c42;border-color:#d8d2c2}
+#sheet .shead::before{background:rgba(48,76,66,.22)}
+.say54{background:#fff;border-radius:4px 18px 18px 18px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 0 var(--line);font-size:15px;line-height:1.45;max-width:92%}
+.tk54{margin:2px 0 8px}.tk54 small{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}.tk54>i{display:block;height:6px;border-radius:9px;background:#efe7db;overflow:hidden;margin-bottom:8px}.tk54>i b{display:block;height:100%;border-radius:9px;background:#e8576b}
+.tx54{display:grid;gap:4px}.tx54>div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 10px;background:rgba(0,0,0,.035);border-radius:10px}.tx54 b{white-space:nowrap}
+@media (max-width:520px) and (min-height:521px){.dock button{min-height:40px;justify-content:center}
+body.lbl54 .dock button span{display:block!important;font-size:10px;line-height:1.1;white-space:nowrap}body.lbl54 .dock button{min-width:48px!important}
+body.lbl54 #act{bottom:calc(70px + env(safe-area-inset-bottom))!important}body.lbl54 #exit{bottom:calc(74px + env(safe-area-inset-bottom))!important}}
 </style>
 <script>
 (function(){"use strict";/**
@@ -6661,6 +6672,162 @@ Kiểm tra và tự sửa ngay|Check and repair now|立即检查并修复
 Tìm điểm tương tác bị vướng, góc máy kẹt, chỉ số lỗi rồi sửa. Không đụng tới tiến trình của bạn.|Finds blocked spots, a stuck camera and bad values, and fixes them. Your progress is not touched.|查找被挡住的互动点、卡住的镜头和错误数值并修复，不影响你的进度。
 Chưa phát hiện sự cố nào.|No problems found.|未发现问题。
 Chỉnh điểm tương tác bị vướng|Adjusted blocked spots|调整了被挡住的互动点
+Lớp cô có em rất ngại phát biểu. Theo bạn nên làm sao?|One of my pupils is too shy to speak up. What would you do?|我班上有个孩子很怕发言，你觉得该怎么办？
+Cho em ấy nói trước nhóm nhỏ|Let them speak in a small group first|先让他在小组里说
+Gọi lên bảng nhiều cho quen|Keep calling on them until they get used to it|多叫他上台习惯就好
+Cứ để em ấy yên|Just leave them be|别管他就好
+Đúng rồi, nhóm nhỏ trước, cả lớp sau. Mai cô thử ngay!|Yes, a small group first, then the class. I'll try it tomorrow!|对，先小组再全班。我明天就试试！
+Mình phân vân giữa làm nhanh và làm kỹ. Bạn chọn gì?|I'm torn between working fast and working carefully. Which would you pick?|我在做得快和做得细之间犹豫，你选哪个？
+Làm nhanh rồi sửa sau|Go fast, fix it later|先做快，之后再改
+Làm kỹ phần nguy hiểm trước|Be careful with the risky parts first|先把危险的部分做仔细
+Tùy tâm trạng|Depends on my mood|看心情
+Chuẩn dân kỹ thuật! Chỗ nào sai là nguy hiểm thì phải kỹ trước.|Spoken like an engineer! Where a mistake is dangerous, take care first.|真像工程师！出错会危险的地方要先做仔细。
+Rau nhà bác vàng lá, cháu đoán vì sao?|My vegetables have yellow leaves. Can you guess why?|我家的菜叶子发黄，你猜是为什么？
+Chắc tại trời|Must be the weather|大概是天气
+Bón thêm thật nhiều phân|Add lots more fertiliser|多施些肥
+Có thể úng nước, xem lại rễ|Maybe too much water; check the roots|可能浇水太多，看看根
+Giỏi! Tưới nhiều quá rễ thối, lá vàng. Phải để đất ráo đã.|Clever! Too much water rots the roots and yellows the leaves. Let the soil dry first.|真棒！水太多会烂根黄叶，要先让土干一干。
+Nồi canh lỡ mặn, bạn cứu kiểu gì?|The soup came out too salty. How would you save it?|汤煮咸了，你怎么补救？
+Thêm nước và rau, nêm lại|Add water and vegetables, then season again|加水加菜再调味
+Bỏ thêm đường|Add sugar|再加点糖
+Đổ đi nấu lại|Throw it out and start over|倒掉重煮
+Chính xác, pha loãng là chắc ăn nhất. Bạn vào bếp được đó!|Exactly, diluting it works best. You'd do well in a kitchen!|没错，稀释最稳妥。你可以下厨了！
+Mai em thi rồi mà chưa học xong. Thức trắng đêm được không?|My exam is tomorrow and I'm not done studying. Should I stay up all night?|明天考试还没复习完，能熬通宵吗？
+Được, thức luôn|Sure, stay up|可以，熬吧
+Ôn phần chính rồi ngủ đủ giấc|Review the key parts, then get enough sleep|复习重点然后睡够
+Thôi khỏi thi|Skip the exam|干脆别考了
+Vâng, ngủ đủ thì đầu óc mới nhớ. Em ôn phần chính rồi đi ngủ!|Right, sleep helps memory. I'll review the key parts and go to bed!|嗯，睡够了才记得住。我复习完重点就睡！
+Chú định sơn cái ghế gỗ. Bước đầu tiên là gì?|I'm going to paint a wooden chair. What's the first step?|我想给木椅上漆，第一步是什么？
+Sơn luôn cho nhanh|Paint it right away|直接刷最快
+Phơi nắng một tuần|Leave it in the sun for a week|晒一个星期
+Chà nhám rồi lau sạch bụi|Sand it, then wipe off the dust|先打磨再擦净灰尘
+Có nghề đấy! Mặt gỗ nhẵn và sạch thì sơn mới bám.|You know the trade! Paint only grips smooth, clean wood.|内行！木面光滑干净漆才附得牢。
+Bạn có ghi chép chi tiêu mỗi ngày không?|Do you write down what you spend each day?|你每天记账吗？
+Có, ghi từng khoản|Yes, every item|记，每一笔都记
+Nhớ trong đầu là đủ|I keep it in my head|记在脑子里就够了
+Cuối tháng tính một thể|I add it up at month's end|月底一起算
+Tuyệt! Ghi đều tay là biết ngay tiền rò rỉ ở đâu.|Great! Regular notes show you where the money leaks.|太好了！坚持记账就知道钱漏在哪儿。
+Chạy xe đường dài mà buồn ngủ thì sao nhỉ?|What if you get sleepy on a long drive?|开长途犯困怎么办？
+Mở nhạc thật to|Turn the music up loud|把音乐开大
+Tấp vào chỗ an toàn, ngủ 15–20 phút|Pull over somewhere safe and nap 15–20 minutes|停到安全处睡15–20分钟
+Ráng chạy cho xong|Push through to the end|硬撑着开完
+Đúng, buồn ngủ là phải dừng. Về trễ còn hơn gặp chuyện.|Right, sleepy means stop. Better late than an accident.|对，困了就得停。晚到总比出事好。
+Con mèo hoang trước cổng trường dễ thương lắm! Em nên làm gì?|There's a cute stray cat at the school gate! What should I do?|校门口有只流浪猫好可爱！我该怎么办？
+Ôm về nhà ngay|Take it home right away|马上抱回家
+Đuổi nó đi|Chase it away|把它赶走
+Nhờ người lớn xem nó có chủ chưa|Ask a grown-up to check if it has an owner|请大人看看它有没有主人
+Dạ! Em sẽ rủ mẹ ra xem. Lỡ nó đi lạc thì chủ lo lắm.|Okay! I'll bring Mum to look. If it's lost, its owner must be worried.|好！我叫妈妈来看。要是走丢了，主人会很担心。
+Hôm nay bà nấu xôi đậu xanh với xôi gấc. Con thích loại nào?|Today I made mung bean and red gac sticky rice. Which do you like?|今天奶奶做了绿豆糯米饭和木鳖果糯米饭，你喜欢哪种？
+Xôi gấc đỏ cho may mắn|Red gac, for luck|红红的木鳖果饭，讨个吉利
+Con không ăn sáng|I don't eat breakfast|我不吃早餐
+Loại nào rẻ thì lấy|Whichever is cheaper|哪个便宜要哪个
+Khéo chọn! Gấc bà tự hái, màu đỏ là màu của gấc chứ không phẩm đâu.|Good choice! I picked the gac myself; the red is all fruit, no dye.|会选！木鳖果是我自己摘的，红色是天然的，没加色素。
+Phần mềm chạy lỗi mà mình tìm hoài không ra. Bạn khuyên gì?|My software has a bug I can't find. Any advice?|程序有个错怎么也找不到，有什么建议？
+Viết lại từ đầu|Rewrite it from scratch|从头重写
+Nghỉ một chút rồi thử từng phần nhỏ|Take a break, then test it bit by bit|休息一下，再一小块一小块测试
+Đổ tại máy|Blame the computer|怪电脑
+Ừ ha, chia nhỏ ra mà thử. Nghỉ xong đầu óc cũng sáng hơn.|True, test it in small pieces. And a break clears the head.|也对，拆开来试。休息完脑子也清楚些。
+Bảng hiệu quán cà phê: nhiều chữ hay ít chữ?|A café sign: lots of words or just a few?|咖啡馆招牌：字多还是字少？
+Càng nhiều chữ càng tốt|The more the better|字越多越好
+Không cần bảng hiệu|No sign needed|不需要招牌
+Ít chữ, đọc được từ xa|Few words, readable from afar|字少，远处也能看清
+Gu tốt! Người ta lướt qua có ba giây thôi mà.|Good taste! People pass by in three seconds.|有品位！人们路过只看三秒。
+Mình muốn chụp chân dung ngoài trời. Giờ nào đẹp?|I want to shoot outdoor portraits. What time is best?|我想拍户外人像，什么时候最好？
+Sáng sớm hoặc gần hoàng hôn|Early morning or near sunset|清晨或接近日落
+Đúng 12 giờ trưa|Noon sharp|正午12点
+Nửa đêm|Midnight|半夜
+Giờ vàng đó! Nắng xiên, da ai cũng đẹp. Hôm nào làm mẫu nhé.|The golden hour! Slanting light flatters everyone. Model for me someday.|黄金时刻！斜阳下谁都好看。改天给我当模特吧。
+Dạo này trông bạn hơi mệt. Bạn ngủ mấy tiếng?|You look a bit tired lately. How long do you sleep?|你最近看起来有点累，睡几个小时？
+Khoảng 4 tiếng|About 4 hours|大约4小时
+Tầm 7–8 tiếng|Around 7–8 hours|7到8小时
+Mình không đếm|I don't count|我没算过
+Tốt lắm! Người lớn cần ít nhất 7 tiếng mỗi đêm.|Very good! Adults need at least 7 hours a night.|很好！成年人每晚至少需要7小时。
+Mình tập mãi một đoạn đàn mà vẫn vấp. Sao giờ?|I keep stumbling on one passage. What now?|有一段琴怎么练都卡，怎么办？
+Bỏ qua đoạn đó|Skip that passage|跳过那段
+Đánh nhanh hơn nữa|Play it even faster|弹得更快
+Tập thật chậm rồi tăng dần|Practise very slowly, then speed up|先慢练再逐渐加快
+Chậm mà chắc! Tay nhớ rồi thì nhanh tự đến.|Slow and sure! Once the hands remember, speed follows.|慢而稳！手记住了，速度自然来。
+Hoa cắt cắm bình mau héo quá. Có mẹo gì không?|Cut flowers wilt so fast in a vase. Any tips?|插瓶的花很快就谢，有什么诀窍？
+Thay nước và cắt vát gốc mỗi 1–2 ngày|Change the water and trim the stems at a slant every 1–2 days|每一两天换水并斜剪花茎
+Phơi nắng cho tươi|Put them in the sun|晒太阳保鲜
+Đổ thật đầy nước đá|Fill it up with ice water|倒满冰水
+Đúng bài! Gốc cắt vát hút nước tốt hơn hẳn.|Just right! Slanted stems drink much better.|正确！斜剪的茎吸水好得多。
+Cuối tuần bạn thích làm gì nhất?|What do you like doing most at weekends?|周末你最喜欢做什么？
+Ra hồ câu cá|Fishing at the lake|去湖边钓鱼
+Ở nhà nấu ăn|Cooking at home|在家做饭
+Đi dạo phố xem đèn|Strolling the streets to see the lights|逛街看灯
+Ước mơ lớn nhất của bạn là gì?|What's your biggest dream?|你最大的梦想是什么？
+Mở một cửa hàng của riêng mình|Open a shop of my own|开一家自己的店
+Đi hết các nước|Visit every country|走遍各国
+Có một mái nhà ấm áp|Have a warm home|有个温暖的家
+Bạn thích mùa nào trong năm?|Which season do you like?|你喜欢哪个季节？
+Mùa hoa anh đào|Cherry blossom season|樱花季
+Mùa hè rực nắng|Sunny summer|阳光灿烂的夏天
+Mùa đông se lạnh|Crisp winter|微冷的冬天
+Nếu được tặng một món, bạn chọn gì?|If you could get one gift, what would it be?|如果能收到一份礼物，你选什么？
+Một cuốn sách hay|A good book|一本好书
+Một chậu cây nhỏ|A small potted plant|一小盆植物
+Một bữa ăn cùng bạn bè|A meal with friends|和朋友吃顿饭
+Lúc buồn bạn thường làm gì?|What do you do when you're sad?|难过时你会做什么？
+Nghe nhạc một mình|Listen to music alone|一个人听音乐
+Gọi cho người thân|Call my family|给家人打电话
+Đi bộ cho khuây khỏa|Go for a walk to clear my head|出去走走散心
+Chào {n}! Dừng lại nói chuyện chút nhé.|Hi {n}! Stop for a little chat.|{n}你好！停下来聊聊吧。
+Chào bạn, mình chưa biết tên bạn. {n} à? Tên hay quá!|Hello, I don't know your name yet. {n}? What a lovely name!|你好，我还不知道你的名字。{n}？真好听！
+{n}! Lâu quá không gặp, dạo này bạn sao rồi?|{n}! It's been a while. How have you been?|{n}！好久不见，最近怎么样？
+Chào buổi sáng, {n}!|Good morning, {n}!|早上好，{n}！
+A, {n} đây rồi!|Ah, there you are, {n}!|啊，{n}来啦！
+Chào buổi tối, {n}!|Good evening, {n}!|晚上好，{n}！
+Mình vẫn nhớ lần trước bạn nói: “{r}”.|I still remember what you said last time: “{r}”.|我还记得你上次说：“{r}”。
++{f} thân thiết · +2 vui|+{f} friendship · +2 mood|+{f} 亲密度 · +2 心情
+hợp ý nhau quá!|you two really click!|真合得来！
+Hay quá, mình sẽ nhớ điều này.|Lovely, I'll remember that.|真好，我会记住的。
+Mình cũng thích vậy đó!|I like that too!|我也喜欢！
+Nghe bạn kể mà vui lây.|Hearing that cheers me up.|听你说我也开心。
+Ừm, mỗi người một cách. Cảm ơn bạn đã góp ý nhé!|Hmm, to each their own. Thanks for the thought!|嗯，各有各的办法。谢谢你的建议！
+{n} ơi! Hôm nào rảnh đi chơi nhé!|{n}! Let's hang out when you're free!|{n}！有空一起玩吧！
+{n} ơi, khỏe không?|{n}, how are you?|{n}，你好吗？
+Chào {n}!|Hi {n}!|{n}你好！
+Bắt tay|Shake hands|握手
+Xoay vòng|Spin|转圈
+Lăn tròn|Roll over|打滚
+Tìm quà|Find a gift|找礼物
+Thân thiết|Friendship|亲密度
+còn {k} điểm để học “{t}”|{k} more points to learn “{t}”|还差 {k} 点学会“{t}”
+đã học hết các trò|all tricks learned|已学会全部把戏
+{p} đang mệt, để bé nghỉ đã.|{p} isn't well. Let them rest first.|{p}不舒服，先让它休息。
+{p} đói quá, cho bé ăn trước nhé.|{p} is very hungry. Feed them first.|{p}太饿了，先喂它吧。
+Bé chưa ở cạnh bạn. Bấm “Dẫn theo” hoặc về nhà với bé.|Your pet isn't with you. Tap “Bring along” or go home to them.|宠物不在身边。点“带上”或回家陪它。
+Bé sống trong lồng nên chưa biểu diễn ở đây được.|This pet lives in its cage and can't perform out here.|它住在笼子里，在这里无法表演。
+{p} tha về một chiếc bánh thưởng!|{p} brought back a treat!|{p}叼回了一块零食！
+{p} đào được một túi nhỏ: +{v}|{p} dug up a little pouch: +{v}|{p}挖到一个小袋子：+{v}
+{p} làm giỏi lắm!|{p} did great!|{p}做得真棒！
+{p} đã học được trò “{t}”! Mở Thú cưng để thử.|{p} learned “{t}”! Open Pets to try it.|{p}学会了“{t}”！打开宠物页试试。
+Quá hạn thuế: đã trích {v} để nộp, danh tiếng giảm.|Tax overdue: {v} was collected and your reputation dropped.|税款逾期：已扣缴 {v}，声望下降。
+Tiền thuế {v} đã quá hạn, mỗi ngày tính thêm 0,03%.|Tax of {v} is overdue; 0.03% is added each day.|税款 {v} 已逾期，每天加收0.03%。
+Thuế quý trước của cửa hàng: {v}. Hạn nộp: ngày {d}.|Shop tax for last quarter: {v}. Due by day {d}.|店铺上季度税款：{v}。截止：第{d}天。
+Doanh thu quý trước {v}, dưới ngưỡng nên không phải nộp thuế.|Last quarter's turnover was {v}, below the line, so no tax is due.|上季度营业额 {v}，低于起征线，无需缴税。
+Ngày mai là hạn nộp thuế cửa hàng.|Shop tax is due tomorrow.|明天是店铺缴税截止日。
+Kê khai theo quý|Filed each quarter|按季申报
+Thuế cửa hàng|Shop tax|店铺税务
+Thuế|Tax|税务
+Cần nộp|Due|应缴
+Nộp thuế|Pay tax|缴税
+Đã quá hạn|Overdue|已逾期
+Hạn nộp: ngày {d}|Due by day {d}|截止：第{d}天
+Quý này|This quarter|本季度
+Doanh thu cửa hàng|Shop turnover|店铺营业额
+Doanh thu quý này|Turnover this quarter|本季度营业额
+Ngưỡng miễn thuế mỗi quý|Tax-free line per quarter|每季免税额
+Thuế GTGT 1%|VAT 1%|增值税 1%
+Thuế TNCN 0,5% phần vượt ngưỡng|Income tax 0.5% above the line|超额部分个税 0.5%
+Tạm tính|Estimate|预计
+Chốt sổ sau|Closes in|结算还有
+Các quý trước|Past quarters|往季
+Miễn thuế|Exempt|免税
+Mô phỏng theo quy định 2026 cho hộ kinh doanh: bỏ thuế khoán, doanh thu năm từ 1 tỷ trở xuống không phải nộp thuế. Game chia ngưỡng này theo quý cho dễ theo dõi.|Modelled on Vietnam's 2026 rules for household businesses: no lump-sum tax, and turnover up to 1 billion a year is exempt. The game splits that line by quarter to keep it simple.|参照越南2026年个体经营户规定：取消定额税，年营业额10亿及以下免税。游戏按季度拆分此额度以便查看。
+Đã nộp thuế {v} đúng hạn, danh tiếng +1.|Paid {v} in tax on time. Reputation +1.|按时缴税 {v}，声望+1。
+Đã nộp thuế {v}.|Paid {v} in tax.|已缴税 {v}。
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8536,7 +8703,9 @@ addEventListener('visibilitychange',()=>{if(document.hidden){save(true);cloudSav
 
 /* ---------- light ---------- */
 const cTop=new THREE.Color(),kN=new THREE.Color('#0c1730'),kD=new THREE.Color('#4f6aa8'),kS=new THREE.Color('#5d9fd6');const cN=new THREE.Color('#2a3a5c'),cD=new THREE.Color('#f0b58c'),cS=new THREE.Color('#bfe0ef'),cRain=new THREE.Color('#9fb2bd'),cTmp=new THREE.Color(),cSun=new THREE.Color('#fff1dc');
-function light(){const h=(S?S.min:9*60)/60;let t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1);const rainy=S&&S.ev==='rain';
+/* daylight 0..1: dawn from 5:00, full day by 6:40, dusk as before */
+function day54(h){return h<12?(h-5)/1.65:Math.sin((h-6)/12*Math.PI)*1.5}
+function light(){const h=(S?S.min:9*60)/60;let t=clamp(day54(h),0,1);const rainy=S&&S.ev==='rain';
 if(t<.5){cTmp.copy(cN).lerp(cD,t*2);cTop.copy(kN).lerp(kD,t*2)}else{cTmp.copy(cD).lerp(cS,(t-.5)*2);cTop.copy(kD).lerp(kS,(t-.5)*2)}if(rainy){cTmp.lerp(cRain,.55*t);cTop.lerp(cRain,.6*t)}skyU.bot.value.copy(cTmp);skyU.top.value.copy(cTop);scene.background.copy(cTmp);scene.fog.color.copy(cTmp);starPts.material.opacity=clamp(1-t*3.5,0,1)*(rainy?.2:1);
 sun.intensity=(.25+2.2*t)*(rainy?.45:1);sun.color.set('#ffb07a').lerp(cSun,t);{const ss=S?seasonOf(S.day):0;sun.intensity*=[1,1.22,.95,.82][ss];if(ss===1)sun.color.lerp(cSumC,.3);if(ss===3)sun.color.lerp(cWinC,.35)}hemi.intensity=.5+1.05*t;
 if(P.mode==='in'||!$('title').hidden)hemi.intensity=Math.max(hemi.intensity,1.25),sun.intensity=Math.max(sun.intensity,1.2);
@@ -8824,7 +8993,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.39.0';
+const APPV='1.40.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -10488,7 +10657,7 @@ light=function(){light25();try{grade25()}catch(e){}};
 function grade25(){
  const outdoor=S&&$('title').hidden&&P.mode!=='in';
  if(!outdoor){R.toneMappingExposure=1.05;olU.uL.value=1;return}
- const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t,rainy=S.ev==='rain';
+ const h=S.min/60,t=clamp(day54(h),0,1),n=1-t,rainy=S.ev==='rain';
  const gm=rainy?0:Math.max(bump25(h,7.4,.9),bump25(h,16.75,1.15))*clamp(t*2.5,0,1),nd=clamp((n-.35)/.65,0,1);
  hemi.color.copy(G25.daySky).lerp(G25.goldSky,gm*.85).lerp(G25.nightSky,nd);
  hemi.groundColor.copy(G25.dayGnd).lerp(G25.goldGnd,gm*.7).lerp(G25.nightGnd,nd);
@@ -10555,7 +10724,7 @@ function storm25(dt){if(V25.ltn>0)V25.ltn-=dt;if(!S||S.ev!=='rain'||P.mode!=='ou
 
 /* 8 · screen polish: a soft cinematic vignette, money that pops, sheets that glide away instead of vanishing */
 function vig25(){if(!V25.vig){const d=document.createElement('div');d.id='vig25';document.body.appendChild(d);V25.vig=d}
- const on=S&&$('title').hidden;V25.vig.style.opacity=on?1:0;if(!on)return;const h=S.min/60,n=P.mode==='in'?0:1-clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1);V25.vig.classList.toggle('n',n>.5)}
+ const on=S&&$('title').hidden;V25.vig.style.opacity=on?1:0;if(!on)return;const h=S.min/60,n=P.mode==='in'?0:1-clamp(day54(h),0,1);V25.vig.classList.toggle('n',n>.5)}
 function money25(){if(!S)return;const m=S.money;if(V25.money===null){V25.money=m;return}if(m===V25.money)return;const up=m>V25.money;V25.money=m;const b=$('mBox');if(!b)return;
  b.classList.remove('mup','mdn');void b.offsetWidth;b.classList.add(up?'mup':'mdn')}
 function ghost25(){const sh=$('sheet');if(!sh||ghost25.on||typeof MutationObserver==='undefined')return;ghost25.on=1;
@@ -10566,7 +10735,7 @@ function ghost25(){const sh=$('sheet');if(!sh||ghost25.on||typeof MutationObserv
 const V25F=[()=>ghost25(),()=>updWind25(),dt=>updBf25(dt),dt=>storm25(dt),()=>steps25(),()=>vig25(),()=>money25()],V25X=new Set();
 function updV25(dt){V25.t+=dt;V25F.forEach((f,i)=>{if(V25X.has(i))return;try{f(dt)}catch(e){V25X.add(i);try{logErr('v25.'+i,e)}catch(_){}}});
  V25.scanT-=dt;if(V25.scanT<=0){V25.scanT=4;scanLamps()}
- if(V25.pools.length&&S){const h=S.min/60,n=1-clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),on=$('title').hidden&&P.mode!=='in'?clamp((n-.35)*2.2,0,1):0;POOLM.opacity=.68*on*(S.ev==='rain'?1.25:1);HALOM.opacity=.66*on}}
+ if(V25.pools.length&&S){const h=S.min/60,n=1-clamp(day54(h),0,1),on=$('title').hidden&&P.mode!=='in'?clamp((n-.35)*2.2,0,1):0;POOLM.opacity=.68*on*(S.ev==='rain'?1.25:1);HALOM.opacity=.66*on}}
 SAFEU.push(SAFE(updV25,'v25'));
 
 /* ================= v1.15 · Business 2.0: suppliers (wholesale & retail), business models, sales channels, self-audit ================= */
@@ -11645,11 +11814,11 @@ function retUI30(){const st=loadSave(),T=$('title'),F=$('form');if(!st||!T||!F)r
  $('contG').textContent=tr('Tiếp tục cuộc đời này');trDom(card)}
 const stG30=startGame;startGame=function(st){const T=$('title');if(T)T.classList.remove('ret30');return stG30(st)};
 /* ---------- 2 · nights you can see in: moonlight, a soft light that follows you, brighter lamps ---------- */
-const light30=light;light=function(){light30();try{if(!S||!$('title').hidden)return;const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t;if(n<=0)return;
+const light30=light;light=function(){light30();try{if(!S||!$('title').hidden)return;const h=S.min/60,t=clamp(day54(h),0,1),n=1-t;if(n<=0)return;
  if(P.mode==='out'||P.loc==='abroad'||P.loc==='summit'){hemi.intensity=Math.max(hemi.intensity,.5+.48*n);if(P.loc!=='bar')hemi.color.lerp(C30.moon,n*.55);sun.intensity=Math.max(sun.intensity,.35+.3*n);sun.color.lerp(C30.moonS,n*.6)}
  lampMat.emissiveIntensity=Math.max(lampMat.emissiveIntensity,n>.3?1.9:0);if(P.loc==='bar'){hemi.intensity=Math.max(hemi.intensity,1.05);hemi.color.set('#d8ccff')}if(P.loc==='chua'||P.loc==='cho'){hemi.color.set('#ffe9cf');hemi.intensity=Math.max(hemi.intensity,1.25)}}catch(e){}};
 const C30={moon:new THREE.Color('#b9c8ff'),moonS:new THREE.Color('#a9bcff')};
-function updPL30(){if(!S)return;if(!V30.pl){V30.pl=new THREE.PointLight('#ffd9a8',0,7,1.6);V30.pl.castShadow=false;scene.add(V30.pl)}const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=$('title').hidden&&!WM?1-t:0;
+function updPL30(){if(!S)return;if(!V30.pl){V30.pl=new THREE.PointLight('#ffd9a8',0,7,1.6);V30.pl.castShadow=false;scene.add(V30.pl)}const h=S.min/60,t=clamp(day54(h),0,1),n=$('title').hidden&&!WM?1-t:0;
  V30.pl.intensity+=(n*(P.loc==='bar'?1.2:1.6)-V30.pl.intensity)*.1;V30.pl.position.set(P.x,(P.y||0)+2.3,P.z+.6)}
 /* ---------- 3 · the fun park and the heart garden light up ---------- */
 function funLights30(){const g=world,PX=0,PZ=45.5;/* radial strings from a central mast, lamp posts around the plaza, bulbs on the arch, carousel, booths and ferris spokes */
@@ -11949,7 +12118,7 @@ const animH32=animH;animH=function(h,dt,moving,spd=1){animH32(h,dt,moving,spd);t
   if(p==='sleep'){K[0].rotation.x=K[1].rotation.x=.05}}catch(e){}};
 /* ---------- 2 · softer nights, brighter strings of light ---------- */
 try{BULB28.scale(1.45,1.45,1.45)}catch(e){}
-const light32=light;light=function(){light32();try{if(!S||!$('title').hidden)return;const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t;if(n<=0||P.loc==='bar')return;if(P.mode==='out'||P.loc==='abroad'||P.loc==='summit'){hemi.intensity=Math.min(hemi.intensity,.5+1.05*t+.3*n);sun.intensity=Math.min(sun.intensity,Math.max(.25+2.2*t,.3+.18*n))}}catch(e){}};
+const light32=light;light=function(){light32();try{if(!S||!$('title').hidden)return;const h=S.min/60,t=clamp(day54(h),0,1),n=1-t;if(n<=0||P.loc==='bar')return;if(P.mode==='out'||P.loc==='abroad'||P.loc==='summit'){hemi.intensity=Math.min(hemi.intensity,.5+1.05*t+.3*n);sun.intensity=Math.min(sun.intensity,Math.max(.25+2.2*t,.3+.18*n))}}catch(e){}};
 function updGlow32(){if(!S)return;const h=S.min/60,n=clamp((h>=18?(h-18)/1.2:h<6?1:0)+(S.ev==='rain'?.3:0),0,1),t=performance.now()/1000;FL28.forEach((m,i)=>m.emissiveIntensity=n*(2.3+.7*Math.sin(t*2.2+i*1.7)));if(V30&&V30.pl)V30.pl.intensity=Math.min(V30.pl.intensity,1.15);if(V32.cab)V32.cab.emissiveIntensity=n*1.4}
 /* ---------- 3 · the ferris wheel outlined in light ---------- */
 function ferris32(){if(typeof ferris==='undefined'||!ferris)return;const R=6.3;for(const z of[0,.9])for(let i=0;i<64;i++){const a=i/64*6.28,m=new THREE.Mesh(BULB30,FL28[i%5]);m.position.set(Math.cos(a)*R,Math.sin(a)*R,z);m.userData.ol=0;ferris.add(m)}
@@ -12161,7 +12330,7 @@ SAFEU.push(SAFE(updV33,'v33'));
 /* ================= v1.23 · darker, twinklier nights, see-through for anything that hides you, the east side walkable, the International Quarter, and a real shared world (Firebase) ================= */
 const V34={wk:[],fc:null,fcT:0,fcLoc:'',act:new Set(),hit:null,chk:0,x:null,pl:[]};
 /* ---------- 1 · nights: the sky and ambient fill go down, every lamp stays as bright ---------- */
-const light34=light;light=function(){light34();try{if(!S||!$('title').hidden||P.loc==='bar')return;const h=S.min/60,t=clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1),n=1-t;if(n<=0)return;
+const light34=light;light=function(){light34();try{if(!S||!$('title').hidden||P.loc==='bar')return;const h=S.min/60,t=clamp(day54(h),0,1),n=1-t;if(n<=0)return;
  if(P.mode==='out'||P.loc==='abroad'||P.loc==='summit'||P.loc==='spa'||P.loc==='airport'){hemi.intensity=Math.min(hemi.intensity,.36+1.19*t);sun.intensity=Math.min(sun.intensity,Math.max(.25+2.2*t,.24+.04*t));hemi.color.lerp(C34N,.45*n)}}catch(e){}};
 const C34N=new THREE.Color('#a9b6ff');
 /* ---------- 2 · see-through: trees, towers, stalls, signs, anything between the camera and you fades ---------- */
@@ -12837,7 +13006,7 @@ SAFEU.push(SAFE(updV37,'v37'));
 
 /* ================= v1.27 · clearer camera controls, a real fountain, lights across the whole city, a neon Ferris wheel, a visa centre, a music conservatory, wildlife everywhere and sound for every place ================= */
 const V38={lamps:[],ext:null,fn:null,fw:null,cars:null,za:{},tick:0,amb:null,ambT:0,zm:null,trees:null,leds:null,fill:0};
-const night38=()=>{if(!S)return 0;const h=S.min/60;return 1-clamp(Math.sin((h-6)/12*Math.PI)*1.5,0,1)};
+const night38=()=>{if(!S)return 0;const h=S.min/60;return 1-clamp(day54(h),0,1)};
 /* ---------- 1 · camera: a zoom bar on the right edge, pinch only zooms, two fingers on one side always pinch ---------- */
 function zoomUI38(){if(V38.zm)return;const d=document.createElement('div');d.id='zm38';d.innerHTML=`<button data-z="in" aria-label="${tr('Phóng to')}">${ico('plus')}</button><div class="zt"><i></i></div><button data-z="out" aria-label="${tr('Thu nhỏ')}">${ico('minus')}</button><button data-z="rl" class="zr" aria-label="${tr('Xoay trái')}">⟲</button><button data-z="rr" class="zr" aria-label="${tr('Xoay phải')}">⟳</button><button data-z="bk" class="zr" aria-label="${tr('Nhìn sau lưng nhân vật')}">${ico('eye')}</button>`;document.body.appendChild(d);V38.zm={el:d,iv:0,th:d.querySelector('.zt i'),tr:d.querySelector('.zt')};
  const lim=()=>[3.2,P.mode==='in'?(P.loc==='abroad'||P.loc==='airport'?30:16):130];
@@ -15101,6 +15270,111 @@ function updV53(dt){if(!S)return;updAnim53(dt);updShell53();const id=P.mode==='i
  for(const c of(id==='home'?INT.home.g.children:[]))if(c.userData.it53==='fan'&&c.userData.spin)c.userData.bl.rotation.z+=dt*22,c.userData.hd.rotation.y=Math.sin(performance.now()/1600)*.6;
  CK53.t=(CK53.t||0)+dt;if(CK53.t>.5){rescue53(CK53.t);CK53.t=0}}
 SAFEU.push(SAFE(updV53,'v53'));
+
+/* ================= v1.40 · neighbours who remember you, pets that learn tricks, shop tax, real mornings ================= */
+const V54={t:0,cd:0,tr:null,chat:null};
+/* ---------- 1 · neighbours: a real little conversation, and they remember what you said ---------- */
+/* [question, replies, index of the reply that suits them, what they say to it] · same order as NAMES */
+const TK54=[
+ ['Lớp cô có em rất ngại phát biểu. Theo bạn nên làm sao?',['Cho em ấy nói trước nhóm nhỏ','Gọi lên bảng nhiều cho quen','Cứ để em ấy yên'],0,'Đúng rồi, nhóm nhỏ trước, cả lớp sau. Mai cô thử ngay!'],
+ ['Mình phân vân giữa làm nhanh và làm kỹ. Bạn chọn gì?',['Làm nhanh rồi sửa sau','Làm kỹ phần nguy hiểm trước','Tùy tâm trạng'],1,'Chuẩn dân kỹ thuật! Chỗ nào sai là nguy hiểm thì phải kỹ trước.'],
+ ['Rau nhà bác vàng lá, cháu đoán vì sao?',['Chắc tại trời','Bón thêm thật nhiều phân','Có thể úng nước, xem lại rễ'],2,'Giỏi! Tưới nhiều quá rễ thối, lá vàng. Phải để đất ráo đã.'],
+ ['Nồi canh lỡ mặn, bạn cứu kiểu gì?',['Thêm nước và rau, nêm lại','Bỏ thêm đường','Đổ đi nấu lại'],0,'Chính xác, pha loãng là chắc ăn nhất. Bạn vào bếp được đó!'],
+ ['Mai em thi rồi mà chưa học xong. Thức trắng đêm được không?',['Được, thức luôn','Ôn phần chính rồi ngủ đủ giấc','Thôi khỏi thi'],1,'Vâng, ngủ đủ thì đầu óc mới nhớ. Em ôn phần chính rồi đi ngủ!'],
+ ['Chú định sơn cái ghế gỗ. Bước đầu tiên là gì?',['Sơn luôn cho nhanh','Phơi nắng một tuần','Chà nhám rồi lau sạch bụi'],2,'Có nghề đấy! Mặt gỗ nhẵn và sạch thì sơn mới bám.'],
+ ['Bạn có ghi chép chi tiêu mỗi ngày không?',['Có, ghi từng khoản','Nhớ trong đầu là đủ','Cuối tháng tính một thể'],0,'Tuyệt! Ghi đều tay là biết ngay tiền rò rỉ ở đâu.'],
+ ['Chạy xe đường dài mà buồn ngủ thì sao nhỉ?',['Mở nhạc thật to','Tấp vào chỗ an toàn, ngủ 15–20 phút','Ráng chạy cho xong'],1,'Đúng, buồn ngủ là phải dừng. Về trễ còn hơn gặp chuyện.'],
+ ['Con mèo hoang trước cổng trường dễ thương lắm! Em nên làm gì?',['Ôm về nhà ngay','Đuổi nó đi','Nhờ người lớn xem nó có chủ chưa'],2,'Dạ! Em sẽ rủ mẹ ra xem. Lỡ nó đi lạc thì chủ lo lắm.'],
+ ['Hôm nay bà nấu xôi đậu xanh với xôi gấc. Con thích loại nào?',['Xôi gấc đỏ cho may mắn','Con không ăn sáng','Loại nào rẻ thì lấy'],0,'Khéo chọn! Gấc bà tự hái, màu đỏ là màu của gấc chứ không phẩm đâu.'],
+ ['Phần mềm chạy lỗi mà mình tìm hoài không ra. Bạn khuyên gì?',['Viết lại từ đầu','Nghỉ một chút rồi thử từng phần nhỏ','Đổ tại máy'],1,'Ừ ha, chia nhỏ ra mà thử. Nghỉ xong đầu óc cũng sáng hơn.'],
+ ['Bảng hiệu quán cà phê: nhiều chữ hay ít chữ?',['Càng nhiều chữ càng tốt','Không cần bảng hiệu','Ít chữ, đọc được từ xa'],2,'Gu tốt! Người ta lướt qua có ba giây thôi mà.'],
+ ['Mình muốn chụp chân dung ngoài trời. Giờ nào đẹp?',['Sáng sớm hoặc gần hoàng hôn','Đúng 12 giờ trưa','Nửa đêm'],0,'Giờ vàng đó! Nắng xiên, da ai cũng đẹp. Hôm nào làm mẫu nhé.'],
+ ['Dạo này trông bạn hơi mệt. Bạn ngủ mấy tiếng?',['Khoảng 4 tiếng','Tầm 7–8 tiếng','Mình không đếm'],1,'Tốt lắm! Người lớn cần ít nhất 7 tiếng mỗi đêm.'],
+ ['Mình tập mãi một đoạn đàn mà vẫn vấp. Sao giờ?',['Bỏ qua đoạn đó','Đánh nhanh hơn nữa','Tập thật chậm rồi tăng dần'],2,'Chậm mà chắc! Tay nhớ rồi thì nhanh tự đến.'],
+ ['Hoa cắt cắm bình mau héo quá. Có mẹo gì không?',['Thay nước và cắt vát gốc mỗi 1–2 ngày','Phơi nắng cho tươi','Đổ thật đầy nước đá'],0,'Đúng bài! Gốc cắt vát hút nước tốt hơn hẳn.']];
+/* shared small talk: every answer is a good one, they simply remember it */
+const TKS54=[
+ ['Cuối tuần bạn thích làm gì nhất?',['Ra hồ câu cá','Ở nhà nấu ăn','Đi dạo phố xem đèn']],
+ ['Ước mơ lớn nhất của bạn là gì?',['Mở một cửa hàng của riêng mình','Đi hết các nước','Có một mái nhà ấm áp']],
+ ['Bạn thích mùa nào trong năm?',['Mùa hoa anh đào','Mùa hè rực nắng','Mùa đông se lạnh']],
+ ['Nếu được tặng một món, bạn chọn gì?',['Một cuốn sách hay','Một chậu cây nhỏ','Một bữa ăn cùng bạn bè']],
+ ['Lúc buồn bạn thường làm gì?',['Nghe nhạc một mình','Gọi cho người thân','Đi bộ cho khuây khỏa']]];
+const mem54=i=>{S.mem54??={};return S.mem54[i]??={n:0,d:0,r:''}};
+function topic54(i){const n=mem54(i).n,own=TK54[i];if(own&&n%6===0)return{q:own[0],a:own[1],fit:own[2],re:own[3]};const c=TKS54[(+i+(own?n-1-Math.floor(n/6):n))%TKS54.length];return{q:c[0],a:c[1],fit:-1}}
+function hi54(i){const m=mem54(i),f=S.fr[i]||0,o={n:S.name};if(!m.n)return trf49(f?'Chào {n}! Dừng lại nói chuyện chút nhé.':'Chào bạn, mình chưa biết tên bạn. {n} à? Tên hay quá!',o);
+ if(S.day-m.d>=6)return trf49('{n}! Lâu quá không gặp, dạo này bạn sao rồi?',o);return trf49(hr()<11?'Chào buổi sáng, {n}!':hr()<18?'A, {n} đây rồi!':'Chào buổi tối, {n}!',o)}
+const say54=t=>`<div class="say54">${t}</div>`;
+LM.chat54=['chat','#5f9a6e','Trò chuyện'];
+PANEL.chat54=i=>{i=+i;const n=npcs[i];if(!n)return['',''];const C=V54.chat;
+ if(C&&C.i===i&&C.done)return[n.name,say54(esc(C.re))+`<p class=m>${trf49('+{f} thân thiết · +2 vui',{f:C.f})}${C.f>1?' · '+tr('hợp ý nhau quá!'):''}</p>`+btn('Quay lại','npc54:'+i,false,'','pri','back')];
+ const m=mem54(i),t=topic54(i);let h=say54(esc(hi54(i)));if(m.r)h+=say54(esc(trf49('Mình vẫn nhớ lần trước bạn nói: “{r}”.',{r:tr(m.r)})));h+=say54(esc(tr(t.q)));
+ return[n.name,h+t.a.map((a,k)=>btn(a,`rep54:${i},${k}`,false,'','','chat')).join('')]};
+TRK.rep54='talk';
+Object.assign(DO,{
+ talk:i=>{if(S.greet['t'+i]||!npcs[+i])return;V54.chat=null;const n=npcs[+i];n.wait=Math.max(n.wait,12);n.path=[];openSheet('chat54',+i)},
+ rep54:a=>{const[i,k]=a.split(',').map(Number);if(S.greet['t'+i]||!npcs[i])return;const t=topic54(i),r=t.a[k];if(!r)return;const m=mem54(i),f=k===t.fit?2:1,n=npcs[i];S.greet['t'+i]=1;S.fr[i]=Math.min(10,(S.fr[i]||0)+f);S.mood=Math.min(100,S.mood+2);
+  const re=k===t.fit?tr(t.re):tr(t.fit<0?['Hay quá, mình sẽ nhớ điều này.','Mình cũng thích vậy đó!','Nghe bạn kể mà vui lây.'][(i+k)%3]:'Ừm, mỗi người một cách. Cảm ơn bạn đã góp ý nhé!');
+  m.n++;m.d=S.day;m.r=r;n.h.wave=1.5;V54.chat={i,done:1,re,f};fx(k===t.fit||t.fit<0?'♥':'…',0,0,0,'bub',2,n.h.g);render()}});
+/* people you know call out to you by name, once a day each */
+function call54(dt){V54.cd-=dt;V54.t-=dt;if(V54.t>0)return;V54.t=.5;if(V54.cd>0||P.mode!=='out'||overview||WM||P.lock||!$('sheet').hidden||!$('title').hidden||!P.h)return;
+ for(let i=0;i<npcs.length;i++){const f=S.fr[i]||0;if(f<1||S.greet['c'+i+'v54'])continue;const n=npcs[i],g=n.h.g;if(!g.visible||Math.hypot(g.position.x-P.x,g.position.z-P.z)>3.4)continue;
+  S.greet['c'+i+'v54']=1;V54.cd=7;g.matrixAutoUpdate=true;if(!n.seat){n.path=[];n.wait=Math.max(n.wait,2.5);g.rotation.y=Math.atan2(P.x-g.position.x,P.z-g.position.z)}n.h.wave=1.6;fx(trf49(f>=6?'{n} ơi! Hôm nào rảnh đi chơi nhé!':f>=3?'{n} ơi, khỏe không?':'Chào {n}!',{n:S.name}),0,0,0,'bub',3,g);return}}
+
+/* ---------- 2 · pets learn tricks as you grow closer ---------- */
+const TRICK54=[['paw',25,'Bắt tay'],['spin',50,'Xoay vòng'],['roll',75,'Lăn tròn'],['seek',95,'Tìm quà']];
+const petOn54=id=>{const p=petsM.find(q=>q.g.userData.pet===id)||homePM.find(q=>q.id===id);return p&&p.g.visible&&!(p.cage)?p:null};
+{const _p=PANEL.pets;PANEL.pets=(...a)=>{const r=_p(...a);try{for(const id of S.pets){const p=S.petd[id];if(!p)continue;const b=Math.round(p.bond||0),nx=TRICK54.find(t=>b<t[1]);
+  const h=`<div class="tk54"><small>${tr('Thân thiết')} ${b}/100${nx?` · ${trf49('còn {k} điểm để học “{t}”',{k:nx[1]-b,t:tr(nx[2])})}`:` · ${tr('đã học hết các trò')}`}</small><i><b style="width:${b}%"></b></i><div class="pacts">${TRICK54.map(t=>`<button class="sb" data-do="trick54:${id},${t[0]}" ${b<t[1]?'disabled':''}>${b<t[1]?'🔒 ':''}${tr(t[2])}</button>`).join('')}</div></div>`;
+  r[1]=r[1].replace(`<div class="row"><input id="pn_${id}"`,m=>h+m)}}catch(e){logErr('v54.pets',e)}return r}}
+DO.npc54=i=>openSheet('npc',+i);AIC.npc54='back';
+DO.trick54=a=>{const[id,k]=a.split(','),p=S.petd[id],T=TRICK54.find(t=>t[0]===k);if(!p||!T||(p.bond||0)<T[1]||V54.tr)return;
+ if(p.sick)return toast(trf49('{p} đang mệt, để bé nghỉ đã.',{p:p.nm}));if(p.hun<25)return toast(trf49('{p} đói quá, cho bé ăn trước nhé.',{p:p.nm}));
+ const m=petOn54(id);if(!m)return toast(tr(PET[id]&&PET[id].comp?'Bé chưa ở cạnh bạn. Bấm “Dẫn theo” hoặc về nhà với bé.':'Bé sống trong lồng nên chưa biểu diễn ở đây được.'));
+ closeSheet();const g=m.g;g.matrixAutoUpdate=true;let x=g.position.x,z=g.position.z;
+ /* a companion steps out beside you, on the side the camera can see */
+ if(petsM.includes(m)&&!P.lock){let dx=cam.position.x-P.x,dz=cam.position.z-P.z;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;for(const s of[1,-1]){const nx=P.x+dz*1.15*s+dx*.55,nz=P.z-dx*1.15*s+dz*.55;if(P.mode!=='out'||!blockedRaw(nx,nz,.25)){x=nx;z=nz;break}}}
+ if(!P.lock)P.ry=Math.atan2(x-P.x,z-P.z);const cy=Math.atan2(cam.position.x-x,cam.position.z-z);V54.tr={id,k,m,t:0,d:k==='seek'?2.9:2.2,ry:cy,y:m.cy||0,x,z,x0:g.position.x,z0:g.position.z,dist};dist=Math.min(dist,7);sfx('chime')};
+/* a second click on a locked pet in a cage is harmless; the pose is applied after every other pet update so nothing fights it */
+function trickUp54(dt){const T=V54.tr;if(!T)return;const g=T.m.g;T.t+=dt;const w=clamp(T.t/.35,0,1),u=clamp((T.t-.35)/(T.d-.35),0,1),e=Math.sin(u*Math.PI);
+ if(u>=1||!g.parent){g.rotation.x=g.rotation.z=0;g.position.y=T.y;if(dist<=7)dist=T.dist;V54.tr=null;if(g.parent)trickEnd54(T);return}
+ g.position.x=T.x0+(T.x-T.x0)*w;g.position.z=T.z0+(T.z-T.z0)*w;g.rotation.order='YXZ';let rx=0,ry=T.ry,rz=0,y=T.y;const s=u*u*(3-2*u);
+ if(T.k==='paw'){rx=-.55*Math.min(1,e*1.8);y+=.1*Math.min(1,e*1.8);rz=Math.sin(T.t*11)*.07*e}
+ else if(T.k==='spin'){ry+=s*Math.PI*4;y+=Math.abs(Math.sin(u*Math.PI*4))*.12}
+ else if(T.k==='roll'){rz=s*Math.PI*2;y+=e*.34}
+ else{ry+=Math.sin(T.t*7)*.9;rx=.22*e;y+=Math.abs(Math.sin(T.t*9))*.1}
+ g.rotation.set(rx,ry,rz);g.position.y=y}
+function trickEnd54(T){const p=S.petd[T.id];if(!p)return;dly20('trk54');const n=S.dly.trk54||0;S.dly.trk54=n+1;p.joy=clamp((p.joy||50)+4,0,100);fx('♥',0,0,0,'bub',1.6,T.m.g);if(n<3)S.mood=Math.min(100,S.mood+3);if(!n)p.bond=Math.min(100,(p.bond||0)+1);
+ if(T.k==='seek'&&!S.dly.seek54){S.dly.seek54=1;if(Math.random()<.35){S.pit.snack=(S.pit.snack||0)+1;toast(trf49('{p} tha về một chiếc bánh thưởng!',{p:p.nm}),1)}else{const v=(2+ri(5))*10000;S.money+=v;toast(trf49('{p} đào được một túi nhỏ: +{v}',{p:p.nm,v:fmt(v)}),1)}}
+ else toast(trf49('{p} làm giỏi lắm!',{p:p.nm})+(n<3?` +3 ${tr('vui')}`:''))}
+{const _u=updPetIdle;updPetIdle=function(dt){_u(dt);try{trickUp54(dt)}catch(e){V54.tr=null;logErr('v54.trick',e)}}}
+/* tell the player the day a new trick is ready */
+function learn54(){for(const id of S.pets){const p=S.petd[id];if(!p)continue;const n=TRICK54.filter(t=>(p.bond||0)>=t[1]).length;if(p.tk54==null){p.tk54=n;continue}if(n>p.tk54){p.tk54=n;toast(trf49('{p} đã học được trò “{t}”! Mở Thú cưng để thử.',{p:p.nm,t:tr(TRICK54[n-1][2])}),1)}}}
+
+/* ---------- 3 · shop tax, following Vietnam's 2026 rules for household businesses ----------
+   no lump-sum tax; up to 1 billion a year is exempt; goods: VAT 1% of turnover, income tax 0.5% of the part above the line.
+   The game settles by the quarter (21 days), so the line is a quarter of a billion. The deadline is the first month (7 days) of the next quarter. */
+const TXF54=250e6,txOf54=r=>r>TXF54?{v:Math.round(r*.01),p:Math.round((r-TXF54)*.005)}:{v:0,p:0};
+const tax54=()=>{const T=S.tax54;if(!T||!Number.isFinite(T.base)||!Number.isFinite(T.due))S.tax54={q:qtr39(S.day),base:S.revenue||0,due:0,by:0,h:[]};else if(!Array.isArray(T.h))T.h=[];return S.tax54};
+const rev54=()=>Math.max(0,(S.revenue||0)-tax54().base);
+function taxDaily54(){const T=tax54(),q=qtr39(S.day);
+ if(T.due>0&&S.day>T.by){T.due+=Math.max(1,Math.round(T.due*.0003));if(S.day>T.by+7){const g=Math.min(Math.max(0,S.money),T.due);S.money-=g;T.due-=g;if(!T.pen){T.pen=1;S.rep=Math.max(0,(S.rep||0)-2)}if(g)toast(trf49('Quá hạn thuế: đã trích {v} để nộp, danh tiếng giảm.',{v:fmt(g)}));if(T.due<=0){T.due=0;T.pen=0}}else toast(trf49('Tiền thuế {v} đã quá hạn, mỗi ngày tính thêm 0,03%.',{v:fmt(T.due)}))}
+ if(q>T.q){const r=rev54(),t=txOf54(r),s=t.v+t.p;T.q=q;T.base=S.revenue||0;if(r>0){T.h.unshift({d:S.day,r,s});T.h.length=Math.min(T.h.length,6);
+  if(s){T.due+=s;T.by=S.day+6;T.pen=0;toast(trf49('Thuế quý trước của cửa hàng: {v}. Hạn nộp: ngày {d}.',{v:fmt(s),d:T.by}),1)}else toast(trf49('Doanh thu quý trước {v}, dưới ngưỡng nên không phải nộp thuế.',{v:fmt(r)}))}}
+ else if(T.due>0&&T.by-S.day===1)toast(tr('Ngày mai là hạn nộp thuế cửa hàng.'))}
+{const _d=daily;daily=function(){_d();try{taxDaily54()}catch(e){logErr('v54.tax',e)}try{learn54()}catch(e){logErr('v54.learn',e)}}}
+{const _w=worth;worth=function(){return _w()-((S&&S.tax54&&S.tax54.due)||0)}}
+LM.tax54=['bank','#8a6d3b','Kê khai theo quý'];AIC.paytax54='coin';AIC.rep54='chat';AIC.trick54='paw';
+PANEL.tax54=()=>{const T=tax54(),r=rev54(),t=txOf54(r),left=21-((S.day-1)%21);const L=(k,v)=>`<div><span>${tr(k)}</span><b>${v}</b></div>`;
+ return['Thuế cửa hàng',(T.due>0?sec('Cần nộp',btn(`${tr('Nộp thuế')} ${fmt(T.due)}`,'paytax54',S.money<T.due,S.money<T.due?'Không đủ tiền.':S.day>T.by?'Đã quá hạn':trf49('Hạn nộp: ngày {d}',{d:T.by}),'pri','coin')):'')
+ +sec('Quý này',`<div class="tx54">${L('Doanh thu cửa hàng',fmt(r))}${L('Ngưỡng miễn thuế mỗi quý',fmt(TXF54))}${L('Thuế GTGT 1%',fmt(t.v))}${L('Thuế TNCN 0,5% phần vượt ngưỡng',fmt(t.p))}${L('Tạm tính',fmt(t.v+t.p))}${L('Chốt sổ sau',`${left} ${tr('ngày')}`)}</div>`)
+ +(T.h.length?sec('Các quý trước',`<div class="tx54">${T.h.map(h=>`<div><span>${tr('Ngày')} ${h.d} · ${fmt(h.r)}</span><b>${h.s?fmt(h.s):tr('Miễn thuế')}</b></div>`).join('')}</div>`):'')
+ +`<p class=m>${tr('Mô phỏng theo quy định 2026 cho hộ kinh doanh: bỏ thuế khoán, doanh thu năm từ 1 tỷ trở xuống không phải nộp thuế. Game chia ngưỡng này theo quý cho dễ theo dõi.')}</p>`+btn('Quay lại','open:shop',false,'','','back')]};
+DO.paytax54=()=>{const T=tax54();if(!(T.due>0)||S.money<T.due)return;const v=T.due,on=S.day<=T.by;S.money-=v;T.due=0;T.pen=0;if(on)S.rep=Math.min(100,(S.rep||0)+1);sfx('coin');toast(trf49(on?'Đã nộp thuế {v} đúng hạn, danh tiếng +1.':'Đã nộp thuế {v}.',{v:fmt(v)}),1);save(true)};
+{const _p=PANEL.shop;PANEL.shop=(...a)=>{const r=_p(...a);try{if(S.shop&&r&&r[1]){const T=tax54();r[1]+=sec('Thuế',btn('Thuế cửa hàng','open:tax54',false,T.due>0?`${tr('Cần nộp')} ${fmt(T.due)}`:`${tr('Doanh thu quý này')} ${fmt(rev54())}`,T.due>0?'pri':'','bank'))}}catch(e){logErr('v54.shop',e)}return r}}
+
+/* ---------- 4 · icon names under the toolbar for the first three sessions ---------- */
+{const _sg=startGame;startGame=function(st){_sg(st);tax54();learn54();try{const n=+(localStorage.getItem('kn_dock54')||0)+1;localStorage.setItem('kn_dock54',Math.min(n,9));document.body.classList.toggle('lbl54',n<=3)}catch(e){}}}
+SAFEU.push(SAFE(dt=>{if(S)call54(dt)},'v54'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
