@@ -309,6 +309,13 @@ img.pt29,.pt29{width:64px;height:64px;border-radius:50%;background:radial-gradie
 #ovl27.pos49 .p49box i{width:30px;height:26px;border-radius:5px;background:#c99b62;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),inset 0 5px 0 #e8d9b8}
 #ovl27.pos49 .p49box i.hf{background:#e3c79f;font:700 11px sans-serif;font-style:normal;display:grid;place-items:center}
 #ovl27.pos49 .kh27{color:#5a4d40}
+/* v1.37 · bartender works in view of the bar; florist service */
+#ovl27.bt27{align-items:flex-end;background:linear-gradient(rgba(14,10,20,0) 28%,rgba(14,10,20,.55) 52%,rgba(14,10,20,.9))}
+#ovl27.bt27 .bt27c{max-height:62vh;overflow:auto;background:rgba(30,18,40,.92);border-radius:22px 22px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#ovl27.pos49 .p49q{font-style:italic;background:#fff;border-left:4px solid #e9a23b;border-radius:8px;padding:8px 10px}
+#ovl27.pos49 .p49bq{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+#ovl27.pos49 .p49bq button{border:0;border-radius:14px;padding:9px 10px;background:#f6e3ea;color:#2b241d;text-align:left;display:flex;flex-direction:column;gap:2px;font:600 13px inherit}
+#ovl27.pos49 .p49bq button span{font-weight:500;font-size:12px;color:#6a5a4c}
 </style>
 </head>
 <body>
@@ -6272,6 +6279,31 @@ cộng thêm {n} sản phẩm lẻ|plus {n} loose items|另有 {n} 件散货
 Đứng quầy|At the till|收银
 Đứng quầy thu ngân|Work the till|站收银台
 Đứng quầy và nhận hàng|Till and deliveries|收银与收货
+Bạn chưa có bó hoa nào. Hãy cắm vài bó trước.|You don't have any bouquets yet. Arrange a few first.|你还没有花束，先插几束吧。
+Chúc mừng tốt nghiệp|A graduation|祝贺毕业
+Chọn kiểu hoa hợp dịp và không vượt ngân sách. Đúng kiểu khách trả thêm 15%.|Choose a style that suits the occasion and stays within budget. The right style earns 15% more.|选择适合场合且不超预算的花型。花型合适顾客多付 15%。
+Cô dâu cầm trong lễ cưới|A bride to carry at her wedding|新娘婚礼手捧
+Cắm phòng khách đón Tết|Decorating the living room for Tết|春节装点客厅
+Doanh thu tuần|Weekly revenue|本周营业额
+Hết lượt phục vụ|Service over|服务结束
+Khai trương cửa hàng người quen|An acquaintance's shop opening|熟人店铺开业
+Khách cảm ơn vì bạn nói thật và hẹn quay lại.|The customer thanks you for being honest and promises to come back.|顾客感谢你的坦诚，说会再来。
+Khách cần hoa cho {oc}, kiểu này không hợp.|The customer needs flowers for {oc}; this style doesn't suit.|顾客需要用于{oc}的花，这种花型不合适。
+Không phải thứ mình cần…|That's not what I need…|这不是我要的…
+Mình cần hoa cho dịp: {oc}. Ngân sách khoảng {b}.|I need flowers for: {oc}. My budget is about {b}.|我需要花用于：{oc}。预算大约 {b}。
+Nghe dịp tặng, chọn đúng kiểu hoa, thối tiền đúng|Listen to the occasion, pick the right style, give exact change|听清场合，选对花型，准确找零
+Phục vụ khách mua hoa|Serving flower customers|接待买花顾客
+Phục vụ tận quầy|Counter service|柜台服务
+Sinh nhật mẹ|Mum's birthday|妈妈生日
+Thăm người bệnh|Visiting someone in hospital|探望病人
+Tiệm có bó phù hợp mà bạn không nhận ra, khách tiếc lắm.|The shop had a suitable bouquet but you missed it. The customer is disappointed.|店里其实有合适的花束，你没认出来，顾客很遗憾。
+Trang trí bàn làm việc|Brightening up a work desk|装饰办公桌
+Tư vấn và bán hoa cho khách|Advise and sell flowers to customers|为顾客推荐并卖花
+Tặng sếp nhân dịp lễ|A holiday gift for the boss|节日送给老板
+Tỏ tình với người ấy|Confessing to someone special|向心上人表白
+Vượt ngân sách của khách, khách lắc đầu.|Over the customer's budget; they shake their head.|超出顾客预算，顾客摇头。
+Xin lỗi, tiệm chưa có|Sorry, we don't have one|抱歉，店里暂时没有
+Đắt quá…|Too expensive…|太贵了…
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -8435,7 +8467,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.36.0';
+const APPV='1.37.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -14068,8 +14100,10 @@ function updWalls49(dt){if(!V49.walls.length)return;const id=P.mode==='in'?P.loc
 const NOCAM49=new Set(['sleep','nap','lie','prone','massage','swim','soak','float','sun']);
 function camWant49(){if(!S||!P.h||!cam49On())return false;if(!$('title').hidden||(typeof deco!=='undefined'&&deco.on)||(typeof FREE!=='undefined'&&FREE.on)||overview)return false;if(P.loc==='abroad'&&!P.h.pose)return false;
  const p=P.h.pose;if(!p||NOCAM49.has(p))return false;return !!(P.lock||(typeof SEAT!=='undefined'&&SEAT))}
-{const _uc=updCam;updCam=function(dt,snap){let on=false;try{on=camWant49()}catch(e){}const sp=Math.min(1,(dt||0)*2.6);V49.k+=((on?1:0)-V49.k)*(snap?1:sp);if(V49.k<.004){V49.k=0;return _uc(dt,snap)}
- const k=V49.k*V49.k*(3-2*V49.k),sy=yaw,sd=dist,se=elev;let d=(P.ry||0)+Math.PI+V49.side-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw=sy+d*k;dist=sd+((P.mode==='in'?3.5:4.3)-sd)*k;elev=se+(.3-se)*k;try{_uc(dt,snap)}finally{yaw=sy;dist=sd;elev=se}}}
+{const _uc=updCam;updCam=function(dt,snap){let on=false;try{on=camWant49()}catch(e){}const sp=Math.min(1,(dt||0)*2.6);V49.k+=((on?1:0)-V49.k)*(snap?1:sp);if(V49.k<.004){V49.k=0;if(V49.vo)try{voff49(0)}catch(e){}return _uc(dt,snap)}
+ const k=V49.k*V49.k*(3-2*V49.k),sy=yaw,sd=dist,se=elev;let d=(P.ry||0)+Math.PI+V49.side-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw=sy+d*k;dist=sd+((P.mode==='in'?3.5:4.3)-sd)*k;elev=se+((V49.el??.3)-se)*k;try{_uc(dt,snap)}finally{yaw=sy;dist=sd;elev=se}try{voff49(k)}catch(e){}}}
+/* while a work card covers the lower screen, frame the character in the upper part */
+function voff49(k){const card=V27.ovl&&V27.ovl.el&&V27.ovl.el.querySelector('.p49c,.bt27c');const W=innerWidth,H=innerHeight;let f=0;if(card&&k>0){const top=card.getBoundingClientRect().top;f=Math.max(0,Math.min(.3,(H-top)/H*.5))*k}V49.vo=(V49.vo||0)+(f-(V49.vo||0))*.15;if(V49.vo<.002){if(cam.view&&cam.view.enabled)cam.clearViewOffset();V49.vo=0;return}cam.setViewOffset(W,H,0,Math.round(H*V49.vo),W,H)}
 /* ---------- 3 · poses for carrying boxes, stocking shelves and working the till ---------- */
 {const _a=animH;animH=function(h,dt,moving,spd=1){_a(h,dt,moving,spd);try{const p=h.pose;if(p!=='carry49'&&p!=='shelf49'&&p!=='till49')return;const A=h.arms,t=performance.now()/1000;
  if(p==='carry49'){A[0].rotation.set(-1.15,0,.12);A[1].rotation.set(-1.15,0,-.12);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.75;h.head.rotation.set(.12,0,0)}
@@ -14110,7 +14144,7 @@ async function stock49(){const L=dockList49();if(!L.length)return toast(tr('Khô
 function custIn49(x,z,ry,parent){try{const h=randHuman();h.g.position.set(x,0,z);h.g.rotation.y=ry;(parent||world).add(h.g);statics.push(h);h.idle=[null];return h}catch(e){return null}}
 function custOut49(h){if(!h)return;try{h.g.parent&&h.g.parent.remove(h.g);const i=statics.indexOf(h);if(i>=0)statics.splice(i,1)}catch(e){}}
 function pos49(cfg){/* cfg: {title,n,basket(i)->[[name,price,qty,key]], pay(line,ok,sp), fin(sum), stand:[x,z,ry], cust:[x,z,ry], parent} */
- V49.side=cfg.side??.5;let i=0,phase=0,lines=[],scanned=[],promo=null,useP=false,cash=0,given=0,t=0,iv,sum={ok:0,bad:0,rev:0,tip:0},cust=null;const T0=cfg.t||32;
+ V49.side=cfg.side??.5;V49.el=cfg.el??.3;const Q=[];const qOut=()=>{while(Q.length)custOut49(Q.pop())};let i=0,phase=0,lines=[],scanned=[],promo=null,useP=false,cash=0,given=0,t=0,iv,sum={ok:0,bad:0,rev:0,tip:0},cust=null;const T0=cfg.t||32;
  const d=ovlOpen27('pos49',`<div class="p49c"><div class="p49h"><b class="p49o"></b><span class="p49t"></span></div><div class="p49r"></div><div class="p49a"></div><p class="kh27"></p></div>`);
  const ho=d.querySelector('.p49o'),ht=d.querySelector('.p49t'),R=d.querySelector('.p49r'),A=d.querySelector('.p49a'),K=d.querySelector('.kh27');
  const tot=()=>{const s=scanned.reduce((a,l)=>a+l[1]*l[2],0);return useP&&promo?Math.round(s*(1-promo.d)/1000)*1000:s};
@@ -14118,7 +14152,7 @@ function pos49(cfg){/* cfg: {title,n,basket(i)->[[name,price,qty,key]], pay(line
  const place=()=>{if(cfg.stand){P.x=cfg.stand[0];P.z=cfg.stand[1];P.ry=cfg.stand[2]}if(P.h)P.h.pose='till49'};
  const nextC=()=>{custOut49(cust);cust=null;if(i>=cfg.n)return fin();lines=cfg.basket(i)||[];if(!lines.length){toast(tr('Không còn hàng để bán.'));return fin()}scanned=[];useP=false;given=0;phase=0;t=T0;
   const s=raw();const pr=[{n:'Thẻ thành viên giảm 5%',d:.05,ok:()=>true},{n:'Hóa đơn từ 200.000 ₫ giảm 10%',d:.1,ok:x=>x>=200000},{n:'Mua từ 3 món giảm 8%',d:.08,ok:()=>lines.reduce((a,l)=>a+l[2],0)>=3}];promo=Math.random()<.55?pick(pr):null;
-  if(cfg.cust)cust=custIn49(cfg.cust[0],cfg.cust[1],cfg.cust[2],cfg.parent);place();draw()};
+  if(cfg.cust){cust=Q.shift()||custIn49(cfg.cust[0],cfg.cust[1],cfg.cust[2],cfg.parent);if(cust){cust.g.position.set(cfg.cust[0],0,cfg.cust[1]);cust.g.rotation.y=cfg.cust[2]}if(cfg.q){const want=Math.min(cfg.q.length,cfg.n-i-1);while(Q.length<want){const h=custIn49(0,0,0,cfg.parent);if(!h)break;Q.push(h)}while(Q.length>want)custOut49(Q.pop());Q.forEach((h,j)=>{h.g.position.set(cfg.q[j][0],0,cfg.q[j][1]);h.g.rotation.y=cfg.cust[2]+(j?.35:.15)})}}place();draw()};
  const draw=()=>{ho.textContent=`${tr(cfg.title)} · ${i+1}/${cfg.n}`;ht.textContent=Math.ceil(t)+'s';
   if(phase===0){R.innerHTML=`<p class=m>${tr('Chạm từng món để quét mã')}${promo?` · <b class="p49p">${tr(promo.n)}</b>`:''}</p><div class="p49it">${lines.map((l,j)=>`<button data-j="${j}" class="${scanned.includes(l)?'on':''}">${tr(l[0])}${l[2]>1?' ×'+l[2]:''}</button>`).join('')}</div><div class="p49bill">${scanned.map(l=>`<p><span>${tr(l[0])} ×${l[2]}</span><b>${fmt(l[1]*l[2])}</b></p>`).join('')}${useP&&promo?`<p class="p49p"><span>${tr(promo.n)}</span><b>−${fmt(raw()-tot())}</b></p>`:''}<p class="p49s"><span>${tr('Tổng cộng')}</span><b>${fmt(tot())}</b></p></div>`;
    A.innerHTML=`${promo?`<button data-p class="${useP?'on':''}">${tr(useP?'Bỏ khuyến mãi':'Áp khuyến mãi')}</button>`:''}<button data-pay ${scanned.length<lines.length?'disabled':''}>${tr('Thu tiền')}</button>`;K.textContent=tr('Chỉ áp khuyến mãi khi hóa đơn đủ điều kiện. Quét thiếu món thì không thu tiền được.');
@@ -14135,22 +14169,22 @@ function pos49(cfg){/* cfg: {title,n,basket(i)->[[name,price,qty,key]], pay(line
    try{cfg.pay({tv,lost,tip,lines},ok,sp)}catch(e){logErr('v49.pay',e)}if(lost)S.money=Math.max(0,S.money-lost);
    if(ok){toast(tip?trf49('Chuẩn xác! Khách để lại tiền tip +{v}',{v:fmt(tip)}):tr('Chuẩn xác!'));sfx('coin');if(cust)try{fx(tr(pick(['Cảm ơn nhé!','Nhanh quá!','Lần sau lại ghé!'])),0,0,0,'bub',2,cust.g)}catch(e){}}else toast(msg||tr('Có sai sót ở quầy.'))}
   i++;adv(cfg.min||6);setTimeout(nextC,ok?500:900);phase=9;R.innerHTML='';A.innerHTML=''};
- const fin=()=>{clearInterval(iv);V49.side=.5;custOut49(cust);cust=null;ovlClose27(true);try{cfg.fin(sum)}catch(e){logErr('v49.fin',e)}};
+ const fin=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null;ovlClose27(true);try{cfg.fin(sum)}catch(e){logErr('v49.fin',e)}};
  iv=setInterval(()=>{if(phase>1)return;t-=.25;if(t<=0){phase=9;settle(true)}else ht.textContent=Math.ceil(t)+'s'},250);
- V27.ovl.stop=()=>{clearInterval(iv);V49.side=.5;custOut49(cust);cust=null};nextC()}
+ V27.ovl.stop=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null};nextC()}
 /* the player's own shop: real goods from the shelves */
 function shopPos49(){if(!S.shop)return;const st=S.shop.stock;if(!Object.keys(st).some(k=>st[k]>0))return toast(tr('Kệ đang trống. Hãy nhập hàng trước.'));const h=hr();if(h<6||h>=22)return toast(tr('Tiệm mở quầy từ 6:00 đến 22:00.'));if(S.energy<10)return toast(tr('Bạn mệt quá rồi.'));
  const o=INT.shop.o;const pr=k=>Math.max(1000,Math.round(price(k)*PS.m[S.shop.ps]*(1+S.rep/300)*(1+.03*(lv(S.skills.biz)-1))/1000)*1000);
- pos49({title:'Quầy thu ngân',n:5,stand:[o.x+3.1,o.z+.85,0],cust:[3.1,2.75,Math.PI],parent:INT.shop.g,min:8,
+ pos49({title:'Quầy thu ngân',n:5,stand:[o.x+3.1,o.z+.85,0],cust:[3.1,2.75,Math.PI],q:[[2.3,3.45],[1.45,3.7]],parent:INT.shop.g,min:8,
   basket:i=>{const ks=Object.keys(st).filter(k=>st[k]>0);if(!ks.length)return[];const m=Math.min(ks.length,1+ri(2+Math.min(2,S.shop.lv)));const out=[];for(let j=0;j<m;j++){const k=ks.splice(ri(ks.length),1)[0];const q=Math.min(st[k],1+(Math.random()<.35?1:0));out.push([IT[PK(k).id].n,pr(k),q,k])}return out},
   pay:(r,ok)=>{if(!r||!ok&&r.tv==null)return;for(const l of r.lines){const k=l[3];st[k]=(st[k]||0)-l[2];if(st[k]<=0)delete st[k];S.sold=(S.sold||0)+l[2];const id=PK(k).id;if(S.soldTypes&&!S.soldTypes.includes(id))S.soldTypes.push(id)}S.money+=r.tv+r.tip;S.revenue=(S.revenue||0)+r.tv;S.skills.biz=(S.skills.biz||0)+5;S.rep=Math.max(0,Math.min(100,(S.rep||0)+(ok?.4:-.6)))},
   fin:s=>{S.energy=Math.max(0,S.energy-8);try{refreshDisplay()}catch(e){}bump&&bump('pos49');cheer('Hết lượt đứng quầy',trf49('{a}/{b} khách hài lòng · doanh thu {v}',{a:s.ok,b:s.ok+s.bad,v:fmt(s.rev)})+(s.tip?' · tip '+fmt(s.tip):''),s.bad?1:2)}})}
 /* part-time cashier jobs: the bakery and Jollibii */
 const BAKM49=[['Bánh mì','banhmi',18000],['Bánh ngọt','banhngot',28000],['Bánh kem','banhkem',185000],['Bông lan','bonglan',35000],['Bánh quy','banhquy',45000],['Bánh trung thu','trungthu',65000]];
 function jobPos49(kind){const h=hr();if(h<7||h>=21)return toast(tr('Ca thu ngân từ 7:00 đến 21:00.'));if(S.energy<14)return toast(tr('Bạn mệt quá rồi.'));let menu,stand,cust,parent,title,base;
- if(kind==='bakery'){const o=INT.bakery.o;menu=BAKM49.map(x=>[x[0],x[2]]);stand=[o.x+3.4,o.z+1,0];cust=[3.4,3.05,Math.PI];parent=INT.bakery.g;title='Thu ngân tiệm bánh';base=22000}
- else{const o=JOL_O;menu=(typeof JMENU31!=='undefined'?JMENU31.map(x=>[x[1],x[2]]):[['Gà rán',35000],['Khoai tây chiên',25000],['Pepsi',15000]]);stand=[o.x+1,o.z-3.45,0];cust=[o.x+1,o.z-1.6,Math.PI];parent=null;title='Thu ngân Jollibii';base=24000}
- const L=lv(S.skills.biz||0);pos49({title,n:6,stand,cust,parent,min:10,side:kind==='jolli'?Math.PI-.75:.5,t:Math.max(22,34-L),
+ if(kind==='bakery'){const o=INT.bakery.o;menu=BAKM49.map(x=>[x[0],x[2]]);stand=[o.x+3.4,o.z+1,0];cust=[3.4,3.05,Math.PI];parent=INT.bakery.g;var qq=[[2.55,3.7],[1.7,3.85]];title='Thu ngân tiệm bánh';base=22000}
+ else{const o=JOL_O;menu=(typeof JMENU31!=='undefined'?JMENU31.map(x=>[x[1],x[2]]):[['Gà rán',35000],['Khoai tây chiên',25000],['Pepsi',15000]]);stand=[o.x+1,o.z-3.45,0];cust=[o.x+1,o.z-1.6,Math.PI];parent=null;var qq=[[o.x+1.1,o.z-.65],[o.x+1.5,o.z+.25]];title='Thu ngân Jollibii';base=24000}
+ const L=lv(S.skills.biz||0);pos49({title,n:6,stand,cust,parent,min:10,side:kind==='jolli'?Math.PI-.55:.5,el:kind==='jolli'?.62:.3,q:qq,t:Math.max(22,34-L),
   basket:()=>{const n=2+ri(Math.min(4,2+Math.floor(L/3)));const pool=menu.slice(),out=[];for(let j=0;j<n&&pool.length;j++){const m=pool.splice(ri(pool.length),1)[0];out.push([m[0],m[1],1+(Math.random()<.3?1:0)])}return out},
   pay:(r,ok,sp)=>{if(!r)return;const w=ok?Math.round(base*(1+.05*(L-1))*(.8+.4*sp)/1000)*1000:4000;S.money+=w+r.tip;(V49.jp??={w:0}).w+=w+r.tip;gainXP('biz',ok?3:1)},
   fin:s=>{const tot=(V49.jp&&V49.jp.w)||0;V49.jp={w:0};S.energy=Math.max(0,S.energy-14);S.worked=true;bump&&bump('shift');cheer('Hết ca thu ngân',trf49('{a}/{b} khách hài lòng · thu nhập +{v}',{a:s.ok,b:s.ok+s.bad,v:fmt(tot)}),s.bad?1:2)}})}
@@ -14178,6 +14212,58 @@ Object.assign(AIC,{pos49:'coin',dock49:'box',jpos49:'coin',cam49:'camera'});
 function updV49(dt){if(!S)return;if(!V49.init&&INT.shop&&INT.bakery){V49.init=1;for(const id of['home','bakery','pottery','office','shop'])try{room49(id)}catch(e){logErr('v49.room.'+id,e)}try{props49()}catch(e){logErr('v49.props',e)}try{spots49()}catch(e){logErr('v49.spots',e)}}
  updWalls49(dt);if(P.mode==='in'&&P.loc==='shop'){V49.dt=(V49.dt||0)+dt;if(V49.dt>2){V49.dt=0;const n=dockList49().length;if(n!==V49.dn){V49.dn=n;dockVis49()}}}}
 SAFEU.push(SAFE(updV49,'v49'));
+
+/* ================= v1.37 · work you can see: live office screens, a bartender behind the bar, florist service at the counter ================= */
+const V50={scr:[],t:0};
+/* ---------- 1 · office monitors show real work (spreadsheet, sales chart, code) and change as people type ---------- */
+function scrTex50(kind){const c=document.createElement('canvas');c.width=256;c.height=152;const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;return{c,x:c.getContext('2d'),tx,kind,n:0}}
+function scrDraw50(S5){const{x,kind}=S5,W=256,H=152;S5.n++;const n=S5.n;x.fillStyle=kind===2?'#1e2430':'#f7f9fb';x.fillRect(0,0,W,H);
+ x.fillStyle=kind===2?'#2b3342':'#2f6f9e';x.fillRect(0,0,W,14);x.fillStyle='#ffffff';for(let i=0;i<3;i++){x.beginPath();x.arc(8+i*9,7,2.6,0,7);x.fill()}
+ if(kind===0){x.strokeStyle='#d5dde5';x.lineWidth=1;for(let r=0;r<9;r++){x.beginPath();x.moveTo(0,22+r*14);x.lineTo(W,22+r*14);x.stroke()}for(let cI=0;cI<5;cI++){x.beginPath();x.moveTo(40+cI*48,14);x.lineTo(40+cI*48,H);x.stroke()}
+  x.fillStyle='#e8f1f8';x.fillRect(0,14,W,8);x.font='9px sans-serif';for(let r=0;r<8;r++)for(let cI=0;cI<5;cI++){const v=((r*37+cI*91+(r===(n%8)?n*13:0))%900)+100;x.fillStyle=cI===4?'#2f7d4f':'#33414d';x.fillText(cI===0?'Q'+(r%4+1):v.toLocaleString('vi-VN'),cI===0?6:44+cI*48-48,32+r*14)}
+  const r=n%8;x.strokeStyle='#2f6f9e';x.lineWidth=2;x.strokeRect(40+((n>>3)%4)*48,22+r*14,48,14)}
+ else if(kind===1){x.fillStyle='#33414d';x.font='bold 10px sans-serif';x.fillText(tr('Doanh thu tuần'),10,30);const b=[.42,.55,.48,.7,.62,.8,.74];b.forEach((h,i)=>{const hh=(h+Math.sin(n*.4+i)*.05)*90;x.fillStyle=i===6?'#e9a23b':'#4b8fc0';x.fillRect(16+i*32,H-12-hh,20,hh)});x.strokeStyle='#2f7d4f';x.lineWidth=2;x.beginPath();b.forEach((h,i)=>{const y=H-20-h*95;i?x.lineTo(26+i*32,y):x.moveTo(26+i*32,y)});x.stroke()}
+ else{x.font='10px monospace';const L=['function giaBan(sp){','  const goc=sp.gia*1.2;','  return Math.round(goc);','}','for(const d of donHang){','  tong+=giaBan(d.sp)*d.sl;','}','xuatHoaDon(tong);'];const shown=n%(L.length+4);L.slice(0,Math.min(L.length,shown)).forEach((l,i)=>{x.fillStyle=i%3===0?'#c792ea':i%3===1?'#a6e3a1':'#f9e2af';x.fillText(l,8,30+i*14)});if(n%2){x.fillStyle='#ffffff';x.fillRect(8+((L[Math.min(L.length,shown)-1]||'').length*6),20+Math.min(L.length,shown)*14,6,11)}}
+ S5.tx.needsUpdate=true}
+function offScr50(){const I=INT.office;if(!I||!I.g||V50.off)return;V50.off=1;const T=[scrTex50(0),scrTex50(1),scrTex50(2)];T.forEach(scrDraw50);V50.scr=T;let k=0;
+ I.g.traverse(m=>{if(!m.isMesh||m.isOL||!m.material||!m.material.emissive)return;const c=m.material.color;if(!c||c.getHexString()!=='9cc6da')return;m.material=new THREE.MeshBasicMaterial({map:T[k++%3].tx,toneMapped:false})})}
+/* ---------- 2 · the bartender stands behind the bar, shakes and pours, and the bar stays in view ---------- */
+{const _b=bartend27;bartend27=function(){const inBar=P.loc==='bar'&&ZONES.bar&&typeof BAR_O!=='undefined';if(inBar){P.x=BAR_O.x-1.4;P.z=BAR_O.z-7.05;P.ry=0;V49.side=Math.PI-.6;V49.el=.5}_b();try{if(V27.ovl){if(P.h)P.h.pose='shake49';const st=V27.ovl.stop;V27.ovl.stop=s=>{V49.side=.5;V49.el=.3;st&&st(s)};if(inBar){const sh=box(P.h.g,.1,.26,.1,'#c9ced4',.0,1.05,.34,.04);sh.userData.nf49=1;V50.shaker=sh}}}catch(e){}}}
+{const _c=ovlClose27;ovlClose27=function(s){if(V50.shaker){try{V50.shaker.parent&&V50.shaker.parent.remove(V50.shaker)}catch(e){}V50.shaker=null}return _c(s)}}
+{const _a=animH;animH=function(h,dt,moving,spd=1){_a(h,dt,moving,spd);try{if(h.pose!=='shake49')return;const A=h.arms,t=performance.now()/1000,s=Math.sin(t*14)*.22;A[0].rotation.set(-1.7+s,0,.35);A[1].rotation.set(-1.7+s,0,-.35);A[0].userData.fa.rotation.x=A[1].userData.fa.rotation.x=-.9;h.head.rotation.set(.05,0,0);if(V50.shaker&&h===P.h)V50.shaker.position.y=1.12+s*.4}catch(e){}}}
+/* ---------- 3 · florist counter service: a customer tells you the occasion and budget, you pick the right bouquet and take the money ---------- */
+const OCC50=[['Sinh nhật mẹ','bo'],['Tỏ tình với người ấy','bo'],['Chúc mừng tốt nghiệp','bo'],['Khai trương cửa hàng người quen','gio'],['Thăm người bệnh','gio'],['Tặng sếp nhân dịp lễ','gio'],['Trang trí bàn làm việc','binh'],['Cắm phòng khách đón Tết','binh'],['Cô dâu cầm trong lễ cưới','cuoi']];
+function flServe50(){try{closeSheet()}catch(e){}if(P.loc!=='flower'||!ZONES.flower)return;const L=fl29();if(!L.bq.length)return toast(tr('Bạn chưa có bó hoa nào. Hãy cắm vài bó trước.'));if(S.energy<8)return toast(tr('Bạn mệt quá rồi.'));
+ const o=ZONES.flower.o,m=flMul29();let i=0,N=Math.min(3,L.bq.length+1),cust=null,req=null,pick50=null,t=40,iv,cash=0,given=0,phase=0,res={ok:0,bad:0,rev:0};
+ V49.side=.45;V49.el=.38;P.x=o.x+4.75;P.z=o.z+1.15;P.ry=0;
+ const d=ovlOpen27('pos49',`<div class="p49c"><div class="p49h"><b class="p49o"></b><span class="p49t"></span></div><div class="p49r"></div><div class="p49a"></div><p class="kh27"></p></div>`);
+ const ho=d.querySelector('.p49o'),ht=d.querySelector('.p49t'),R=d.querySelector('.p49r'),A=d.querySelector('.p49a'),K=d.querySelector('.kh27');
+ const price=b=>Math.round(b.v*(req&&b.sty===req.sty?1.15:1)*m/1000)*1000;
+ const next=()=>{custOut49(cust);cust=null;if(i>=N||!L.bq.length)return fin();const oc=pick(OCC50),base=(STY29[oc[1]].base||60000);const ref=L.bq.filter(b=>b.sty===oc[1]).map(b=>b.v*m);const mid=ref.length?ref.reduce((a,b)=>a+b,0)/ref.length:base*8*m;
+  req={oc:oc[0],sty:oc[1],bud:Math.round(mid*rand(.85,1.5)/10000)*10000};pick50=null;given=0;phase=0;t=40;cust=custIn49(o.x+4.75,o.z+2.95,Math.PI,null);if(P.h)P.h.pose='till49';draw()};
+ const draw=()=>{ho.textContent=`${tr('Phục vụ khách mua hoa')} · ${i+1}/${N}`;ht.textContent=Math.ceil(t)+'s';
+  if(phase===0){R.innerHTML=`<p class="p49q">“${trf49('Mình cần hoa cho dịp: {oc}. Ngân sách khoảng {b}.',{oc:tr(req.oc),b:fmt(req.bud)})}”</p><div class="p49bq">${L.bq.map((b,j)=>`<button data-b="${j}"><b>${tr(STY29[b.sty].n)}</b><span>${'★'.repeat(b.q)}${'☆'.repeat(3-b.q)} · ${fmt(price(b))}</span></button>`).join('')}</div>`;
+   A.innerHTML=`<button data-no>${tr('Xin lỗi, tiệm chưa có')}</button>`;K.textContent=tr('Chọn kiểu hoa hợp dịp và không vượt ngân sách. Đúng kiểu khách trả thêm 15%.');
+   R.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>choose(L.bq[+b.dataset.b]));A.querySelector('[data-no]').onclick=()=>{const had=L.bq.some(b=>b.sty===req.sty&&price(b)<=req.bud*1.1);if(had){res.bad++;toast(tr('Tiệm có bó phù hợp mà bạn không nhận ra, khách tiếc lắm.'))}else{res.ok++;toast(tr('Khách cảm ơn vì bạn nói thật và hẹn quay lại.'))}end()}}
+  else{const tv=price(pick50),need=cash-tv;R.innerHTML=`<div class="p49bill"><p><span>${tr(STY29[pick50.sty].n)} ${'★'.repeat(pick50.q)}</span><b>${fmt(tv)}</b></p><p><span>${tr('Khách đưa')}</span><b>${fmt(cash)}</b></p><p class="p49s"><span>${tr('Bạn đã thối lại')}</span><b>${fmt(given)}</b></p></div><div class="p49den">${DEN49.filter(v=>v<cash).map(v=>`<button data-d="${v}">${v/1000}K</button>`).join('')}</div>`;
+   A.innerHTML=`<button data-c>${tr('Làm lại')}</button><button data-done>${need===0&&given===0?tr('Khách đưa vừa đủ'):tr('Đưa tiền thối')}</button>`;K.textContent=tr('Tự tính tiền thối và đưa đúng số tiền. Thối thiếu khách phàn nàn, thối dư bạn mất tiền.');
+   R.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{given+=+b.dataset.d;sfx('coin');draw()});A.querySelector('[data-c]').onclick=()=>{given=0;draw()};A.querySelector('[data-done]').onclick=()=>pay()}};
+ const choose=b=>{const tv=price(b);if(b.sty!==req.sty){res.bad++;S.rep=Math.max(0,(S.rep||0)-.4);toast(trf49('Khách cần hoa cho {oc}, kiểu này không hợp.',{oc:tr(req.oc)}));if(cust)fx(tr('Không phải thứ mình cần…'),0,0,0,'bub',2,cust.g);return end()}
+  if(tv>req.bud*1.1){res.bad++;toast(tr('Vượt ngân sách của khách, khách lắc đầu.'));if(cust)fx(tr('Đắt quá…'),0,0,0,'bub',2,cust.g);return end()}
+  pick50=b;const c=[...new Set([50000,100000,200000,500000].map(u=>Math.ceil(tv/u)*u))];cash=c[ri(c.length)];if(cash===tv&&Math.random()<.7)cash+=[50000,100000][ri(2)];phase=1;draw()};
+ const pay=()=>{const tv=price(pick50),need=cash-tv,ok=given===need;L.bq.splice(L.bq.indexOf(pick50),1);S.money+=tv;L.sold++;L.rev+=tv;res.rev+=tv;gainXP('flower',5);gainXP('biz',2);
+  if(given>need)S.money=Math.max(0,S.money-(given-need));if(ok){res.ok++;const tip=pick50.q>=3&&t>20?Math.round(tv*.08/1000)*1000:0;if(tip){S.money+=tip;res.rev+=tip}S.rep=Math.min(100,(S.rep||0)+.3);toast(tip?trf49('Chuẩn xác! Khách để lại tiền tip +{v}',{v:fmt(tip)}):tr('Chuẩn xác!'));sfx('coin');if(cust)fx(tr(pick(['Đẹp quá, gói giúp mình nhé!','Đúng thứ mình cần!','Người ấy sẽ thích lắm!'])),0,0,0,'bub',2.4,cust.g)}
+  else{res.bad++;toast(given>need?trf49('Bạn thối dư {v}',{v:fmt(given-need)}):trf49('Bạn thối thiếu {v}, khách phàn nàn',{v:fmt(need-given)}))}end()};
+ const end=()=>{phase=9;R.innerHTML='';A.innerHTML='';i++;adv(12);setTimeout(next,800)};
+ const fin=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;custOut49(cust);cust=null;ovlClose27(true);S.energy=Math.max(0,S.energy-8);cheer('Hết lượt phục vụ',trf49('{a}/{b} khách hài lòng · doanh thu {v}',{a:res.ok,b:res.ok+res.bad,v:fmt(res.rev)}),res.bad?1:2)};
+ iv=setInterval(()=>{if(phase>1)return;t-=.25;if(t<=0){phase=9;res.bad++;toast(tr('Khách chờ lâu quá nên bỏ đi.'));end()}else ht.textContent=Math.ceil(t)+'s'},250);
+ V27.ovl.stop=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;custOut49(cust);cust=null};next()}
+Object.assign(DO,{flServe50:()=>{closeSheet();const o=ZONES.flower&&ZONES.flower.o;if(!o)return;walkThen(o.x+4.75,o.z+1.15,flServe50)}});AIC.flServe50='coin';
+{const _p=PANEL.flower;if(_p)PANEL.flower=(...a)=>{const r=_p(...a);try{if(r&&P.loc==='flower')r[1]=sec('Phục vụ tận quầy',btn('Tư vấn và bán hoa cho khách','flServe50',!fl29().bq.length,'Nghe dịp tặng, chọn đúng kiểu hoa, thối tiền đúng','pri','coin'))+r[1]}catch(e){}return r}}
+/* ---------- updater ---------- */
+function updV50(dt){if(!S)return;if(!V50.init&&INT.office){V50.init=1;try{offScr50()}catch(e){logErr('v50.scr',e)}try{spot27('flower',3.6,1.6,.9,'Tư vấn và bán hoa cho khách','coin',()=>flServe50(),()=>fl29().bq.length>0)}catch(e){}}
+ if(P.mode==='in'&&P.loc==='office'&&V50.scr.length){V50.t+=dt;if(V50.t>1.2){V50.t=0;scrDraw50(V50.scr[ri(3)])}}}
+SAFEU.push(SAFE(updV50,'v50'));
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
