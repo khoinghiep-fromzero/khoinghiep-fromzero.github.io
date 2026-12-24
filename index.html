@@ -316,6 +316,16 @@ img.pt29,.pt29{width:64px;height:64px;border-radius:50%;background:radial-gradie
 #ovl27.pos49 .p49bq{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
 #ovl27.pos49 .p49bq button{border:0;border-radius:14px;padding:9px 10px;background:#f6e3ea;color:#2b241d;text-align:left;display:flex;flex-direction:column;gap:2px;font:600 13px inherit}
 #ovl27.pos49 .p49bq button span{font-weight:500;font-size:12px;color:#6a5a4c}
+/* v1.38 · camera switch and in-action buttons */
+#cam51{position:fixed;left:10px;top:38%;z-index:9998;display:flex;align-items:center;gap:6px;border:0;border-radius:18px;padding:8px 12px 8px 9px;background:rgba(28,24,20,.72);color:#fff;font:600 13px system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#cam51 i{font-style:normal;font-size:16px;line-height:1}
+#cam51[hidden],#chip51[hidden]{display:none}
+#chip51{position:fixed;left:10px;top:calc(38% + 48px);z-index:9998;display:flex;flex-direction:column;gap:8px}
+#chip51 button{border:0;border-radius:18px;padding:10px 14px;background:#e9a23b;color:#fff;font:700 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.t52{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:6px 0}
+.t52 th,.t52 td{padding:5px 4px;text-align:right;border-bottom:1px solid rgba(0,0,0,.07)}
+.t52 th:first-child,.t52 td:first-child{text-align:left}
+.t52 th{font-weight:700;color:#6a5a4c}
 </style>
 </head>
 <body>
@@ -6304,6 +6314,77 @@ Tỏ tình với người ấy|Confessing to someone special|向心上人表白
 Vượt ngân sách của khách, khách lắc đầu.|Over the customer's budget; they shake their head.|超出顾客预算，顾客摇头。
 Xin lỗi, tiệm chưa có|Sorry, we don't have one|抱歉，店里暂时没有
 Đắt quá…|Too expensive…|太贵了…
+/năm|/yr|/年
+Chưa có khoản vay nào.|No loans yet.|暂无贷款。
+Chạm để đổi: nhân vật → sau vai → toàn cảnh. Khi đang làm việc cũng có nút đổi nhanh ở cạnh trái màn hình.|Tap to switch: character's eyes → over the shoulder → overview. While working there's also a quick switch on the left edge of the screen.|点击切换：角色视角 → 肩后 → 全景。工作时屏幕左侧也有快捷切换按钮。
+Cần có cửa hàng, xưởng hoặc công ty đang hoạt động|Requires a shop, workshop or company in operation|需要有正在经营的店铺、工坊或公司
+Cần sở hữu căn hộ, nhà hoặc đất làm tài sản bảo đảm|Requires an apartment, house or land as collateral|需要以公寓、房屋或土地作抵押
+Cần {v} tiền mặt để tất toán.|You need {v} in cash to settle.|需要 {v} 现金才能结清。
+Cần điểm tín dụng từ {n}|Requires a credit score of {n}+|需要信用分 {n} 以上
+Dùng để nhập hàng, mở rộng cửa hàng, mua máy móc.|For buying stock, expanding a shop or buying equipment.|用于进货、扩店或购买设备。
+Dư nợ gốc|Outstanding principal|未还本金
+Dư nợ vay|Loan balance|贷款余额
+Góc máy sau vai|Over the shoulder|肩后视角
+Góc nhìn khi làm việc|Camera while working|工作时视角
+Góc nhìn nhân vật|Character's eyes|角色视角
+Góc nhìn toàn cảnh|Overview|全景视角
+Gốc chia đều mỗi tháng, lãi tính trên dư nợ giảm dần. Tiền được trích tự động từ tiền mặt, sau đó từ tài khoản tiết kiệm không kỳ hạn.|Equal principal each month, interest on the reducing balance. Payments are taken automatically from cash, then from your demand savings.|每月等额本金，利息按递减余额计算。自动从现金扣款，不足时从活期存款扣。
+Hơi nước cuộn lên trần gỗ, mồ hôi túa ra.|Steam rolls up to the wooden ceiling and sweat pours out.|蒸汽翻涌到木天花板，汗水直流。
+Hạn mức thấu chi|Overdraft line|透支额度
+Hạn mức vay|Loan limit|贷款额度
+Hạn mức được duyệt|Approved limit|核定额度
+Hạn mức được duyệt thấp hơn mức vay tối thiểu.|The approved limit is below the minimum loan amount.|核定额度低于最低贷款额。
+Khoản nợ của bạn bị chuyển sang|Your debt has been reclassified as|你的债务被转为
+Không cần tài sản bảo đảm, giải ngân nhanh, lãi suất cao nhất.|No collateral, fast disbursement, highest interest rate.|无需抵押，放款快，利率最高。
+Không đủ tiền trả kỳ {k} của khoản {it}: còn thiếu {v}. Quá hạn bị tính lãi 150%.|Not enough money for instalment {k} of {it}: {v} short. Overdue amounts are charged 150% interest.|{it} 第 {k} 期还款不足：还差 {v}。逾期按 150% 计息。
+Ký hợp đồng và giải ngân|Sign the contract and disburse|签合同并放款
+Kỳ hạn 1 tháng|1-month term|1个月定期
+Kỳ hạn 12 tháng|12-month term|12个月定期
+Kỳ hạn 3 tháng|3-month term|3个月定期
+Kỳ hạn 6 tháng|6-month term|6个月定期
+Kỳ trả nợ|Instalment|期数
+Kỳ tới: ngày {d} · {v}|Next: day {d} · {v}|下期：第 {d} 天 · {v}
+Kỳ đầu|First instalment|首期
+Lãi suất tham khảo mặt bằng thị trường Việt Nam cuối năm 2026. Phân loại nợ theo Thông tư 31/2024/TT-NHNN: quá hạn từ 10 ngày là nhóm 2, từ 91 ngày là nợ xấu. Trong game, 1 tháng tương ứng 30 ngày.|Rates follow the Vietnamese market at the end of 2026. Debt is classified per Circular 31/2024/TT-NHNN: 10+ days overdue is group 2, 91+ days is bad debt. In the game, one month is 30 days.|利率参考2026年底越南市场水平。债务按第31/2024/TT-NHNN号通知分类：逾期10天以上为第2类，91天以上为不良贷款。游戏中1个月等于30天。
+Lịch sử nợ xấu còn lưu trên CIC, chưa thể vay mới.|Your bad-debt record is still on the CIC, so you can't borrow yet.|不良记录仍在征信中心，暂不能新借款。
+Lịch trả nợ dự kiến|Repayment schedule|还款计划
+Ngân hàng đã cấn trừ tiền gửi có kỳ hạn để thu hồi nợ quá hạn.|The bank offset your term deposits against the overdue debt.|银行已用你的定期存款抵扣逾期债务。
+Nhóm 1 · Nợ đủ tiêu chuẩn|Group 1 · Standard|第1类 · 正常
+Nhóm 2 · Nợ cần chú ý|Group 2 · Special mention|第2类 · 关注
+Nhóm 3 · Nợ dưới tiêu chuẩn|Group 3 · Substandard|第3类 · 次级
+Nhóm 4 · Nợ nghi ngờ|Group 4 · Doubtful|第4类 · 可疑
+Nhóm 5 · Nợ có khả năng mất vốn|Group 5 · Loss|第5类 · 损失
+Nóng quá rồi! Nên ra ngoài uống nước và nghỉ một lát.|Too hot! Step out, drink some water and rest a bit.|太热了！出去喝点水休息一下吧。
+Phân loại nợ (CIC)|Debt group (CIC)|债务分类（征信）
+Phí trả trước hạn|Early repayment fee|提前还款费
+Phải trả tháng này|Due this month|本月应还
+Phải đủ 18 tuổi mới được vay vốn.|You must be 18 to take out a loan.|年满18岁才能贷款。
+Số tiền vay|Loan amount|贷款金额
+Thời hạn vay|Loan term|贷款期限
+Tiền gốc|Principal|本金
+Tiền lãi|Interest|利息
+Tổng phải trả|Total due|应还合计
+Trích nợ tự động kỳ {k}/{n} · {it}: {v}|Auto-debit instalment {k}/{n} · {it}: {v}|自动扣款第 {k}/{n} 期 · {it}：{v}
+Trễ hạn từ 10 ngày bị chuyển nhóm nợ trên CIC, lãi quá hạn bằng 150% lãi suất vay|10+ days late moves you to a worse CIC debt group; overdue interest is 150% of the loan rate|逾期10天以上会被调整征信债务分类，逾期利息为贷款利率的150%
+Tối đa 3 khoản vay cùng lúc.|At most 3 loans at once.|最多同时3笔贷款。
+Tổng tiền lãi|Total interest|利息合计
+Vay thế chấp nhà đất|Mortgage loan|房产抵押贷款
+Vay trả góp (gói cũ)|Instalment loans (old plans)|分期贷款（旧方案）
+Vay tín chấp tiêu dùng|Unsecured personal loan|无抵押消费贷款
+Vay vốn ngân hàng|Bank loans|银行贷款
+Xèo… hơi nóng bốc lên phủ kín phòng, da nóng ran.|Tssss… the heat fills the room and your skin tingles.|嘶…热气弥漫整个房间，皮肤发烫。
+{n} kỳ còn lại|{n} instalments left|还剩 {n} 期
+Đang có nợ quá hạn. Hãy trả hết trước khi vay mới.|You have overdue debt. Pay it off before borrowing again.|你有逾期债务，还清后才能再借。
+Đá muối reo lên, làn hơi ấm ôm lấy cả người.|The salt stones hiss and warm steam wraps around you.|盐石嘶嘶作响，温暖的蒸汽包裹全身。
+Đã dùng thấu chi|Overdraft used|已使用透支
+Đã thanh toán xong nợ quá hạn|Overdue debt paid off|逾期债务已还清
+Đã tất toán trước hạn: gốc {p}, lãi {i}, phí {f}.|Settled early: principal {p}, interest {i}, fee {f}.|已提前结清：本金 {p}，利息 {i}，费用 {f}。
+Ưu đãi 7,5%/năm cố định 12 tháng đầu, sau đó thả nổi 10,5%/năm. Vay tối đa 70% giá trị tài sản bảo đảm.|Promotional 7.5%/yr fixed for the first 12 months, then floating at 10.5%/yr. Borrow up to 70% of the collateral's value.|前12个月优惠固定年利率7.5%，之后浮动10.5%。最高可贷抵押物价值的70%。
+Dội nước lên đá nóng|Ladle water onto the hot stones|往热石上浇水
+, tính theo ngày, rút lúc nào cũng được. Số dư:|, accrued daily, withdraw any time. Balance:|，按日计息，随时可取。余额：
+ngày nhận|days pays|天可得
+(20% tài sản ròng, tối đa 1 tỷ)|(20% of net worth, up to 1 billion)|（净资产的20%，最高10亿）
+, tính theo ngày trên số tiền đã dùng. Thời hạn hạn mức 12 tháng, quá hạn bị chuyển nhóm nợ.|, charged daily on what you use. The line lasts 12 months; after that your debt group gets worse.|，按已用金额按日计息。额度期限12个月，逾期将被调整债务分类。
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -6948,13 +7029,13 @@ const CI=[{n:'100.000 ₫',g:()=>S.money+=1e5},{n:'2 Cơm hộp',g:()=>S.cons.co
 function checkIn(){const t=today();if(S.ci.d===t)return;const cont=S.ci.d===ydayOf(t)&&S.ci.n<7;S.ci.n=cont?S.ci.n+1:1;S.ci.d=t;S.ci.tot=(S.ci.tot||0)+1;CI[S.ci.n-1].g();cheer(`Điểm danh ngày ${S.ci.n}!`,'Nhận '+CI[S.ci.n-1].n,S.ci.n===7?3:2);save(true)}
 
 /* ---------- bank: savings, loans ---------- */
-const TERM=[{d:7,r:.012,n:'Kỳ hạn 7 ngày'},{d:14,r:.028,n:'Kỳ hạn 14 ngày'},{d:28,r:.065,n:'Kỳ hạn 28 ngày'}];const DEMAND=.0006,LOANR=.0025;
+const TERM=[{d:30,y:.045,r:.045*30/365,n:'Kỳ hạn 1 tháng'},{d:90,y:.047,r:.047*90/365,n:'Kỳ hạn 3 tháng'},{d:180,y:.06,r:.06*180/365,n:'Kỳ hạn 6 tháng'},{d:360,y:.065,r:.065*360/365,n:'Kỳ hạn 12 tháng'}];const DEMAND=.002/365,LOANR=.135/365;
 const bankBoost=()=>1+(perk('bank')?.1:0)+(S.co?.dept?.fin||0)*.05;
 const savTot=()=>S.bank.dem+S.bank.terms.reduce((a,t)=>a+t.a,0);
-const loanLim=()=>Math.max(0,Math.min(5e9,Math.round((worth()*.5)/1e6)*1e6)-S.bank.loan);
+const loanLim=()=>Math.max(0,Math.min(1e9,Math.round((Math.max(0,worth())*.2)/1e6)*1e6)-S.bank.loan);
 function deposit(a){const[k,v]=a.split(',');const amt=v==='all'?Math.floor(S.money/1e5)*1e5:+v;if(amt<=0||S.money<amt)return;S.money-=amt;if(k==='dem')S.bank.dem+=amt;else{const T=TERM[+k];S.bank.terms.push({a:amt,r:T.r,s:S.day,e:S.day+T.d,n:T.n})}bump('fin');toast(`Đã gửi ${fmt(amt)} vào ${k==='dem'?'tài khoản tiết kiệm':TERM[+k].n.toLowerCase()}`)}
 function withdraw(a){if(a==='dem'){S.money+=S.bank.dem;S.bank.dem=0;return}const t=S.bank.terms[+a];if(!t)return;const days=S.day-t.s,int=Math.round(t.a*DEMAND*days*bankBoost());S.money+=t.a+int;S.bank.terms.splice(+a,1);toast(`Rút trước hạn: chỉ nhận lãi không kỳ hạn +${fmt(int)}`)}
-function borrow(v){const amt=+v;if(amt>loanLim())return;S.bank.loan+=amt;S.money+=amt;toast(`Đã vay ${fmt(amt)} · lãi suất ${pct(LOANR)}/ngày`)}
+function borrow(v){const amt=+v;if(amt>loanLim())return;S.bank.loan+=amt;S.money+=amt;toast(`${tr('Đã dùng thấu chi')} ${fmt(amt)} · ${tr('lãi suất')} ${pct(LOANR*365)}${tr('/năm')}`)}
 function repay(v){const amt=Math.min(v==='all'?S.bank.loan:+v,S.bank.loan,Math.max(0,S.money));if(amt<=0)return;S.money-=amt;S.bank.loan-=amt;if(!S.bank.loan)cheer('Trả hết nợ!','Tài chính lành mạnh',2)}
 
 /* ---------- investing: stocks, gold, fund (simulated prices) ---------- */
@@ -7913,14 +7994,14 @@ const ql=(L,pool,t)=>(L||[]).map((q,k)=>{const d=qDef(q,pool),pr=Math.max(0,qPro
 const ms=STAR_M.map((m,k)=>`<div class="qr ${S.starG[k]?'done':''}"><div class="qt"><b>${m.s} ⭐ · ${m.n}</b><div class="pg"><i style="width:${Math.min(100,S.stars/m.s*100)}%"></i></div></div>${S.starG[k]?`<span class="okc">${ico('check')}</span>`:`<button class="sb ${S.stars>=m.s?'buy':''}" data-do="star:${k}" ${S.stars>=m.s?'':'disabled'}>Nhận</button>`}</div>`).join('');
 return['Nhiệm vụ và phần thưởng',sec('Điểm danh mỗi ngày',ci)+sec(`Nhiệm vụ hôm nay · Ngày ${S.day}`,ql(S.qs.dl,QD,'d'))+sec(`Nhiệm vụ tháng ${calM(S.day)} · còn ${7-((S.day-1)%7)} ngày`,ql(S.qs.ml,QM,'m'))+sec(`Sao thành tích · bạn có ${S.stars} ⭐`,ms+(S.title?`<p class=m>Danh hiệu: <b>${S.title}</b></p>`:''))]},
 bank:()=>{const sv=savTot(),pv=portVal(),fS=v=>v>=1e9?v/1e9+' tỷ':v>=1e6?v/1e6+' tr':v/1e3+'k';
-const term=TERM.map((T,k)=>`<div class="it">${th('','clock')}<div class="nm">${T.n}<small>Lãi suất ${pct(T.r*bankBoost())} cả kỳ (rút trước hạn chỉ hưởng lãi không kỳ hạn)</small><div class="row">${[5e6,2e7,1e8].map(v=>`<button class="sb buy" data-do="dep:${k},${v}" ${S.money<v?'disabled':''}>Gửi ${fS(v)}</button>`).join('')}</div></div></div>`).join('')+S.bank.terms.map((t,k)=>`<div class="it">${th('','lock')}<div class="nm">${fmt(t.a)} · ${t.n}<small>Đáo hạn ngày ${t.e} · còn ${Math.max(0,t.e-S.day)} ngày · lãi dự kiến +${fmt(Math.round(t.a*t.r*bankBoost()))}</small></div><button class="sb" data-do="wd:${k}">Rút</button></div>`).join('');
+const term=TERM.map((T,k)=>`<div class="it">${th('','clock')}<div class="nm">${T.n}<small>Lãi suất ${pct(T.y*bankBoost())}/năm · ${T.d} ngày nhận ${pct(T.r*bankBoost())} (rút trước hạn chỉ hưởng lãi không kỳ hạn)</small><div class="row">${[5e6,2e7,1e8].map(v=>`<button class="sb buy" data-do="dep:${k},${v}" ${S.money<v?'disabled':''}>Gửi ${fS(v)}</button>`).join('')}</div></div></div>`).join('')+S.bank.terms.map((t,k)=>`<div class="it">${th('','lock')}<div class="nm">${fmt(t.a)} · ${t.n}<small>Đáo hạn ngày ${t.e} · còn ${Math.max(0,t.e-S.day)} ngày · lãi dự kiến +${fmt(Math.round(t.a*t.r*bankBoost()))}</small></div><button class="sb" data-do="wd:${k}">Rút</button></div>`).join('');
 const inv=Object.entries(ASSET).map(([k,A])=>{const o=S.px[k],p=o.p,pr=o.h[o.h.length-2]||p,ch=(p-pr)/pr,hd=S.port[k],tr7=(p-o.h[Math.max(0,o.h.length-8)])/o.h[Math.max(0,o.h.length-8)];
 return`<div class="it as"><div class="nm"><b>${k==='GOLD'?'Vàng':k}</b> · ${A.n}<small>${A.sec} · <b>${fmt(p)}</b> <span class="${ch>=0?'up':'dn'}">${ch>=0?'▲':'▼'} ${pct(Math.abs(ch))}</span>${A.div?` · cổ tức ${pct(A.div)}/28 ngày`:''}${perk('invest')?` · 7 ngày: ${tr7>=0?'tăng':'giảm'} ${pct(Math.abs(tr7))}`:''}</small>${hd?`<small>Đang giữ ${hd.q.toLocaleString('vi-VN')} · giá trị ${fmt(Math.round(hd.q*p))} · <span class="${hd.q*p>=hd.c?'up':'dn'}">${hd.q*p>=hd.c?'lãi':'lỗ'} ${fmt(Math.abs(Math.round(hd.q*p-hd.c)))}</span></small>`:''}
 <div class="row">${spark(o.h)}<button class="sb buy" data-do="buyA:${k},1" ${S.money<p*A.lot*1.02?'disabled':''}>Mua ${A.lot>1?A.lot:'1 chỉ'}</button><button class="sb buy" data-do="buyA:${k},${A.lot>1?10:5}" ${S.money<p*A.lot*(A.lot>1?10:5)*1.02?'disabled':''}>Mua ${A.lot>1?A.lot*10:'5 chỉ'}</button>${hd?`<button class="sb" data-do="sellA:${k},all">Bán hết</button>`:''}</div></div></div>`}).join('');
 return['Ngân hàng Tương Lai',`<div class="kpi"><div><small>Tiền mặt</small><b>${fmtM(S.money)}</b></div><div><small>Tiết kiệm</small><b>${fmtM(sv)}</b></div><div><small>Đầu tư</small><b>${fmtM(Math.round(pv))}</b></div><div><small>Dư nợ</small><b class="${S.bank.loan?'dn':''}">${fmtM(S.bank.loan)}</b></div></div>`+
-sec('Tiết kiệm không kỳ hạn',`<p class=m>Lãi suất ${pct(DEMAND*bankBoost())} mỗi ngày, cộng dồn, rút lúc nào cũng được. Số dư: <b>${fmt(S.bank.dem)}</b></p><div class="row">${[1e6,5e6,2e7].map(v=>`<button class="sb" data-do="dep:dem,${v}" ${S.money<v?'disabled':''}>Gửi ${fS(v)}</button>`).join('')}<button class="sb" data-do="dep:dem,all" ${S.money<1e5?'disabled':''}>Gửi hết</button><button class="sb" data-do="wd:dem" ${S.bank.dem?'':'disabled'}>Rút hết</button></div>`)+
+sec('Tiết kiệm không kỳ hạn',`<p class=m>Lãi suất ${pct(DEMAND*365*bankBoost())}/năm, tính theo ngày, rút lúc nào cũng được. Số dư: <b>${fmt(S.bank.dem)}</b></p><div class="row">${[1e6,5e6,2e7].map(v=>`<button class="sb" data-do="dep:dem,${v}" ${S.money<v?'disabled':''}>Gửi ${fS(v)}</button>`).join('')}<button class="sb" data-do="dep:dem,all" ${S.money<1e5?'disabled':''}>Gửi hết</button><button class="sb" data-do="wd:dem" ${S.bank.dem?'':'disabled'}>Rút hết</button></div>`)+
 sec('Tiết kiệm có kỳ hạn',term)+
-sec('Vay vốn kinh doanh',`<p class=m>Hạn mức còn ${fmt(loanLim())} (50% tài sản ròng) · lãi suất ${pct(LOANR*(1-(S.co?.dept?.fin||0)*.1))}/ngày, tính mỗi ngày vào dư nợ.</p><div class="row">${[2e7,1e8,5e8].map(v=>`<button class="sb" data-do="borrow:${v}" ${loanLim()<v?'disabled':''}>Vay ${fS(v)}</button>`).join('')}<button class="sb buy" data-do="repay:all" ${S.bank.loan&&S.money>0?'':'disabled'}>Trả nợ</button></div>`)+
+sec('Hạn mức thấu chi',`<p class=m>Hạn mức còn ${fmt(loanLim())} (20% tài sản ròng, tối đa 1 tỷ) · lãi suất ${pct(LOANR*365*(1-(S.co?.dept?.fin||0)*.1))}/năm, tính theo ngày trên số tiền đã dùng. Thời hạn hạn mức 12 tháng, quá hạn bị chuyển nhóm nợ.</p><div class="row">${[2e7,1e8,5e8].map(v=>`<button class="sb" data-do="borrow:${v}" ${loanLim()<v?'disabled':''}>Dùng ${fS(v)}</button>`).join('')}<button class="sb buy" data-do="repay:all" ${S.bank.loan&&S.money>0?'':'disabled'}>Trả nợ</button></div>`)+
 sec('Đầu tư · cổ phiếu, quỹ, vàng',inv+`<p class=m>Phí giao dịch cổ phiếu ${pct(FEE)}, chênh lệch mua bán vàng ${pct(SPREAD)}. Giá thay đổi mỗi ngày theo mùa, thời tiết, sự kiện. Mọi giá và lãi suất trong game là mô phỏng, không phải lời khuyên đầu tư thật.</p>`)]},
 hq:()=>{if(!S.co)return['Trụ sở tập đoàn',`<p>Khu đất phía đông thành phố dành cho trụ sở công ty của bạn. Thành lập công ty để điều hành nhiều chuỗi kinh doanh, lập phòng ban, mở chi nhánh và xây dựng đế chế riêng.</p>`+btn('Thành lập công ty','found',!canFound()||S.money<5e7,canFound()?'50.000.000 ₫ · trụ sở mọc lên tại đây và cao dần theo quy mô':'Cần hoàn thành giai đoạn 5 hoặc tài sản ròng 150 triệu','pri','crown')];
 const C=S.co,t=coTier(),fr=npcs.map((n,k)=>[n,k]).filter(([,k])=>(S.fr[k]||0)>=9);
@@ -8467,7 +8548,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.37.0';
+const APPV='1.38.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -10798,7 +10879,7 @@ Object.assign(AIC,{loan28:'bank',loanPay28:'check'});
 const bankP28=PANEL.bank;PANEL.bank=function(...a){const r=bankP28(...a);try{const b=bank28();if(!b)return r;const cs=b.cs,cl=cs>=740?'Rất tốt':cs>=670?'Tốt':cs>=580?'Trung bình':'Kém';
  const opts=LOANS28.map((L,i)=>{const pay=Math.ceil(L[1]*(1+L[3]*L[2]/30)/L[2]/1000)*1000;return btn(`${tr(L[0])} · ${fmt(L[1])}`,'loan28:'+i,cs<L[4]||b.inst.length>=3,`${L[2]} ${tr('ngày')} · ${pct(L[3])}/${tr('tháng')} · ${tr('trả')} ${fmt(pay)}/${tr('ngày')} · ${tr('cần điểm')} ${L[4]}`,'','bank')}).join('');
  const cur=b.inst.length?b.inst.map((L,i)=>`<div class="it"><div class="nm">${tr(L.n)} · ${fmt(L.a)}<small>${tr('Còn')} ${L.left} ${tr('kỳ')} × ${fmt(L.pay)}${L.debt?` · <span class="dn">${tr('nợ quá hạn')} ${fmt(L.debt)}</span>`:''}</small></div><button class="sb" data-do="loanPay28:${i}">${tr('Tất toán')}</button></div>`).join(''):`<p class=m>${tr('Chưa có khoản vay trả góp nào.')}</p>`;
- r[1]+=sec('Vay trả góp',`<div class="kpi"><div><small>${tr('Điểm tín dụng')}</small><b>${cs}</b></div><div><small>${tr('Xếp hạng')}</small><b>${tr(cl)}</b></div></div><p class=m>${tr('Trả góp tự động mỗi sáng. Trả đúng hạn và tất toán làm tăng điểm; trễ hạn bị phạt 5% và giảm điểm.')}</p>`+opts+cur)}catch(e){logErr('v28.bankp',e)}return r};
+ if(b.inst.length)r[1]+=sec('Vay trả góp (gói cũ)',`<div class="kpi"><div><small>${tr('Điểm tín dụng')}</small><b>${cs}</b></div><div><small>${tr('Xếp hạng')}</small><b>${tr(cl)}</b></div></div><p class=m>${tr('Trả góp tự động mỗi sáng. Trả đúng hạn và tất toán làm tăng điểm; trễ hạn bị phạt 5% và giảm điểm.')}</p>`+opts+cur)}catch(e){logErr('v28.bankp',e)}return r};
 /* ---------- 9 · a life at a glance ---------- */
 const meP28=PANEL.me;PANEL.me=function(...a){const r=meP28(...a);try{const b=bank28()||{inst:[]},inst=(b.inst||[]).reduce((t,L)=>t+L.pay*L.left+(L.debt||0),0),debt=(S.bank&&S.bank.loan||0)+inst;const net=Math.round((S.money||0)+(typeof savTot==='function'?savTot():0)+(typeof portVal==='function'?portVal():0)-debt);
  const row=(k,v)=>`<div><small>${tr(k)}</small><b>${v}</b></div>`;const ate=Object.keys(S.ate27||{}).length,ck=Object.keys(S.ck||{}).length,pets=(S.pets||[]).length;
@@ -13781,7 +13862,7 @@ function locG42(){if(P.mode!=='in')return null;const id=P.loc;if(id==='pt39'&&V3
 function fadeOn42(m,hard,att){if(V42.fade.has(m))return V42.fade.get(m).t=.35;const o=m.material;if(!o||Array.isArray(o))return;const f=o.clone();f.transparent=true;f.opacity=hard?0:Math.min(o.opacity??1,.16);if(hard)f.visible=false;f.depthWrite=false;m.material=f;const ol=m.children.filter(c=>c.isOL&&c.visible);ol.forEach(c=>c.visible=false);const ah=hard&&att?att.filter(c=>c.visible):[];ah.forEach(c=>c.visible=false);V42.fade.set(m,{o,f,t:.35,ol,ah})}
 function fadeOff42(m,e){m.material=e.o;(e.ol||[]).forEach(c=>c.visible=true);(e.ah||[]).forEach(c=>c.visible=true);try{e.f.dispose()}catch(_){}V42.fade.delete(m)}
 const RC42=new THREE.Raycaster(),FV42=new THREE.Vector3(),FD42=new THREE.Vector3(),FB42=new THREE.Box3();
-function updFade42(dt){for(const[m,e]of V42.fade){e.t-=dt;if(e.t<=0)fadeOff42(m,e)}const g=locG42();if(!g||!P.h)return;V42.fadeT-=dt;if(V42.fadeT>0){for(const[,e]of V42.fade)if(e.keep)e.t=.35;return}V42.fadeT=.15;for(const[,e]of V42.fade)e.keep=0;
+function updFade42(dt){for(const[m,e]of V42.fade){e.t-=dt;if(e.t<=0)fadeOff42(m,e)}const g=locG42();if(!g||!P.h)return;if(typeof V51!=='undefined'&&V51.k>.5)return;V42.fadeT-=dt;if(V42.fadeT>0){for(const[,e]of V42.fade)if(e.keep)e.t=.35;return}V42.fadeT=.15;for(const[,e]of V42.fade)e.keep=0;
  if(g!==V42.fg){V42.fg=g;V42.cand=[];g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh||m.isOL||m.isInstancedMesh||!m.visible||m.userData.nf49)return;for(let o=m;o&&o!==g;o=o.parent)if(o.userData&&o.userData.hum)return;try{FB42.setFromObject(m)}catch(e){return}if(FB42.isEmpty())return;const sy=FB42.max.y-FB42.min.y,sx=FB42.max.x-FB42.min.x,sz=FB42.max.z-FB42.min.z;if(sy<1.3&&FB42.min.y<2.4)return;if(sx>40&&sz>40)return;V42.cand.push({m,c:FB42.getCenter(new THREE.Vector3()),b:FB42.clone()})});try{att42(g)}catch(e){}}
  const cp=cam.position,px=P.x,pz=P.z;FD42.set(px-cp.x,0,pz-cp.z);const L=FD42.length()||1;FD42.divideScalar(L);
  for(const k of V42.cand){const m=k.m;if(!m.visible)continue;const b=k.b,dx=k.c.x-px,dz=k.c.z-pz,front=-(dx*FD42.x+dz*FD42.z);
@@ -14150,9 +14231,9 @@ function pos49(cfg){/* cfg: {title,n,basket(i)->[[name,price,qty,key]], pay(line
  const tot=()=>{const s=scanned.reduce((a,l)=>a+l[1]*l[2],0);return useP&&promo?Math.round(s*(1-promo.d)/1000)*1000:s};
  const raw=()=>lines.reduce((a,l)=>a+l[1]*l[2],0);
  const place=()=>{if(cfg.stand){P.x=cfg.stand[0];P.z=cfg.stand[1];P.ry=cfg.stand[2]}if(P.h)P.h.pose='till49'};
- const nextC=()=>{custOut49(cust);cust=null;if(i>=cfg.n)return fin();lines=cfg.basket(i)||[];if(!lines.length){toast(tr('Không còn hàng để bán.'));return fin()}scanned=[];useP=false;given=0;phase=0;t=T0;
+ const nextC=()=>{custOut49(cust);cust=null;try{V51.focus=null}catch(e){}if(i>=cfg.n)return fin();lines=cfg.basket(i)||[];if(!lines.length){toast(tr('Không còn hàng để bán.'));return fin()}scanned=[];useP=false;given=0;phase=0;t=T0;
   const s=raw();const pr=[{n:'Thẻ thành viên giảm 5%',d:.05,ok:()=>true},{n:'Hóa đơn từ 200.000 ₫ giảm 10%',d:.1,ok:x=>x>=200000},{n:'Mua từ 3 món giảm 8%',d:.08,ok:()=>lines.reduce((a,l)=>a+l[2],0)>=3}];promo=Math.random()<.55?pick(pr):null;
-  if(cfg.cust){cust=Q.shift()||custIn49(cfg.cust[0],cfg.cust[1],cfg.cust[2],cfg.parent);if(cust){cust.g.position.set(cfg.cust[0],0,cfg.cust[1]);cust.g.rotation.y=cfg.cust[2]}if(cfg.q){const want=Math.min(cfg.q.length,cfg.n-i-1);while(Q.length<want){const h=custIn49(0,0,0,cfg.parent);if(!h)break;Q.push(h)}while(Q.length>want)custOut49(Q.pop());Q.forEach((h,j)=>{h.g.position.set(cfg.q[j][0],0,cfg.q[j][1]);h.g.rotation.y=cfg.cust[2]+(j?.35:.15)})}}place();draw()};
+  if(cfg.cust){cust=Q.shift()||custIn49(cfg.cust[0],cfg.cust[1],cfg.cust[2],cfg.parent);if(cust){cust.g.position.set(cfg.cust[0],0,cfg.cust[1]);cust.g.rotation.y=cfg.cust[2]}if(cfg.q){const want=Math.min(cfg.q.length,cfg.n-i-1);while(Q.length<want){const h=custIn49(0,0,0,cfg.parent);if(!h)break;Q.push(h)}while(Q.length>want)custOut49(Q.pop());Q.forEach((h,j)=>{h.g.position.set(cfg.q[j][0],0,cfg.q[j][1]);h.g.rotation.y=cfg.cust[2]+(j?.35:.15)})}}place();try{if(cust){cust.g.updateMatrixWorld(true);const v=new THREE.Vector3();cust.g.getWorldPosition(v);v.y+=1.05;V51.focus=v}}catch(e){}draw()};
  const draw=()=>{ho.textContent=`${tr(cfg.title)} · ${i+1}/${cfg.n}`;ht.textContent=Math.ceil(t)+'s';
   if(phase===0){R.innerHTML=`<p class=m>${tr('Chạm từng món để quét mã')}${promo?` · <b class="p49p">${tr(promo.n)}</b>`:''}</p><div class="p49it">${lines.map((l,j)=>`<button data-j="${j}" class="${scanned.includes(l)?'on':''}">${tr(l[0])}${l[2]>1?' ×'+l[2]:''}</button>`).join('')}</div><div class="p49bill">${scanned.map(l=>`<p><span>${tr(l[0])} ×${l[2]}</span><b>${fmt(l[1]*l[2])}</b></p>`).join('')}${useP&&promo?`<p class="p49p"><span>${tr(promo.n)}</span><b>−${fmt(raw()-tot())}</b></p>`:''}<p class="p49s"><span>${tr('Tổng cộng')}</span><b>${fmt(tot())}</b></p></div>`;
    A.innerHTML=`${promo?`<button data-p class="${useP?'on':''}">${tr(useP?'Bỏ khuyến mãi':'Áp khuyến mãi')}</button>`:''}<button data-pay ${scanned.length<lines.length?'disabled':''}>${tr('Thu tiền')}</button>`;K.textContent=tr('Chỉ áp khuyến mãi khi hóa đơn đủ điều kiện. Quét thiếu món thì không thu tiền được.');
@@ -14169,9 +14250,9 @@ function pos49(cfg){/* cfg: {title,n,basket(i)->[[name,price,qty,key]], pay(line
    try{cfg.pay({tv,lost,tip,lines},ok,sp)}catch(e){logErr('v49.pay',e)}if(lost)S.money=Math.max(0,S.money-lost);
    if(ok){toast(tip?trf49('Chuẩn xác! Khách để lại tiền tip +{v}',{v:fmt(tip)}):tr('Chuẩn xác!'));sfx('coin');if(cust)try{fx(tr(pick(['Cảm ơn nhé!','Nhanh quá!','Lần sau lại ghé!'])),0,0,0,'bub',2,cust.g)}catch(e){}}else toast(msg||tr('Có sai sót ở quầy.'))}
   i++;adv(cfg.min||6);setTimeout(nextC,ok?500:900);phase=9;R.innerHTML='';A.innerHTML=''};
- const fin=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null;ovlClose27(true);try{cfg.fin(sum)}catch(e){logErr('v49.fin',e)}};
+ const fin=()=>{clearInterval(iv);try{V51.focus=null}catch(e){}V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null;ovlClose27(true);try{cfg.fin(sum)}catch(e){logErr('v49.fin',e)}};
  iv=setInterval(()=>{if(phase>1)return;t-=.25;if(t<=0){phase=9;settle(true)}else ht.textContent=Math.ceil(t)+'s'},250);
- V27.ovl.stop=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null};nextC()}
+ V27.ovl.stop=()=>{clearInterval(iv);try{V51.focus=null}catch(e){}V49.side=.5;V49.el=.3;qOut();custOut49(cust);cust=null};nextC()}
 /* the player's own shop: real goods from the shelves */
 function shopPos49(){if(!S.shop)return;const st=S.shop.stock;if(!Object.keys(st).some(k=>st[k]>0))return toast(tr('Kệ đang trống. Hãy nhập hàng trước.'));const h=hr();if(h<6||h>=22)return toast(tr('Tiệm mở quầy từ 6:00 đến 22:00.'));if(S.energy<10)return toast(tr('Bạn mệt quá rồi.'));
  const o=INT.shop.o;const pr=k=>Math.max(1000,Math.round(price(k)*PS.m[S.shop.ps]*(1+S.rep/300)*(1+.03*(lv(S.skills.biz)-1))/1000)*1000);
@@ -14190,7 +14271,7 @@ function jobPos49(kind){const h=hr();if(h<7||h>=21)return toast(tr('Ca thu ngân
   fin:s=>{const tot=(V49.jp&&V49.jp.w)||0;V49.jp={w:0};S.energy=Math.max(0,S.energy-14);S.worked=true;bump&&bump('shift');cheer('Hết ca thu ngân',trf49('{a}/{b} khách hài lòng · thu nhập +{v}',{a:s.ok,b:s.ok+s.bad,v:fmt(tot)}),s.bad?1:2)}})}
 /* ---------- 7 · details that make each room feel used: registers, card readers, cartons, signs ---------- */
 function props49(){const B=INT.bakery;if(B&&B.g&&!B.p49){B.p49=1;const g=B.g;box(g,.5,.32,.42,'#3b3f45',3.55,1,2,.04).userData.nf49=1;const sc=boxD(g,.36,.24,.03,'#20252b',3.55,1.36,1.92,.01);sc.rotation.x=-.35;addD(g,rb(.3,.18,.01,.005),mat('#9fd4c9',{emissive:'#6fbfae',emissiveIntensity:.6}),3.55,1.48,1.9).rotation.x=-.35;boxD(g,.14,.04,.2,'#262a30',3.1,1,2.1,.01)}
- const H=INT.shop;if(H&&H.g&&!H.p49){H.p49=1;const g=H.g;const sc=boxD(g,.4,.26,.03,'#20252b',3.2,1.42,1.62,.01);sc.rotation.x=-.3;addD(g,rb(.34,.2,.01,.005),mat('#a6d1ff',{emissive:'#6fa6e8',emissiveIntensity:.6}),3.2,1.55,1.6).rotation.x=-.3;boxD(g,.12,.05,.2,'#262a30',2.6,1,1.9,.01);boxD(g,.06,.14,.06,'#e9c46a',2.4,1,1.75,.01);
+ const H=INT.shop;if(H&&H.g&&!H.p49){H.p49=1;const g=H.g;const sc=boxD(g,.4,.26,.03,'#20252b',3.62,1.1,1.62,.01);sc.rotation.x=-.3;addD(g,rb(.34,.2,.01,.005),mat('#a6d1ff',{emissive:'#6fa6e8',emissiveIntensity:.6}),3.62,1.23,1.6).rotation.x=-.3;boxD(g,.12,.05,.2,'#262a30',2.6,1,1.9,.01);boxD(g,.06,.14,.06,'#e9c46a',2.4,1,1.75,.01);
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.42),new THREE.MeshBasicMaterial({map:sign49(tr('Thu ngân')),transparent:true}));sg.position.set(3.1,2.7,1.8);sg.userData.nf49=1;g.add(sg);try{dockVis49()}catch(e){}}}
 function sign49(t){const c=document.createElement('canvas');c.width=256;c.height=76;const x=c.getContext('2d');x.fillStyle='#2f6f5e';x.beginPath();x.roundRect(4,4,248,68,18);x.fill();x.fillStyle='#fff';x.font='700 32px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,40);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;return tx}
 /* ---------- 8 · spots and menu entries ---------- */
@@ -14207,7 +14288,6 @@ Object.assign(AIC,{pos49:'coin',dock49:'box',jpos49:'coin',cam49:'camera'});
 {const _p=PANEL.shop;PANEL.shop=(...a)=>{const r=_p(...a);try{if(r&&S.shop&&P.mode==='in'&&P.loc==='shop'){const dl=dockList49();r[1]=sec('Đứng quầy và nhận hàng',btn('Đứng quầy thu ngân','pos49',false,'Quét hàng, áp khuyến mãi, thối tiền đúng · có tiền tip','pri','coin')+(dl.length?btn(dl.some(o=>!o.ck)?`${tr('Kiểm đếm hàng giao')} · ${dl.length}`:`${tr('Xếp hàng lên kệ')} · ${dl.length}`,'dock49',false,dl.some(o=>!o.ck)?'Hàng chưa kiểm thì chưa bán được':'Hàng ở kho chưa lên kệ thì chưa bán được','','box'):''))+r[1]}}catch(e){}return r}}
 {const _p=PANEL.bakery;PANEL.bakery=(...a)=>{const r=_p(...a);try{if(r&&P.mode==='in'&&P.loc==='bakery')r[1]=sec('Đứng quầy',btn('Làm thu ngân tiệm bánh · 6 khách','jpos49:bakery',false,'Tính tiền, áp khuyến mãi, thối tiền đúng','','coin'))+r[1]}catch(e){}return r}}
 {const _p=PANEL.jolli;PANEL.jolli=(...a)=>{const r=_p(...a);try{if(r&&P.loc==='jolli')r[1]=r[1]+sec('Đứng quầy',btn('Làm thu ngân Jollibii · 6 khách','jpos49:jolli',false,'Tính tiền nhanh, đúng để được thêm tip','','coin'))}catch(e){}return r}}
-{const _p=PANEL.sys;PANEL.sys=(...a)=>{const r=_p(...a);try{if(r&&r[1])r[1]+=sec('Góc máy',btn(cam49On()?'Góc máy cận cảnh khi làm việc: bật':'Góc máy cận cảnh khi làm việc: tắt','cam49',false,'Máy quay tiến sát sau vai nhân vật mỗi khi bạn làm một việc','','camera'))}catch(e){}return r}}
 /* ---------- updater ---------- */
 function updV49(dt){if(!S)return;if(!V49.init&&INT.shop&&INT.bakery){V49.init=1;for(const id of['home','bakery','pottery','office','shop'])try{room49(id)}catch(e){logErr('v49.room.'+id,e)}try{props49()}catch(e){logErr('v49.props',e)}try{spots49()}catch(e){logErr('v49.spots',e)}}
  updWalls49(dt);if(P.mode==='in'&&P.loc==='shop'){V49.dt=(V49.dt||0)+dt;if(V49.dt>2){V49.dt=0;const n=dockList49().length;if(n!==V49.dn){V49.dn=n;dockVis49()}}}}
@@ -14240,7 +14320,7 @@ function flServe50(){try{closeSheet()}catch(e){}if(P.loc!=='flower'||!ZONES.flow
  const ho=d.querySelector('.p49o'),ht=d.querySelector('.p49t'),R=d.querySelector('.p49r'),A=d.querySelector('.p49a'),K=d.querySelector('.kh27');
  const price=b=>Math.round(b.v*(req&&b.sty===req.sty?1.15:1)*m/1000)*1000;
  const next=()=>{custOut49(cust);cust=null;if(i>=N||!L.bq.length)return fin();const oc=pick(OCC50),base=(STY29[oc[1]].base||60000);const ref=L.bq.filter(b=>b.sty===oc[1]).map(b=>b.v*m);const mid=ref.length?ref.reduce((a,b)=>a+b,0)/ref.length:base*8*m;
-  req={oc:oc[0],sty:oc[1],bud:Math.round(mid*rand(.85,1.5)/10000)*10000};pick50=null;given=0;phase=0;t=40;cust=custIn49(o.x+4.75,o.z+2.95,Math.PI,null);if(P.h)P.h.pose='till49';draw()};
+  req={oc:oc[0],sty:oc[1],bud:Math.round(mid*rand(.85,1.5)/10000)*10000};pick50=null;given=0;phase=0;t=40;cust=custIn49(o.x+4.75,o.z+2.95,Math.PI,null);try{V51.focus=new THREE.Vector3(o.x+4.75,1.05,o.z+2.95)}catch(e){}if(P.h)P.h.pose='till49';draw()};
  const draw=()=>{ho.textContent=`${tr('Phục vụ khách mua hoa')} · ${i+1}/${N}`;ht.textContent=Math.ceil(t)+'s';
   if(phase===0){R.innerHTML=`<p class="p49q">“${trf49('Mình cần hoa cho dịp: {oc}. Ngân sách khoảng {b}.',{oc:tr(req.oc),b:fmt(req.bud)})}”</p><div class="p49bq">${L.bq.map((b,j)=>`<button data-b="${j}"><b>${tr(STY29[b.sty].n)}</b><span>${'★'.repeat(b.q)}${'☆'.repeat(3-b.q)} · ${fmt(price(b))}</span></button>`).join('')}</div>`;
    A.innerHTML=`<button data-no>${tr('Xin lỗi, tiệm chưa có')}</button>`;K.textContent=tr('Chọn kiểu hoa hợp dịp và không vượt ngân sách. Đúng kiểu khách trả thêm 15%.');
@@ -14255,15 +14335,162 @@ function flServe50(){try{closeSheet()}catch(e){}if(P.loc!=='flower'||!ZONES.flow
   if(given>need)S.money=Math.max(0,S.money-(given-need));if(ok){res.ok++;const tip=pick50.q>=3&&t>20?Math.round(tv*.08/1000)*1000:0;if(tip){S.money+=tip;res.rev+=tip}S.rep=Math.min(100,(S.rep||0)+.3);toast(tip?trf49('Chuẩn xác! Khách để lại tiền tip +{v}',{v:fmt(tip)}):tr('Chuẩn xác!'));sfx('coin');if(cust)fx(tr(pick(['Đẹp quá, gói giúp mình nhé!','Đúng thứ mình cần!','Người ấy sẽ thích lắm!'])),0,0,0,'bub',2.4,cust.g)}
   else{res.bad++;toast(given>need?trf49('Bạn thối dư {v}',{v:fmt(given-need)}):trf49('Bạn thối thiếu {v}, khách phàn nàn',{v:fmt(need-given)}))}end()};
  const end=()=>{phase=9;R.innerHTML='';A.innerHTML='';i++;adv(12);setTimeout(next,800)};
- const fin=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;custOut49(cust);cust=null;ovlClose27(true);S.energy=Math.max(0,S.energy-8);cheer('Hết lượt phục vụ',trf49('{a}/{b} khách hài lòng · doanh thu {v}',{a:res.ok,b:res.ok+res.bad,v:fmt(res.rev)}),res.bad?1:2)};
+ const fin=()=>{clearInterval(iv);try{V51.focus=null}catch(e){}V49.side=.5;V49.el=.3;custOut49(cust);cust=null;ovlClose27(true);S.energy=Math.max(0,S.energy-8);cheer('Hết lượt phục vụ',trf49('{a}/{b} khách hài lòng · doanh thu {v}',{a:res.ok,b:res.ok+res.bad,v:fmt(res.rev)}),res.bad?1:2)};
  iv=setInterval(()=>{if(phase>1)return;t-=.25;if(t<=0){phase=9;res.bad++;toast(tr('Khách chờ lâu quá nên bỏ đi.'));end()}else ht.textContent=Math.ceil(t)+'s'},250);
- V27.ovl.stop=()=>{clearInterval(iv);V49.side=.5;V49.el=.3;custOut49(cust);cust=null};next()}
+ V27.ovl.stop=()=>{clearInterval(iv);try{V51.focus=null}catch(e){}V49.side=.5;V49.el=.3;custOut49(cust);cust=null};next()}
 Object.assign(DO,{flServe50:()=>{closeSheet();const o=ZONES.flower&&ZONES.flower.o;if(!o)return;walkThen(o.x+4.75,o.z+1.15,flServe50)}});AIC.flServe50='coin';
 {const _p=PANEL.flower;if(_p)PANEL.flower=(...a)=>{const r=_p(...a);try{if(r&&P.loc==='flower')r[1]=sec('Phục vụ tận quầy',btn('Tư vấn và bán hoa cho khách','flServe50',!fl29().bq.length,'Nghe dịp tặng, chọn đúng kiểu hoa, thối tiền đúng','pri','coin'))+r[1]}catch(e){}return r}}
 /* ---------- updater ---------- */
 function updV50(dt){if(!S)return;if(!V50.init&&INT.office){V50.init=1;try{offScr50()}catch(e){logErr('v50.scr',e)}try{spot27('flower',3.6,1.6,.9,'Tư vấn và bán hoa cho khách','coin',()=>flServe50(),()=>fl29().bq.length>0)}catch(e){}}
  if(P.mode==='in'&&P.loc==='office'&&V50.scr.length){V50.t+=dt;if(V50.t>1.2){V50.t=0;scrDraw50(V50.scr[ri(3)])}}}
 SAFEU.push(SAFE(updV50,'v50'));
+
+/* ================= v1.38 · see it through your character's eyes; sauna löyly; livelier people ================= */
+const V51={k:0,hid:false,focus:null,btn:null,chips:null,gz:new Map()};
+const camMode51=()=>{let m;try{m=localStorage.getItem('kn_cam49')}catch(e){}return m==='0'?'off':m==='1'||m==='tp'?'tp':'fp'};
+const CAMN51={fp:'Góc nhìn nhân vật',tp:'Góc máy sau vai',off:'Góc nhìn toàn cảnh'};
+function setCam51(m){try{localStorage.setItem('kn_cam49',m==='off'?'0':m)}catch(e){}}
+/* is the character doing something right now (whatever the camera choice) */
+function act51(){if(!S||!P.h)return false;if(!$('title').hidden||(typeof deco!=='undefined'&&deco.on)||(typeof FREE!=='undefined'&&FREE.on)||overview)return false;const p=P.h.pose;if(!p||(NOCAM49.has(p)&&p!=='soak'))return false;return !!(P.lock||(typeof SEAT!=='undefined'&&SEAT))}
+/* ---------- 1 · first-person: the camera sits at the character's eyes and looks at the work ---------- */
+const E51=new THREE.Vector3(),E52=new THREE.Vector3(),F51=new THREE.Vector3(),T51=new THREE.Vector3(),T52=new THREE.Vector3(),C51=new THREE.Vector3();
+/* never look out from inside a wall, an urn or a cupboard: step back a little, or fall back to the over-the-shoulder view */
+const RC51=new THREE.Raycaster();
+function hits51(g,o,d,far){RC51.set(o,d);RC51.near=0;RC51.far=far;const out=[];for(const c of g.children){if(!c.visible)continue;let L=[];try{L=RC51.intersectObject(c,true)}catch(x){}for(const h of L){let ok=h.object.isMesh&&!h.object.isOL&&!(h.object.material&&h.object.material.transparent);for(let q=h.object;q&&ok;q=q.parent)if(q===P.h.g||!q.visible||(q.userData&&q.userData.hum))ok=false;if(ok)out.push(h)}}return out.sort((a,b)=>a.distance-b.distance)}
+/* blocked when something is right at the face, or when the eye is inside a solid (seen from outside only) */
+function clear51(e,f){const g=(typeof locG42==='function'&&locG42())||world,a=hits51(g,e,f,1.6);if(a.length&&a[0].distance<.75)return false;const seen=new Set(a.map(h=>h.object));return !hits51(g,e.clone().addScaledVector(f,1.6),f.clone().negate(),1.6).some(h=>!seen.has(h.object))}
+/* big things people stand right in front of: where to look, and how far the eye should stay from their middle */
+const PROP51={chua:[[0,1.25,4,2.6],[-5.6,1.5,14.2,1.9],[-9,1.9,14,2.1]]};
+function prop51(){const Z=ZONES[P.loc],L=PROP51[P.loc];if(!Z||!L||SEAT||!P.lock||V51.busy||V27.ovl)return null;let b=null,bd=2.9;for(const q of L){const d=Math.hypot(P.x-Z.o.x-q[0],P.z-Z.o.z-q[2]);if(d<bd){bd=d;b=q}}if(!b)return null;const at=new THREE.Vector3(Z.o.x+b[0],b[1],Z.o.z+b[2]);if(bd>.2)P.ry=Math.atan2(at.x-P.x,at.z-P.z);return{at,r:b[3]}}
+/* a job started without a direction: turn to the nearest thing around you, which is what you came to use */
+function face51(){const g=typeof locG42==='function'&&locG42();if(!g||SEAT||V51.focus||V51.busy||V27.ovl)return;const o=new THREE.Vector3(P.x,(P.y||0)+.75,P.z),dir=a=>new THREE.Vector3(Math.sin(a),0,Math.cos(a));if(hits51(g,o,dir(P.ry||0),1.5).length)return;let b=null,bd=9;for(let i=1;i<12;i++){const a=(P.ry||0)+i*Math.PI/6,h=hits51(g,o,dir(a),2.1)[0];if(h&&h.distance<bd){bd=h.distance;b=a}}if(b!=null)P.ry=b}
+function probe51(){const h=P.h;h.g.updateMatrixWorld(true);const e=new THREE.Vector3(),e2=new THREE.Vector3();h.eyes[0].getWorldPosition(e);h.eyes[1].getWorldPosition(e2);e.add(e2).multiplyScalar(.5);const m=h.g.matrixWorld.elements,f=new THREE.Vector3(m[8],0,m[10]).normalize();
+ for(const back of[0,.35,.7,1.1]){if(clear51(e.clone().addScaledVector(f,-back),f))return back}return -1}
+function fp51(dt){let want=act51()&&camMode51()==='fp'&&P.h.pose!=='feed';if(want){if(!V51.was){V51.was=1;V51.pT=0;V51.look=null;V51.back=0;try{V51.prop=prop51();if(!V51.prop)face51()}catch(e){}}V51.pT-=(dt||.016);if(V51.pT<=0&&!V51.focus&&!V51.busy&&!V51.prop){V51.pT=1.2;try{V51.back=probe51()}catch(e){V51.back=0}}if(V51.back<0)want=false}else{V51.was=0;if(V51.k<.02)V51.prop=null}
+ V51.k+=((want?1:0)-V51.k)*Math.min(1,(dt||.016)*6);if(V51.k<.003){V51.k=0;if(P.h&&!P.h.b.visible)P.h.b.visible=true;if(V51.hid&&P.h){P.h.head.visible=true;V51.hid=false}return}
+ const h=P.h;if(!h)return;h.g.updateMatrixWorld(true);h.eyes[0].getWorldPosition(E51);h.eyes[1].getWorldPosition(E52);E51.add(E52).multiplyScalar(.5);
+ const m=h.g.matrixWorld.elements;F51.set(m[8],0,m[10]).normalize();E51.addScaledVector(F51,.1-Math.max(0,V51.back||0));E51.y+=.02;
+ const onsen=P.loc==='spa'&&h.pose==='soak'&&Math.hypot(P.x-SPA_O.x+3,P.z-SPA_O.z+3)<7;const pr=V51.prop;if(pr){const dx=E51.x-pr.at.x,dz=E51.z-pr.at.z,dd=Math.hypot(dx,dz)||1;if(dd<pr.r){E51.x=pr.at.x+(dd>.3?dx/dd:-F51.x)*pr.r;E51.z=pr.at.z+(dd>.3?dz/dd:-F51.z)*pr.r}}const fc=V51.focus||(pr&&pr.at)||(inSauna51()?STONE51().setY(1.05):onsen?new THREE.Vector3(SPA_O.x-3,.75,SPA_O.z-3):null);if(fc)T51.copy(fc);else{T51.copy(E51).addScaledVector(F51,1.7);T51.y-=(SEAT?.55:.8)}
+ if(!V51.look||V51.k<.05)V51.look=T51.clone();else V51.look.lerp(T51,Math.min(1,(dt||.016)*4));T51.copy(V51.look);
+ const k=V51.k*V51.k*(3-2*V51.k);C51.copy(cam.position);T52.set(P.x,(P.y||0)+1.1,P.z);
+ cam.position.lerpVectors(C51,E51,k);T52.lerp(T51,k);cam.lookAt(T52);
+ const hide=k>.55;if(hide!==V51.hid){h.head.visible=!hide;V51.hid=hide}const far=hide&&(V51.prop||(V51.back||0)>.2);if(h.b.visible===!!far)h.b.visible=!far;}
+{const _u=updCam;updCam=function(dt,snap){_u(dt,snap);try{fp51(dt)}catch(e){logErr('v51.fp',e)}}}
+/* keep the old two-way switch in Settings, now with three choices */
+DO.cam49=()=>{const n={fp:'tp',tp:'off',off:'fp'}[camMode51()];setCam51(n);toast(`${tr('Góc nhìn khi làm việc')}: ${tr(CAMN51[n])}`);try{render()}catch(e){}};
+{const _p=PANEL.sys;PANEL.sys=(...a)=>{const r=_p(...a);try{if(r&&r[1])r[1]+=sec('Góc nhìn khi làm việc',btn(`${tr('Đang dùng')}: ${tr(CAMN51[camMode51()])}`,'cam49',false,'Chạm để đổi: nhân vật → sau vai → toàn cảnh. Khi đang làm việc cũng có nút đổi nhanh ở cạnh trái màn hình.','','camera'))}catch(e){}return r}}
+/* ---------- 2 · quick switch and in-action buttons, shown only while you are doing something ---------- */
+const CHIP51=[];/* {id,label,ok:()=>bool,fn} */
+function ui51(){if(V51.btn)return;const b=document.createElement('button');b.id='cam51';b.type='button';b.onclick=e=>{e.stopPropagation();DO.cam49();ui51sync(true)};document.body.appendChild(b);V51.btn=b;
+ const c=document.createElement('div');c.id='chip51';document.body.appendChild(c);V51.chips=c;['pointerdown','touchstart'].forEach(ev=>{b.addEventListener(ev,e=>e.stopPropagation(),{passive:true});c.addEventListener(ev,e=>e.stopPropagation(),{passive:true})})}
+function ui51sync(force){ui51();const on=act51();V51.btn.hidden=!on;if(on){const m=camMode51();const t=tr(CAMN51[m]);if(force||V51.btn.dataset.m!==m){V51.btn.dataset.m=m;V51.btn.innerHTML=`<i>${m==='fp'?'◉':m==='tp'?'◐':'◯'}</i><span>${t}</span>`}}
+ const L=on?CHIP51.filter(c=>{try{return c.ok()}catch(e){return false}}):[];const sig=L.map(c=>c.id).join(',');if(sig!==V51.chips.dataset.s||force){V51.chips.dataset.s=sig;V51.chips.innerHTML=L.map(c=>`<button data-c="${c.id}">${tr(c.label)}</button>`).join('');V51.chips.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=CHIP51.find(x=>x.id===b.dataset.c);if(c)try{c.fn()}catch(er){logErr('v51.chip',er)}})}V51.chips.hidden=!L.length}
+/* ---------- 3 · the sauna: ladle water onto the hot stones (löyly) ---------- */
+const STONE51=()=>new THREE.Vector3(SPA_O.x+9.2,.95,SPA_O.z-3.85);
+function inSauna51(){return SEAT&&P.loc==='spa'&&Math.abs(P.x-(SPA_O.x+6.2))<.6&&Math.abs(P.z-(SPA_O.z-6.45))<.6}
+const STEAM51=[];
+function puffTex51(){if(V51.pt)return V51.pt;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.45,'rgba(255,255,255,.38)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return V51.pt=new THREE.CanvasTexture(c)}
+function steam51(at,n){for(let i=0;i<n;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex51(),transparent:true,opacity:0,depthWrite:false,color:'#f6f2ec'}));m.position.set(at.x+rand(-.3,.3),at.y+rand(0,.12),at.z+rand(-.25,.25));m.userData={v:new THREE.Vector3(rand(-.12,.12),rand(.3,.75),rand(-.12,.12)),t:-rand(0,.7),l:rand(2.2,3.8),s:rand(.45,.8)};m.scale.setScalar(m.userData.s);world.add(m);STEAM51.push(m)}}
+/* your own hand and the ladle, drawn in front of the camera while you look through your character's eyes */
+function hand51(){const g=new THREE.Group(),sk=(S.look&&S.look.skin)||'#e8b48f';const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.34,6,14),mat(sk));arm.rotation.x=1.25;arm.position.set(.02,-.05,.2);g.add(arm);
+ const fist=new THREE.Mesh(new THREE.SphereGeometry(.062,18,14),mat(sk));fist.scale.set(1,.85,1.15);fist.position.set(0,.02,-.01);g.add(fist);for(let i=0;i<4;i++){const f=new THREE.Mesh(new THREE.CapsuleGeometry(.015,.045,4,8),mat(sk));f.position.set(-.012,.05,-.045+i*.03);f.rotation.z=1.35;g.add(f)}
+ const L=new THREE.Group();g.add(L);const wd=mat('#a8774a',{map:TX.wood});const hd=new THREE.Mesh(new THREE.CylinderGeometry(.014,.017,.62,10),wd);hd.rotation.x=Math.PI/2;hd.position.set(0,.02,-.3);L.add(hd);const cup=new THREE.Mesh(new THREE.CylinderGeometry(.085,.066,.1,20,1,true),mat('#8a5c38',{map:TX.wood,side:THREE.DoubleSide}));cup.position.set(0,0,-.68);L.add(cup);const bt=new THREE.Mesh(new THREE.CircleGeometry(.066,20),mat('#8a5c38'));bt.rotation.x=-Math.PI/2;bt.position.set(0,-.045,-.68);L.add(bt);
+ const wt=new THREE.Mesh(new THREE.CircleGeometry(.076,20),mat('#a9d8e6',{transparent:true,opacity:.8}));wt.rotation.x=-Math.PI/2;wt.position.set(0,.03,-.68);L.add(wt);g.traverse(m=>{if(m.isMesh){m.userData.ol=0;m.userData.nf49=1;m.castShadow=false}});g.userData={L,wt,cup};return g}
+const ez51=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+/* walk to the stove, fill the ladle at the bucket, pour it over the stones; if you were on the bench you sit back down afterwards */
+function ladle51(){if(V51.busy||P.loc!=='spa'||P.lock&&!SEAT)return;V51.busy=1;const h=P.h,st=STONE51(),seat=SEAT,keep=seat?{x:seat.x,z:seat.z,y:seat.y,ry:seat.ry,pose:seat.pose}:null,pos=[P.x,P.z,P.y||0,P.ry];
+ const sx=SPA_O.x+7.85,sz=SPA_O.z-5.1,ry=Math.atan2(st.x-sx,st.z-sz);const put=(x,z,y,r,ps)=>{P.x=x;P.z=z;P.y=y;P.ry=r;h.pose=ps;if(seat&&SEAT===seat){seat.x=x;seat.z=z;seat.y=y;seat.ry=r;seat.pose=ps}};
+ const lk0=P.lock;P.lock=true;put(sx,sz,0,ry,'ladle51');const bk=new THREE.Vector3(SPA_O.x+8.3,.3,SPA_O.z-3.65);V51.focus=bk.clone().setY(.45);V51.lad={t:0,g:hand51(),st,bk,done:0,end:()=>{V51.focus=null;P.lock=lk0;if(P.loc==='spa'){if(keep&&SEAT===seat)put(keep.x,keep.z,keep.y,keep.ry,keep.pose);else{h.pose=null;if(!seat)P.ry=ry}}else h.pose=null;V51.busy=0}};scene.add(V51.lad.g);sfx('splash')}
+const OF51=new THREE.Vector3();
+function updLadle51(dt){const A=V51.lad;if(!A)return;A.t+=Math.min(dt,.05);const t=A.t,g=A.g,u=g.userData;
+ /* 0–0.9 dip into the bucket · 0.9–1.7 carry to the stones · 1.7–2.5 tip · 2.5–3.4 lower the hand and watch the steam */
+ const dip=Math.sin(Math.min(1,t/.9)*Math.PI),mv=ez51((t-.9)/.8),tip=ez51((t-1.7)/.5),bye=ez51((t-2.7)/.6);
+ if(t>.75)V51.focus.lerp(OF51.copy(A.st).setY(1.02),Math.min(1,dt*5));
+ u.wt.visible=t>.5&&tip<.6;g.visible=V51.k>.5;g.position.copy(cam.position);g.quaternion.copy(cam.quaternion);
+ g.translateX(.2-.1*mv);g.translateY(-.24-.16*dip*(1-mv)+.05*mv-.5*bye);g.translateZ(-.5-.12*dip-.12*mv);g.rotateX(-.35*dip*(1-mv)+.1*mv);u.L.rotation.z=1.75*tip*(1-bye);
+ if(tip>.35&&t<2.6){A.dr=(A.dr||0)+dt;if(A.dr>.03){A.dr=0;const d=new THREE.Mesh(V51.dg||(V51.dg=new THREE.SphereGeometry(.02,8,6)),V51.dm||(V51.dm=mat('#bfe6f2',{transparent:true,opacity:.85})));d.userData={drop:1,v:new THREE.Vector3(rand(-.1,.1),-.3,rand(-.1,.1)),t:0,l:.5};if(g.visible)u.cup.getWorldPosition(d.position);else d.position.set(A.st.x,A.st.y+.5,A.st.z);d.position.x+=rand(-.04,.04);world.add(d);STEAM51.push(d)}}
+ if(!A.done&&t>2){A.done=1;steam51(A.st,26);sfx('sizzle51');S.mood=Math.min(100,(S.mood||0)+3);V51.heat=(V51.heat||0)+1;toast(V51.heat>=4?tr('Nóng quá rồi! Nên ra ngoài uống nước và nghỉ một lát.'):tr(pick(['Xèo… hơi nóng bốc lên phủ kín phòng, da nóng ran.','Đá muối reo lên, làn hơi ấm ôm lấy cả người.','Hơi nước cuộn lên trần gỗ, mồ hôi túa ra.'])));if(V51.heat>=4)S.energy=Math.max(0,S.energy-4)}
+ if(t>3.8){scene.remove(g);V51.lad=null;try{A.end()}catch(e){V51.busy=0;P.lock=false}}}
+/* a real hiss: filtered noise that fades out */
+{const _s=sfx;sfx=function(k,...r){if(k!=='sizzle51')return _s(k,...r);try{if(!AU.ctx||!AU.on||AU.ctx.state!=='running')return;const c=AU.ctx,n=c.sampleRate*1.8|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.8);const q=c.createBufferSource();q.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=3200;const g=c.createGain();g.gain.value=.22;q.connect(f);f.connect(g);g.connect(AU.sfx||c.destination);q.start()}catch(e){}}}
+CHIP51.push({id:'ladle',label:'Dội nước lên đá nóng',ok:()=>inSauna51()&&!V51.busy,fn:()=>ladle51()});
+function updSteam51(dt){updLadle51(dt);for(let i=STEAM51.length-1;i>=0;i--){const m=STEAM51[i],u=m.userData;u.t+=dt;if(u.drop){u.v.y-=6*dt;m.position.addScaledVector(u.v,dt)}else if(u.t>0){m.position.addScaledVector(u.v,dt);u.v.y*=1-.25*dt;m.scale.setScalar(u.s*(1+u.t*.8));m.material.opacity=.5*Math.min(1,u.t*4)*Math.max(0,1-u.t/u.l)}if(u.t>=u.l||(u.drop&&m.position.y<.9)){m.parent&&m.parent.remove(m);if(!u.drop)m.material.dispose();STEAM51.splice(i,1)}}if(P.loc!=='spa')V51.heat=0;
+ if(!V51.spx&&V27.spots.spa){const q=V27.spots.spa.find(x=>x.label==='Dội nước lên đá nóng');if(q){V51.spx=1;q.x=7.85;q.z=-5.1;q.r=1.3;q.fn=()=>ladle51();q.ok=()=>!SEAT&&!V51.busy}}}
+/* ---------- 4 · people move more naturally: hips and shoulders counter-swing, weight shifts when idle, heads turn to look at you ---------- */
+const GZ51=new THREE.Vector3();
+{const _a=animH;animH=function(h,dt,moving,spd=1){_a(h,dt,moving,spd);try{if(!h||!h.b)return;const p=h.pose;
+ if(!p&&!h.carry){h._sw=1;if(moving){const s=Math.sin(h.ph);h.b.rotation.y=s*.07*Math.min(1,spd);h.b.rotation.z=Math.cos(h.ph)*.025;h.head.rotation.y=-s*.05;h.head.rotation.x=.03}
+  else{const t=h.look;h.b.rotation.z=Math.sin(t*.9)*.018;h.b.rotation.y=Math.sin(t*.37)*.03;
+   if(h!==P.h&&P.h&&V51.gzOn){const e=h.g.matrixWorld.elements,dx=P.x-e[12],dz=P.z-e[14],d2=dx*dx+dz*dz;let tg=null;if(d2<10&&d2>.2){let a=Math.atan2(dx,dz)-Math.atan2(e[8],e[10]);a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.9)tg=Math.max(-.9,Math.min(.9,a))}
+    const cur=V51.gz.get(h)??0,nv=cur+((tg??h.head.rotation.y)-cur)*Math.min(1,dt*4);V51.gz.set(h,nv);if(tg!=null)h.head.rotation.y=nv}}}
+ else if(h._sw){h.b.rotation.z=0;h.b.rotation.y=0;h._sw=0}}catch(e){}}}
+{const _a=animH;animH=function(h,dt,moving,spd=1){_a(h,dt,moving,spd);try{if(h.pose!=='ladle51')return;const A=h.arms,t=performance.now()/1000;A[1].rotation.set(-1.25,0,-.25);A[1].userData.fa.rotation.x=-.25+Math.sin(t*6)*.05;A[0].rotation.set(-.3,0,.1);A[0].userData.fa.rotation.x=-.7;h.head.rotation.set(.35,-.25,0)}catch(e){}}}
+/* ---------- updater ---------- */
+function updV51(dt){if(!S)return;V51.gzOn=1;/* inside a room seen through your own eyes, roofs and front walls that were lifted for the overhead camera come back */if(V51.k>.5&&typeof V37!=='undefined'){if(V37.snRoof&&!V37.snRoof.visible&&P.loc==='spa')V37.snRoof.visible=true;if(V37.snFront&&!V37.snFront.visible&&P.loc==='spa')V37.snFront.visible=true}try{ui51sync(false)}catch(e){}updSteam51(dt)}
+SAFEU.push(SAFE(updV51,'v51'));
+
+/* ================= v1.38 · the bank, rebuilt on how Vietnamese banks actually work (rates as of December 2026; one game month = 30 game days) ================= */
+const V52={q:{}};
+/* products: annual rates from the market range at the end of 2026 (secured ~5.5–10%/yr, unsecured ~12–28%/yr, average business lending ~10.5%/yr) */
+const LP52=[
+ {id:'tc',n:'Vay tín chấp tiêu dùng',r:.17,ms:[6,12,24,36],min:1e7,max:3e8,cs:600,fee:.03,lim:()=>Math.max(3e7,worth()*.15),need:null,d:'Không cần tài sản bảo đảm, giải ngân nhanh, lãi suất cao nhất.'},
+ {id:'kd',n:'Vay vốn kinh doanh',r:.105,ms:[12,24,36],min:5e7,max:2e9,cs:640,fee:.02,lim:()=>worth()*.6,need:()=>!!(S.shop||S.co||S.factory),needT:'Cần có cửa hàng, xưởng hoặc công ty đang hoạt động',d:'Dùng để nhập hàng, mở rộng cửa hàng, mua máy móc.'},
+ {id:'tcn',n:'Vay thế chấp nhà đất',r:.075,r2:.105,fix:12,ms:[60,120,180,240],min:1e8,max:2e10,cs:660,fee:.01,lim:()=>coll52()*.7-pledged52(),need:()=>coll52()>0,needT:'Cần sở hữu căn hộ, nhà hoặc đất làm tài sản bảo đảm',d:'Ưu đãi 7,5%/năm cố định 12 tháng đầu, sau đó thả nổi 10,5%/năm. Vay tối đa 70% giá trị tài sản bảo đảm.'}];
+const CIC52=['','Nhóm 1 · Nợ đủ tiêu chuẩn','Nhóm 2 · Nợ cần chú ý','Nhóm 3 · Nợ dưới tiêu chuẩn','Nhóm 4 · Nợ nghi ngờ','Nhóm 5 · Nợ có khả năng mất vốn'];
+function bk52(){if(!S||!S.bank)return null;const b=S.bank;b.l52??=[];b.cs??=650;b.cic??=1;return b}
+function coll52(){let v=0;try{if(S.house==='canho')v+=120e6;v+=(S.apts||0)*85e6;const L=typeof land31==='function'?land31():{};for(const[id,o]of Object.entries(L||{})){const P0=PLOTS31.find(p=>p.id===id);if(P0)v+=P0.p;if(o&&o.k){const D=DES31.find(d=>d[0]===o.k);if(D)v+=D[2]*(o.done?1:.5)}}}catch(e){}return v}
+function pledged52(){const b=bk52();return b?b.l52.filter(L=>L.pid==='tcn').reduce((a,L)=>a+L.bal,0):0}
+const rate52=L=>L.r2&&S.day>=L.fixTo?L.r2:L.r;
+const due52=L=>{const prin=Math.min(L.bal,Math.round(L.a/L.months/1000)*1000||L.bal);const last=L.k===L.months-1;const p=last?L.bal:prin;return{p,i:Math.round(L.bal*rate52(L)*30/365/1000)*1000}};
+const owed52=()=>{const b=bk52();return b?b.l52.reduce((a,L)=>a+L.bal+(L.od||0),0):0};
+/* the bank takes what is due from your cash first, then from your demand savings (automatic debit) */
+function take52(amt){let got=0;const c=Math.min(amt,Math.max(0,S.money));S.money-=c;got+=c;if(got<amt&&S.bank.dem>0){const d=Math.min(amt-got,S.bank.dem);S.bank.dem-=d;got+=d}return got}
+function cicOf52(days){return days<10?1:days<=90?2:days<=180?3:days<=360?4:5}
+function daily52(){const b=bk52();if(!b)return;const msg=[];
+ for(const L of b.l52){const r=rate52(L);
+  if(L.od>0){L.od+=Math.round((L.odp||0)*r*1.5/365);const g=take52(L.od);L.od-=g;L.odp=Math.max(0,(L.odp||0)-g);if(L.od<=0){L.od=0;L.odp=0;L.odS=null;msg.push(`${tr('Đã thanh toán xong nợ quá hạn')}: ${tr(L.n)}`)}}
+  if(S.day>=L.next&&L.k<L.months){const d=due52(L);L.k++;L.next+=30;L.bal=Math.max(0,L.bal-d.p);const need=d.p+d.i,g=take52(need);L.paidI=(L.paidI||0)+Math.min(g,d.i);
+   if(g>=need){b.cs=Math.min(850,b.cs+3);msg.push(trf49('Trích nợ tự động kỳ {k}/{n} · {it}: {v}',{k:L.k,n:L.months,it:tr(L.n),v:fmt(need)}))}
+   else{const miss=need-g;L.od=(L.od||0)+miss;L.odp=(L.odp||0)+Math.min(d.p,miss);L.odS??=S.day;msg.push(trf49('Không đủ tiền trả kỳ {k} của khoản {it}: còn thiếu {v}. Quá hạn bị tính lãi 150%.',{k:L.k,it:tr(L.n),v:fmt(miss)}))}}}
+ /* after 90 days overdue the bank offsets the debt against your term deposits */
+ for(const L of b.l52)if(L.od>0&&L.odS!=null&&S.day-L.odS>90&&b.terms.length){while(L.od>0&&b.terms.length){const t=b.terms.shift();const use=Math.min(t.a,L.od);L.od-=use;if(t.a>use)S.bank.dem+=t.a-use}msg.push(tr('Ngân hàng đã cấn trừ tiền gửi có kỳ hạn để thu hồi nợ quá hạn.'));if(L.od<=0){L.od=0;L.odp=0;L.odS=null}}
+ const done=b.l52.filter(L=>L.k>=L.months&&L.bal<=0&&!(L.od>0));for(const L of done){b.cs=Math.min(850,b.cs+20);msg.push(`${tr('Đã tất toán khoản vay')} ${tr(L.n)} · ${tr('điểm tín dụng')} +20`)}b.l52=b.l52.filter(L=>!done.includes(L));
+ /* overdraft line: 12 months; after that the used amount is overdue */
+ if(S.bank.loan>0){b.odDue??=S.day+360;if(S.day>b.odDue)S.bank.loan+=Math.round(S.bank.loan*LOANR*.5)}else delete b.odDue;
+ let worst=0;for(const L of b.l52)if(L.od>0&&L.odS!=null)worst=Math.max(worst,S.day-L.odS);if(S.bank.loan>0&&b.odDue&&S.day>b.odDue)worst=Math.max(worst,S.day-b.odDue);
+ const g=cicOf52(worst);if(g>b.cic){b.cs=Math.max(300,b.cs-[0,0,25,60,80,100][g]);msg.push(`${tr('Khoản nợ của bạn bị chuyển sang')} ${tr(CIC52[g])}`);if(g>=3)b.bad52=S.day}b.cic=g;
+ if(msg.length)setTimeout(()=>msg.forEach(m=>toast(m)),1800)}
+{const _d=daily;daily=function(){_d();try{daily52()}catch(e){logErr('v52.daily',e)}}}
+{const _w=worth;worth=function(){return _w()-owed52()}}
+{const _lq=liquidation;liquidation=function(){return _lq()-owed52()}}
+/* eligibility, like a real credit appraisal */
+function why52(P0){const b=bk52();if(!b)return'—';if(isMinor())return tr('Phải đủ 18 tuổi mới được vay vốn.');if(b.cic>=2)return tr('Đang có nợ quá hạn. Hãy trả hết trước khi vay mới.');if(b.bad52!=null&&S.day-b.bad52<360)return tr('Lịch sử nợ xấu còn lưu trên CIC, chưa thể vay mới.');
+ if(b.cs<P0.cs)return trf49('Cần điểm tín dụng từ {n}',{n:P0.cs});if(b.l52.length>=3)return tr('Tối đa 3 khoản vay cùng lúc.');if(P0.need&&!P0.need())return tr(P0.needT);if(lim52(P0)<P0.min)return tr('Hạn mức được duyệt thấp hơn mức vay tối thiểu.');return null}
+const lim52=P0=>Math.max(0,Math.floor(Math.min(P0.max,P0.lim())/1e6)*1e6);
+function sched52(a,months,P0){const rows=[];let bal=a,totI=0;const pr=Math.round(a/months/1000)*1000;for(let k=0;k<months;k++){const r=P0.r2&&k>=P0.fix?P0.r2:P0.r;const i=Math.round(bal*r*30/365/1000)*1000,p=k===months-1?bal:pr;rows.push([k+1,p,i,p+i,bal-p]);totI+=i;bal-=p}return{rows,totI}}
+PANEL.loan52=arg=>{const i=+(arg??V52.q.p??0),P0=LP52[i];if(!P0)return['Vay vốn ngân hàng',''];V52.q.p=i;const lim=lim52(P0),bad=why52(P0);
+ const steps=[...new Set([P0.min,lim*.25,lim*.5,lim*.75,lim].map(v=>Math.max(P0.min,Math.floor(v/1e6)*1e6)).filter(v=>v<=lim))];let a=V52.q.a&&V52.q.a<=lim&&V52.q.a>=P0.min?V52.q.a:steps[Math.min(1,steps.length-1)]||P0.min;let m=P0.ms.includes(V52.q.m)?V52.q.m:P0.ms[Math.min(1,P0.ms.length-1)];V52.q.a=a;V52.q.m=m;
+ const s=sched52(a,m,P0),f=s.rows[0];
+ const h=`<p class=m>${tr(P0.d)}</p><div class="kpi"><div><small>${tr('Lãi suất')}</small><b>${pct(P0.r)}${tr('/năm')}${P0.r2?` → ${pct(P0.r2)}`:''}</b></div><div><small>${tr('Hạn mức được duyệt')}</small><b>${fmtM(lim)}</b></div></div>`+
+ (bad?`<div class="req"><i>${ico('lock')}</i><div><b>${tr('Chưa đủ điều kiện')}</b><span>${bad}</span></div></div>`:'')+
+ sec('Số tiền vay',`<div class="row">${steps.map(v=>`<button class="sb ${v===a?'on':''}" data-do="l52q:a,${v}">${fmtM(v)}</button>`).join('')}</div>`)+
+ sec('Thời hạn vay',`<div class="row">${P0.ms.map(v=>`<button class="sb ${v===m?'on':''}" data-do="l52q:m,${v}">${v} ${tr('tháng')}</button>`).join('')}</div>`)+
+ sec('Lịch trả nợ dự kiến',`<p class=m>${tr('Gốc chia đều mỗi tháng, lãi tính trên dư nợ giảm dần. Tiền được trích tự động từ tiền mặt, sau đó từ tài khoản tiết kiệm không kỳ hạn.')}</p><table class="t52"><tr><th>${tr('Kỳ trả nợ')}</th><th>${tr('Tiền gốc')}</th><th>${tr('Tiền lãi')}</th><th>${tr('Tổng phải trả')}</th></tr>${s.rows.slice(0,6).map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td><b>${fmt(r[3])}</b></td></tr>`).join('')}${m>6?`<tr><td colspan=4>… ${trf49('{n} kỳ còn lại',{n:m-6})}</td></tr>`:''}</table>
+  <div class="kpi"><div><small>${tr('Kỳ đầu')}</small><b>${fmt(f[3])}</b></div><div><small>${tr('Tổng tiền lãi')}</small><b>${fmtM(s.totI)}</b></div><div><small>${tr('Phí trả trước hạn')}</small><b>${pct(P0.fee)}</b></div></div>`)+
+ btn(`${tr('Ký hợp đồng và giải ngân')} ${fmt(a)}`,'l52go',!!bad,'Trễ hạn từ 10 ngày bị chuyển nhóm nợ trên CIC, lãi quá hạn bằng 150% lãi suất vay','pri','bank');
+ return[P0.n,h]};
+Object.assign(DO,{l52p:i=>{V52.q={p:+i};openSheet('loan52',+i)},l52q:s=>{const[k,v]=s.split(',');V52.q[k]=+v;openSheet('loan52',V52.q.p)},
+ l52go:()=>{const P0=LP52[V52.q.p],b=bk52();if(!P0||!b)return;const bad=why52(P0);if(bad)return toast(bad);const a=V52.q.a,m=V52.q.m;if(!(a>=P0.min&&a<=lim52(P0))||!P0.ms.includes(m))return;
+  b.l52.push({pid:P0.id,n:P0.n,a,bal:a,r:P0.r,r2:P0.r2||0,fixTo:P0.r2?S.day+P0.fix*30:0,months:m,k:0,next:S.day+30,od:0,odp:0,odS:null,fee:P0.fee,day:S.day});S.money+=a;bump&&bump('fin');sfx('coin');cheer('Đã giải ngân',`${fmt(a)} · ${m} ${tr('tháng')} · ${pct(P0.r)}${tr('/năm')}`,2);openSheet('bank')},
+ l52pay:i=>{const b=bk52(),L=b&&b.l52[+i];if(!L)return;const days=Math.max(0,30-(L.next-S.day)),acc=Math.round(L.bal*rate52(L)*days/365/1000)*1000,fee=Math.round(L.bal*L.fee/1000)*1000,tot=L.bal+acc+fee+(L.od||0);if(S.money<tot)return toast(trf49('Cần {v} tiền mặt để tất toán.',{v:fmt(tot)}));
+  S.money-=tot;b.l52.splice(+i,1);b.cs=Math.min(850,b.cs+15);toast(trf49('Đã tất toán trước hạn: gốc {p}, lãi {i}, phí {f}.',{p:fmt(L.bal),i:fmt(acc),f:fmt(fee)}),1);openSheet('bank')}});
+Object.assign(AIC,{l52p:'bank',l52q:'coin',l52go:'check',l52pay:'check'});
+{const _p=PANEL.bank;PANEL.bank=(...a)=>{const r=_p(...a);try{const b=bk52();if(!r||!b)return r;
+ const cur=b.l52.map((L,i)=>{const d=due52(L);return`<div class="it">${th('','bank')}<div class="nm">${tr(L.n)} · ${fmt(L.a)}<small>${tr('Dư nợ gốc')} ${fmt(L.bal)} · ${pct(rate52(L))}${tr('/năm')} · ${tr('kỳ')} ${L.k}/${L.months}</small><small>${L.k<L.months?trf49('Kỳ tới: ngày {d} · {v}',{d:L.next,v:fmt(d.p+d.i)}):''}${L.od?` · <span class="dn">${tr('nợ quá hạn')} ${fmt(L.od)} (${S.day-L.odS} ${tr('ngày')})</span>`:''}</small></div><button class="sb" data-do="l52pay:${i}">${tr('Tất toán')}</button></div>`}).join('');
+ const mon=b.l52.reduce((a,L)=>{if(L.k>=L.months)return a;const d=due52(L);return a+d.p+d.i},0);
+ const prods=LP52.map((P0,i)=>{const bad=why52(P0);return btn(`${tr(P0.n)} · ${pct(P0.r)}${tr('/năm')}`,'l52p:'+i,false,bad?bad:`${tr('Hạn mức vay')} ${fmtM(lim52(P0))} · ${P0.ms[0]}–${P0.ms[P0.ms.length-1]} ${tr('tháng')}`,bad?'':'','bank')}).join('');
+ r[1]+=sec('Vay vốn ngân hàng',`<div class="kpi"><div><small>${tr('Điểm tín dụng')}</small><b>${b.cs}</b></div><div><small>${tr('Phân loại nợ (CIC)')}</small><b class="${b.cic>=2?'dn':''}">${tr(CIC52[b.cic]).split(' · ')[0]}</b></div><div><small>${tr('Dư nợ vay')}</small><b>${fmtM(owed52())}</b></div><div><small>${tr('Phải trả tháng này')}</small><b>${fmtM(mon)}</b></div></div>`+
+  prods+(cur||`<p class=m>${tr('Chưa có khoản vay nào.')}</p>`)+`<p class=m>${tr('Lãi suất tham khảo mặt bằng thị trường Việt Nam cuối năm 2026. Phân loại nợ theo Thông tư 31/2024/TT-NHNN: quá hạn từ 10 ngày là nhóm 2, từ 91 ngày là nợ xấu. Trong game, 1 tháng tương ứng 30 ngày.')}</p>`)}catch(e){logErr('v52.panel',e)}return r}}
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
