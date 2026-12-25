@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Khởi Nghiệp – From Zero!",
+  "short_name": "Khởi Nghiệp",
+  "description": "Game mô phỏng cuộc sống và khởi nghiệp 3D ở Thành phố Tương Lai.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfe4ea",
+  "theme_color": "#5f9a6e",
+  "categories": ["games", "simulation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

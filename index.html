@@ -5,6 +5,16 @@
 <meta name="description" content="Khởi Nghiệp – From Zero!: game mô phỏng cuộc sống và khởi nghiệp 3D ở Thành phố Tương Lai, chơi ngay trên trình duyệt.">
 <meta name="theme-color" content="#5f9a6e">
 <meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khởi Nghiệp – From Zero!">
+<meta property="og:description" content="Đến thành phố mới với một phòng trọ và ít vốn. Làm thuê, mở tiệm, kết bạn, du lịch 17 nước. Chơi ngay trên trình duyệt.">
+<meta property="og:url" content="https://khoinghiep-fromzero.github.io/">
+<meta property="og:image" content="https://khoinghiep-fromzero.github.io/icons/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khởi Nghiệp">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Khởi Nghiệp – From Zero!</title>
 <meta name="claude:search" content="Game mô phỏng cuộc sống, khởi nghiệp và thiết kế nội thất 3D chơi trên trình duyệt: tạo nhân vật, sống ở Thành phố Tương Lai, làm thuê, giao hàng, câu cá, làm bánh và gốm, buôn bán sỉ, mở cửa hàng, kết bạn, tự bày trí nhà cửa. Giao diện kiểu game ấm áp với đồng hồ, vòng chỉ số, dock biểu tượng và ảnh thu nhỏ 3D. Giống The Sims, Stardew Valley, Animal Crossing hay My Time at Portia.">
@@ -629,7 +639,7 @@ textarea{min-height:90px;font:13px/1.4 ui-monospace,monospace}
 #fly .fp i{background:linear-gradient(90deg,#31788c,#62b4a6)}
 @media (prefers-contrast:more){#sheet .shead h2{color:#1a3129}.wmap .wr{stroke:#164c65;stroke-width:3}}
 </style>
-<div id="title"><div class="logo"><h1>Khởi Nghiệp</h1><div class="sub">From Zero!</div></div>
+<div id="spl67" role="status" aria-live="polite"><style>#spl67{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#cfe4ea,#e9efdc 62%,#a9c98f);color:#2f4a3c;font:600 15px "Be Vietnam Pro",system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .45s}#spl67.out{opacity:0;pointer-events:none}#spl67 h2{margin:0;font:800 clamp(38px,11vw,64px)/1 "Baloo 2","Be Vietnam Pro",system-ui,sans-serif;color:#fff8e9;text-shadow:0 4px 0 #365f4c,0 8px 18px rgba(25,43,38,.25)}#spl67 em{font:800 18px "Baloo 2",system-ui,sans-serif;font-style:normal;background:#f0b85f;color:#49331e;border-radius:12px;padding:5px 16px;box-shadow:0 3px 0 #a97038}#spl67 .br{width:min(260px,64vw);height:12px;border-radius:12px;background:rgba(47,74,60,.2);overflow:hidden;margin-top:18px}#spl67 .br i{display:block;height:100%;width:6%;border-radius:12px;background:#47805a;transition:width .3s}</style><h2>Khởi Nghiệp</h2><em>From Zero!</em><div class="br"><i id="splB"></i></div><p id="splT" style="margin:0">Đang tải game…</p></div><script>(function(){var l;try{l=localStorage.getItem("kn_lang")}catch(e){}l=l||(/^vi/i.test(navigator.language)?"vi":/^zh/i.test(navigator.language)?"zh":/^en/i.test(navigator.language)?"en":"vi");var T={vi:["Đang tải game…","Đang dựng thành phố…","Đang trang trí từng căn phòng…","Đang mời cư dân ra phố…","Sắp xong rồi…"],en:["Loading the game…","Building the city…","Furnishing every room…","Inviting the neighbours out…","Almost there…"],zh:["正在加载游戏…","正在建造城市…","正在布置房间…","正在邀请居民上街…","马上就好…"]}[l]||[];window.__knStep=function(n,p){var b=document.getElementById("splB"),t=document.getElementById("splT");if(b)b.style.width=p+"%";if(t&&T[n])t.textContent=T[n]};__knStep(0,8);window.__knDone=function(){var s=document.getElementById("spl67");if(!s)return;s.className="out";setTimeout(function(){s.remove()},480)};var e=setInterval(function(){if(window.__knErr){clearInterval(e);__knDone()}else if(window.__knOK)clearInterval(e)},300)})()</script><div id="title"><div class="logo"><h1>Khởi Nghiệp</h1><div class="sub">From Zero!</div></div>
 <div class="form" id="form">
 <p class="tagl">Chung một thế giới, riêng một cuộc đời.</p>
 <div class="chips" id="cLang" style="justify-content:center"></div><label for="nm">Tên nhân vật</label><input id="nm" maxlength="16" value="Minh An" autocomplete="off">
@@ -664,7 +674,7 @@ textarea{min-height:90px;font:13px/1.4 ui-monospace,monospace}
 <noscript><p style="position:fixed;inset:auto 0 40%;text-align:center;font:600 16px system-ui">Hãy bật JavaScript để chơi Khởi Nghiệp – From Zero!</p></noscript>
 <script>
 window.__knFail=function(m){window.__knErr=1;try{var d=document.getElementById('knErr');if(!d){d=document.createElement('div');d.id='knErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99;width:min(360px,88vw);background:#fffaf3;border:2px solid #fff;border-radius:22px;padding:18px 18px 14px;box-shadow:0 16px 40px rgba(40,30,20,.3);font:500 15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#2b2722;text-align:center';document.body.appendChild(d)}d.innerHTML='<b style="display:block;font:800 20px Baloo 2,system-ui,sans-serif;color:#b4473b;margin-bottom:6px">Chưa mở được game</b><span></span><button style="display:block;margin:12px auto 0;border:0;border-radius:14px;background:#5f9a6e;color:#fff;font:700 15px system-ui,sans-serif;padding:10px 22px" onclick="location.reload()">Tải lại</button>';d.querySelector('span').textContent=m}catch(e){}var l=document.getElementById('load');if(l){l.textContent=m;l.style.color='#b4473b';l.style.fontWeight='600'}};
-setTimeout(function(){if(!window.__knOK&&!window.__knErr)__knFail('Chưa tải được bộ dựng 3D. Kiểm tra kết nối mạng rồi mở lại trang.')},15000);
+setTimeout(function f(){if(window.__knOK||window.__knErr)return;if(document.readyState==='loading'||window.__knB)return setTimeout(f,5000);__knFail('Chưa tải được bộ dựng 3D. Kiểm tra kết nối mạng rồi mở lại trang.')},15000);
 window.addEventListener('error',function(e){if(!window.__knOK)__knFail('Lỗi khi khởi động: '+(e.message||'không rõ'))});
 </script>
 <style id="fromzero-art-polish-20261213">
@@ -724,6 +734,25 @@ body.lbl54 #act{bottom:calc(70px + env(safe-area-inset-bottom))!important}body.l
 #tab66>div{background:#fffaf2;color:#3a2a22;border-radius:22px;padding:22px 20px;max-width:330px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 #tab66 b{font-size:18px}#tab66 p{margin:8px 0 16px;font-size:14px;line-height:1.45}
 #tab66 button{border:0;border-radius:14px;background:#e8576b;color:#fff;font:inherit;font-weight:800;padding:12px 20px;min-height:44px}
+
+/* v1.48 · release quality */
+#hud button,#tools button{touch-action:manipulation}
+#tipG,#tipX,#camT,#shX{position:relative}#camT{position:fixed}#tipG::after,#tipX::after,#camT::after,#shX::after{content:"";position:absolute;inset:-8px}
+#tipX::after{inset:-9px -7px -4px -4px}#tipG::after{inset:-6px -4px -9px -6px}
+@media (max-width:520px){#hud #tl{width:min(206px,56vw)!important}#hud .quest b{white-space:nowrap}#hud .g b{font-size:10.5px!important;letter-spacing:-.2px}#hud .gs{gap:1px!important}#hud .gr{width:19px!important;height:19px!important}#hud .gr i{width:14px;height:14px;font-size:10px}#hud .money b{font-size:12px!important;letter-spacing:-.2px}#hud .money{padding-right:4px}#hud .mrow{gap:3px}}
+@media (max-height:520px){#tools,#act{zoom:1!important}.dock button{min-width:50px!important;min-height:40px!important;justify-content:center}.dock button i{height:30px!important;width:38px!important;font-size:21px!important}#act{bottom:calc(58px + env(safe-area-inset-bottom))!important;min-height:44px!important;font-size:15px!important}#exit{bottom:calc(60px + env(safe-area-inset-bottom))!important}}
+#lost67{position:fixed;inset:0;z-index:99990;background:rgba(24,20,18,.62);display:grid;place-items:center;padding:20px}#lost67>div{background:#fffaf2;color:#3a2a22;border-radius:22px;padding:22px 20px;max-width:330px;text-align:center}#lost67 b{font-size:18px}#lost67 p{margin:8px 0 16px;font-size:14px;line-height:1.45}#lost67 button{border:0;border-radius:14px;background:#47805a;color:#fff;font:inherit;font-weight:800;padding:12px 20px;min-height:44px}
+.jmp67{display:flex;gap:7px;overflow-x:auto;margin:8px -12px 4px;padding:2px 12px 8px;scrollbar-width:none}.jmp67::-webkit-scrollbar{display:none}.jmp67 button{flex:none;border:0;border-radius:99px;min-height:40px;padding:0 15px;background:#eadfcb;color:#34474a;font-weight:700;font-size:13px;font-family:inherit}
+.seg67{display:flex;gap:4px;padding:4px;border-radius:16px;background:#eadfcb;margin:4px 0 8px}.seg67 button{flex:1;border:0;border-radius:12px;min-height:42px;background:transparent;color:#4a3f35;font-weight:700;font-size:14px;font-family:inherit}.seg67 button.on{background:#fffaf2;color:#2f5a40;box-shadow:0 1px 4px rgba(40,30,20,.2)}.seg67 button:nth-child(2){font-size:16px}.seg67 button:nth-child(3){font-size:18px}
+.kv67{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;margin:6px 0 10px}.kv67>div{display:flex;align-items:center;gap:10px;font-size:14px}.kv67 kbd{flex:none;min-width:34px;text-align:center;padding:5px 9px;border-radius:9px;background:#34474a;color:#fff;font-weight:700;font-size:12.5px;font-family:inherit}
+.tx67a #shB,.tx67a #ovl27 .p49c,.tx67a #ovl27 .c29,.tx67a .jw,.tx67a .cfc,.tx67a .stc,.tx67a #toasts{zoom:1.13}.tx67b #shB,.tx67b #ovl27 .p49c,.tx67b #ovl27 .c29,.tx67b .jw,.tx67b .cfc,.tx67b .stc,.tx67b #toasts{zoom:1.27}
+.tx67b .jw{max-height:calc(78vh - 20px)}.tx67a .jw{max-height:calc(88vh - 20px)}
+.calm67 #hud *,.calm67 #sheet *,.calm67 #cheer *,.calm67 #title *,.calm67 #conf *,.calm67 .sh,.calm67 .form,.calm67 .toast{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.calm67 #conf{display:none}
+.pad67 :focus{outline:3px solid var(--honey)!important;outline-offset:2px}
+#sheet .shead{padding-top:15px!important}
+@media (max-height:520px) and (orientation:landscape){.logo h1{line-height:1.25!important}}
+#hud .quest.min::before{content:"";position:absolute;inset:-6px}
+@media (max-width:520px){.tx67a .it,.tx67b .it{flex-wrap:wrap}.tx67a .it .nm,.tx67b .it .nm{flex:1 1 45%;min-width:0}.tx67a .it.mp .nm,.tx67b .it.mp .nm{flex:1 1 70%}.tx67a .it.mp .sb,.tx67b .it.mp .sb{flex:1 1 auto}}
 </style>
 <script>
 (function(){"use strict";/**
@@ -8568,6 +8597,41 @@ Gạt bóng golf mini|Putt a mini golf ball|迷你高尔夫推杆
 Gạt bóng khi vạch vào vùng xanh.|Putt when the marker is in the green.|标记进入绿区时推杆。
 Bóng lăn chậm, lượn nhẹ rồi rơi tõm vào lỗ. Trợ lý vỗ tay.|The ball rolls slowly, curves and drops in. Your assistant claps.|球缓缓滚动，划个弧落入洞中，助理鼓掌。
 Ba phút gạt bóng, đầu óc nhẹ hẳn trước cuộc họp.|Three minutes of putting clears your head before the meeting.|推杆三分钟，开会前头脑清爽。
+Đang mở lại đồ hoạ|Bringing the graphics back|正在恢复画面
+Điện thoại vừa thu hồi bộ nhớ đồ hoạ. Tiến trình của bạn đã được lưu.|Your device just took back its graphics memory. Your progress is saved.|设备刚刚收回了显存。你的进度已保存。
+Tải lại game|Reload the game|重新加载游戏
+Đã thêm game vào máy.|The game is now on your device.|游戏已添加到设备。
+Mất mạng. Bạn vẫn chơi tiếp được, tiến trình lưu trên máy.|You are offline. Keep playing: progress is saved on this device.|网络已断开。你可以继续玩，进度保存在本机。
+Đã có mạng trở lại.|You are back online.|网络已恢复。
+Hành động, vào cửa|Act, enter a door|互动、进门
+Đóng bảng|Close the panel|关闭面板
+Cần trái|Left stick|左摇杆
+Cần phải|Right stick|右摇杆
+Xoay góc nhìn|Turn the view|旋转视角
+Hành động, chọn|Act, select|互动、选择
+Rất lớn|Extra large|特大
+Thêm game vào máy|Install the game|安装游戏
+Mở nhanh từ màn hình chính, chơi được khi mất mạng|Open it from your home screen and play offline|从主屏幕快速打开，断网也能玩
+Game đã nằm trên máy của bạn và chơi được khi mất mạng.|The game is installed on your device and works offline.|游戏已安装在你的设备上，断网也能玩。
+Thoát toàn màn hình|Leave full screen|退出全屏
+Chơi toàn màn hình|Play full screen|全屏游玩
+Ẩn thanh trình duyệt cho rộng mắt|Hides the browser bars for more room|隐藏浏览器栏，画面更宽
+Cỡ chữ trong bảng|Text size in panels|面板文字大小
+Giảm chuyển động|Reduce motion|减少动态效果
+Bớt hiệu ứng nảy và trượt, dễ chịu cho mắt|Fewer bounces and slides, easier on the eyes|减少弹跳和滑动，看着更舒服
+Rung khi chạm|Vibration|振动
+Rung nhẹ khi nhận tiền, hoàn thành việc|A light buzz when you earn money or finish a job|收到钱或完成工作时轻微振动
+Phím tắt|Keyboard shortcuts|快捷键
+Tay cầm|Gamepad|手柄
+Giới thiệu|About|关于
+phiên bản|version|版本
+Dựng 3D bằng three.js (giấy phép MIT). Phông chữ Baloo 2 và Be Vietnam Pro (SIL Open Font License 1.1). Hình khối, âm thanh và nhạc được tạo ngay trong game.|3D made with three.js (MIT licence). Fonts: Baloo 2 and Be Vietnam Pro (SIL Open Font License 1.1). Shapes, sounds and music are generated inside the game.|3D 画面使用 three.js（MIT 许可证）。字体为 Baloo 2 和 Be Vietnam Pro（SIL Open Font License 1.1）。模型、音效和音乐均在游戏内生成。
+Chép thông tin kỹ thuật|Copy technical details|复制技术信息
+Gửi kèm khi báo lỗi. Không có tên hay mật khẩu của bạn.|Attach this when you report a problem. It has no name or password.|反馈问题时附上。不含你的姓名或密码。
+Đã chép thông tin kỹ thuật.|Technical details copied.|已复制技术信息。
+Máy không cho chép tự động.|Your device blocked copying.|设备不允许自动复制。
+Hiển thị và thoải mái|Display and comfort|显示与舒适度
+Đã nhận tay cầm.|Gamepad connected.|已连接手柄。
 `;
 let LANG='vi';try{const nl=(navigator.language||'').toLowerCase();LANG=localStorage.getItem('kn_lang')||(nl.startsWith('zh')?'zh':nl.startsWith('en')?'en':'vi')}catch(e){}
 const TRS={en:new Map(),zh:new Map()},TRE={};
@@ -10484,7 +10548,7 @@ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;look[key]=b.datas
 chipUI('cBg',BG.map(b=>b.n),'bg',()=>{$('bgD').textContent=tr(BG[bgSel].d)});$('bgD').textContent=BG[0].d;
 chipUI('cHs',HS,'hs',buildPreview);chipUI('cOut',OUT.slice(0,4),'out',buildPreview);chipUI('cAcc',ACC.slice(0,5),'acc',buildPreview);
 swUI('sHair',HAIRS,'hair');swUI('sSkin',SKIN,'skin');swUI('sShirt',SHIRTS,'shirt');swUI('sPants',PANTS,'pants');
-function v6Start(){if(!S.px)S.px=genPx();if(S.qs.d!==S.day)genDQ();if(S.qs.m!==monthOf(S.day))genMQ();if(!S.req.length)genReq();else drawReq();drawHQ();if(S.ci.d!==today())setTimeout(()=>{if(S&&$('sheet').hidden)openSheet('quest')},1500)}
+function v6Start(){if(!S.px)S.px=genPx();if(S.qs.d!==S.day)genDQ();if(S.qs.m!==monthOf(S.day))genMQ();if(!S.req.length)genReq();else drawReq();drawHQ();if(S.ci.d!==today()){const S0=S,q=()=>{if(S!==S0||S.ci.d===today())return;if(!$('story').hidden||P.lock||!$('cheer').hidden){setTimeout(q,900);return}if($('sheet').hidden)openSheet('quest')};setTimeout(q,1500)}}
 function startGame(st){S=migrate(st);if(prevH){stage.remove(prevH.g);prevH=null}makePlayer();P.mode='out';P.loc=null;P.lock=false;$('exit').hidden=true;overview=false;$('ovw').classList.remove('on');
 const L=LBY.home;if(S.pos&&!blockedRaw(S.pos[0],S.pos[1],.35)){P.x=S.pos[0];P.z=S.pos[1]}else{P.x=L.dx;P.z=L.dz}P.path=[];
 refreshCompanions();decorateShop();updShopExt();refreshDisplay();decorateHome();drawFarm();setSeason(seasonOf(S.day));drawClock(S.min);setSign(LBY.factory,S.factory?`Xưởng ${S.name}`:'Nhà xưởng cần bán',S.factory?'#6f8f79':'#3f4d4d');
@@ -10733,7 +10797,7 @@ setInterval(()=>{if(S&&$('title').hidden){saveLocal();cloudSave(false)}},120000)
 $('cloudG').onclick=()=>cloudLoad();
 
 /* ================= v11: release hardening ================= */
-const APPV='1.47.0';
+const APPV='1.48.0';
 /* deep sanitising of any save that comes from storage, a code or the cloud */
 const BADK=new Set(['__proto__','constructor','prototype']);
 function deepClean(v,d=0){if(d>14)return null;
@@ -19934,14 +19998,110 @@ for(const id in MORE66)PL62[id]=(g,J)=>{const n=(V27.spots[id]||[]).length;for(c
 Object.assign(AIM65,{factory:{'Gạt cần tăng tốc băng chuyền':[-5.6,1.15,-4.6,1.1],'Kiểm tra chất lượng trên băng chuyền':[.4,1,-2.5,1.35]},grocery:{'Chọn chai nước lạnh':[2.1,1.3,-4.5,1.7]},market:{'Trả giá với cô bán trái cây':[-1.7,1.25,-5.5,1.6]},apts:{'Cho cá ăn':[5.6,.95,-1.7,1.4],'Tưới cây ở sảnh':[3.2,1,1.9,1.6],'Đẩy hành lý giúp hàng xóm mới':[5,.7,4.1,1.7]},bank:{'Ngồi chờ, xem bảng chứng khoán':[-3.4,2.9,-6.2]},farm:{'Vắt sữa bò':[-4,.75,-2.9,1.9]}});
 /* the quiz activities look at their own table too */
 {const _q=quiz55;quiz55=function(it){const b=V51.focus;const r=_q.apply(this,arguments);try{if(V51.focus&&V51.focus!==b){const t=aim65(1);if(t&&t.at&&t.s.label===it.n){P.ry=Math.atan2(t.at.x-P.x,t.at.z-P.z);V51.focus=t.at;V51.prop={at:t.at,r:back65(t.at,t.r||1.35)}}}}catch(e){logErr('v66.quiz',e)}return r}}
+/* ================= v1.48 · release quality: smooth on phones, recover from trouble, install and play offline, comfort settings, gamepad and keys ================= */
+const V67={gen:null,k:0,cx:1e9,cz:1e9,mode:'',hid:0,seen:0,off:false,gp:{},inst:null,lost:0,pref:{txt:0,calm:-1,hap:1}};
+try{Object.assign(V67.pref,JSON.parse(localStorage.getItem('kn_comfort')||'{}'))}catch(e){}
+/* ---------- 1 · things only a few pixels tall are not drawn (layers, so nobody else's visible flag is touched) ---------- */
+const LOD67={v:new THREE.Vector3(),st:[],hi:.0018,auto:[.0034,.0042,.0052,.006],eco:.006};
+function lodK67(){return V43.mode==='hi'?LOD67.hi:V43.mode==='eco'?LOD67.eco:LOD67.auto[V43.lvl]||.0034}
+function lodOne67(o,k){
+ const g=o.geometry;if(!g||o.isInstancedMesh||o.isSkinnedMesh||!o.frustumCulled)return;if(!g.boundingSphere)g.computeBoundingSphere();const bs=g.boundingSphere;if(!bs||!(bs.radius>0))return;
+ const v=LOD67.v.copy(bs.center).applyMatrix4(o.matrixWorld),r=bs.radius*o.matrixWorld.getMaxScaleOnAxis(),d=v.distanceTo(cam.position)||1e-3,q=r/d;
+ const lim=o.isOL?k*3.4:k,was=o.userData.c67===1,cut=(!o.userData.k67||o.isOL)&&q<(was?lim*1.12:lim);V67.seen++;
+ if(cut){V67.hid++;if(!was&&o.layers.mask===1){o.userData.c67=1;o.layers.set(1)}}else if(was){o.userData.c67=0;o.layers.set(0)}}
+function lodRun67(n){const st=LOD67.st,k=V67.k;while(n-->0&&st.length){const o=st.pop();if(!o.visible)continue;if(o.isMesh)lodOne67(o,k);const c=o.children,h=o.userData.hum||o.userData.k67p;for(let i=0;i<c.length;i++){const m=c[i];if(h&&!m.userData.k67p){m.userData.k67p=1;if(m.isMesh&&!m.isOL&&m.geometry){if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.11)m.userData.k67=1}}st.push(m)}}return st.length===0}
+function updLod67(dt){if(V67.off||titleOn)return;const c=cam.position,jump=Math.hypot(c.x-V67.cx,c.z-V67.cz)>14||V67.mode!==P.mode+P.loc;V67.cx+=(c.x-V67.cx)*.2;V67.cz+=(c.z-V67.cz)*.2;
+ if(jump){V67.cx=c.x;V67.cz=c.z;V67.mode=P.mode+P.loc;cam.updateMatrixWorld();V67.k=lodK67();LOD67.st.length=0;LOD67.st.push(scene);V67.hid=V67.seen=0;lodRun67(1e6);return}
+ if(!LOD67.st.length){V67.last=[V67.hid,V67.seen];V67.k=lodK67();V67.hid=V67.seen=0;LOD67.st.push(scene)}lodRun67(Math.round(1500*clamp((dt||.016)*60,1,4)))}
+SAFEU.push(SAFE(updLod67,'lod67'));try{rc.layers.enable(1)}catch(e){}
+/* ---------- 2 · the graphics card lets go of the page (phone locked, too many tabs): save, wait, come back ---------- */
+function lostUI67(on){let d=$('lost67');if(!on){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='lost67';d.setAttribute('role','alert');document.body.appendChild(d)}
+ d.innerHTML=`<div><b>${tr('Đang mở lại đồ hoạ')}</b><p>${tr('Điện thoại vừa thu hồi bộ nhớ đồ hoạ. Tiến trình của bạn đã được lưu.')}</p><button>${tr('Tải lại game')}</button></div>`;d.querySelector('button').onclick=()=>location.reload()}
+try{const c=R.domElement;c.addEventListener('webglcontextlost',e=>{e.preventDefault();V67.lost++;try{if(S)save(true)}catch(x){}lostUI67(1)});c.addEventListener('webglcontextrestored',()=>{setTimeout(()=>{try{applyPR43();R.shadowMap.needsUpdate=true;resize()}catch(x){}lostUI67(0)},60)})}catch(e){}
+/* ---------- 3 · comfort: text size, calm motion, buzz ---------- */
+function calm67(){const c=V67.pref.calm;if(c>=0)return!!c;try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}}
+function comfort67(){const b=document.body.classList;b.toggle('tx67a',V67.pref.txt===1);b.toggle('tx67b',V67.pref.txt===2);b.toggle('calm67',calm67())}
+function setComfort67(k,v){V67.pref[k]=v;try{localStorage.setItem('kn_comfort',JSON.stringify(V67.pref))}catch(e){}comfort67();if(cur&&cur[0]==='sys')render()}
+comfort67();
+const BUZZ67={coin:14,cash:18,good:16,chime:12,stamp:14,ding:12,bad:[26,40,26],cheer:[18,40,18,40,40],level:[20,40,40],great:[16,30,30]};
+{const _x=sfx;sfx=function(k){try{if(V67.pref.hap&&BUZZ67[k]&&navigator.vibrate&&V67.touch&&!document.hidden){const n=performance.now();if(n-(V67.bz||0)>160){V67.bz=n;navigator.vibrate(BUZZ67[k])}}}catch(e){}return _x.apply(this,arguments)}}
+addEventListener('pointerdown',e=>{V67.touch=e.pointerType==='touch';V67.pad=0;document.body.classList.remove('pad67')},{passive:true,capture:true});
+/* ---------- 4 · full screen, install, offline ---------- */
+const canFull67=()=>{const e=document.documentElement;return!!(document.fullscreenEnabled&&e.requestFullscreen)};
+const ownSite67=()=>typeof location!=='undefined'&&/^https?:$/.test(location.protocol)&&(/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost');
+const inst67=()=>{try{return matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone===true}catch(e){return false}};
+if(ownSite67()){try{for(const[r,h]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icons/icon-180.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();V67.inst=e;if(cur&&cur[0]==='sys')render()});addEventListener('appinstalled',()=>{V67.inst=null;toast(tr('Đã thêm game vào máy.'),1)});
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{V67.sw=1}).catch(()=>{V67.sw=0})}catch(e){logErr('v67.pwa',e)}}
+addEventListener('offline',()=>{if(S)toast(tr('Mất mạng. Bạn vẫn chơi tiếp được, tiến trình lưu trên máy.'))});addEventListener('online',()=>{if(S){toast(tr('Đã có mạng trở lại.'));try{cloudSave()}catch(e){}}});
+/* ---------- 5 · settings: a row of shortcuts on top, comfort, keys, credits ---------- */
+const KEYS67=[['W A S D','Di chuyển'],['E','Hành động, vào cửa'],['M','Bản đồ'],['I','Túi đồ'],['N','Nhiệm vụ'],['C','Hồ sơ'],['P','Cài đặt'],['Esc','Đóng bảng']];
+const PADK67=[['Cần trái','Di chuyển'],['Cần phải','Xoay góc nhìn'],['A','Hành động, chọn'],['B','Đóng bảng'],['Y','Bản đồ'],['X','Nhiệm vụ'],['Start','Cài đặt']];
+const kv67=L=>`<div class="kv67">${L.map(([k,v])=>`<div><kbd>${tr(k)}</kbd><span>${tr(v)}</span></div>`).join('')}</div>`;
+function diag67(){const i=R.info.render;let gpu='';try{const g=R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');gpu=x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)}catch(e){}
+ return[`Khoi Nghiep From Zero ${APPV}`,`${navigator.userAgent}`,`${innerWidth}x${innerHeight} @${devicePixelRatio}`,`GPU ${gpu}`,`gfx ${V43.mode}/${V43.lvl} ${Math.round(1000/Math.max(1,V43.ema))}fps calls ${i.calls}`,`lang ${LANG} day ${S?S.day:0} at ${P.mode}:${P.loc||''}`,...ERRS.slice(0,8).map(e=>`${e.v} ${e.w}: ${e.m}`)].join('\n')}
+async function copy67(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}}}
+Object.assign(DO,{
+ txt67:a=>setComfort67('txt',+a),calm67:()=>setComfort67('calm',calm67()?0:1),hap67:()=>{setComfort67('hap',V67.pref.hap?0:1);if(V67.pref.hap)try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}},
+ full67:()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}},
+ inst67:async()=>{const e=V67.inst;if(!e)return;V67.inst=null;try{e.prompt();await e.userChoice}catch(x){}render()},
+ diag67:async()=>{toast(tr(await copy67(diag67())?'Đã chép thông tin kỹ thuật.':'Máy không cho chép tự động.'))},
+ jump67:a=>{const h=$('shB').querySelectorAll('h3')[+a];if(h){const box=$('shB').closest('.sh')||$('shB'),hd=box.querySelector('.shead');box.scrollTo({top:h.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-(hd?hd.offsetHeight:0)-8,behavior:calm67()?'auto':'smooth'})}}});
+document.addEventListener('fullscreenchange',()=>{if(cur&&cur[0]==='sys')render()});
+Object.assign(AIC,{txt67:'book',calm67:'leaf',hap67:'bell',full67:'expand',inst67:'home',diag67:'book'});
+{const _p=PANEL.sys;PANEL.sys=function(...a){const r=_p(...a);try{if(r&&r[1]){const on=k=>tr(k?'Đang bật':'Đang tắt'),T=['Vừa','Lớn','Rất lớn'];let h='';
+ if(V67.inst)h+=btn('Thêm game vào máy','inst67',false,'Mở nhanh từ màn hình chính, chơi được khi mất mạng','pri');else if(inst67())h+=`<p class=m>${tr('Game đã nằm trên máy của bạn và chơi được khi mất mạng.')}</p>`;
+ if(canFull67())h+=btn(document.fullscreenElement?'Thoát toàn màn hình':'Chơi toàn màn hình','full67',false,'Ẩn thanh trình duyệt cho rộng mắt');
+ h+=`<p class=m>${tr('Cỡ chữ trong bảng')}</p><div class="seg67">${T.map((n,i)=>`<button data-do="txt67:${i}" class="${V67.pref.txt===i?'on':''}" aria-pressed="${V67.pref.txt===i}">${tr(n)}</button>`).join('')}</div>`;
+ h+=btn('Giảm chuyển động','calm67',false,`${on(calm67())} · ${tr('Bớt hiệu ứng nảy và trượt, dễ chịu cho mắt')}`);
+ if(typeof navigator!=='undefined'&&navigator.vibrate&&V67.touch)h+=btn('Rung khi chạm','hap67',false,`${on(V67.pref.hap)} · ${tr('Rung nhẹ khi nhận tiền, hoàn thành việc')}`);
+ let e='';if(!matchMedia('(pointer:coarse)').matches)e+=sec('Phím tắt',kv67(KEYS67));if(V67.gpOn)e+=sec('Tay cầm',kv67(PADK67));
+ e+=sec('Giới thiệu',`<p class=m>Khởi Nghiệp – From Zero! · ${tr('phiên bản')} ${APPV}</p><p class=m>${tr('Dựng 3D bằng three.js (giấy phép MIT). Phông chữ Baloo 2 và Be Vietnam Pro (SIL Open Font License 1.1). Hình khối, âm thanh và nhạc được tạo ngay trong game.')}</p>`+btn('Chép thông tin kỹ thuật','diag67',false,'Gửi kèm khi báo lỗi. Không có tên hay mật khẩu của bạn.'));
+ let i=0;const body=sec('Hiển thị và thoải mái',h)+r[1]+e,N=[...body.matchAll(/<h3>([^<]*)<\/h3>/g)].map(m=>m[1]);
+ r[1]=`<div class="jmp67" role="navigation">${N.map(n=>`<button data-do="jump67:${i++}">${tr(n)}</button>`).join('')}</div>`+body}}catch(e){logErr('v67.sys',e)}return r}}
+/* ---------- 6 · keys and gamepad ---------- */
+const free67=()=>S&&$('title').hidden&&!P.lock&&!deco.on&&$('story').hidden&&$('job').hidden&&!V27.ovl&&$('cfm').hidden;
+const flip67=n=>{if(!$('sheet').hidden&&cur&&cur[0]===n)closeSheet();else openSheet(n)};
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||''))return;const n={KeyM:'map',KeyI:'bag',KeyN:'quest',KeyC:'me',KeyP:'sys'}[e.code];if(n&&free67())flip67(n)});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(V67.gp.mv){JOY.on=false;V67.gp.mv=0}});
+function top67(){for(const id of['cfm','lgv','story','job'])if($(id)&&!$(id).hidden)return $(id);if(V27.ovl&&V27.ovl.el)return V27.ovl.el;if(!$('cheer').hidden)return $('cheer');if(!$('sheet').hidden)return $('sheet');if(!$('title').hidden)return $('title');return null}
+function foc67(d){const t=top67();if(!t)return;const L=[...t.querySelectorAll('button,input,[role=button],a[href]')].filter(b=>!b.disabled&&b.offsetParent);if(!L.length)return;let i=L.indexOf(document.activeElement);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;L[i].focus({preventScroll:true});L[i].scrollIntoView({block:'nearest'})}
+function updPad67(dt){if(typeof navigator==='undefined'||!navigator.getGamepads||!V67.gpOn)return;let g=null;for(const x of navigator.getGamepads())if(x&&x.connected){g=x;break}const G=V67.gp;if(!g){if(G.mv){JOY.on=false;G.mv=0}return}
+ const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),hit=i=>{const n=b(i),o=G['b'+i];G['b'+i]=n;return n&&!o},x=g.axes[0]||0,y=g.axes[1]||0,m=Math.hypot(x,y),T=top67();
+ if(m>.25||b(0)||b(1)||b(12)||b(13)){if(!V67.pad){V67.pad=1;document.body.classList.add('pad67')}}
+ if(!T&&m>.25){JOY.on=true;JOY.x=x*84;JOY.y=y*84;G.mv=1}else if(G.mv){JOY.on=false;JOY.x=JOY.y=0;G.mv=0}
+ if(!T){const rx=g.axes[2]||0,ry=g.axes[3]||0;if(Math.abs(rx)>.18)yaw-=rx*dt*2.4;if(Math.abs(ry)>.18)elev=clamp(elev+ry*dt*1.1,.2,1.3)}
+ else{G.t=(G.t||0)-dt;const s=b(13)||y>.55?1:b(12)||y<-.55?-1:b(15)||x>.55?1:b(14)||x<-.55?-1:0;if(!s)G.t=0;else if(G.t<=0){G.t=.2;foc67(s)}}
+ if(hit(0)){if(T){const a=document.activeElement;if(a&&T.contains(a)&&a!==document.body)a.click();else foc67(1)}else if(!$('act').hidden)$('act').click()}
+ if(hit(1)){if(V27.ovl)ovlClose27();else if(!$('sheet').hidden)closeSheet();else if(!$('exit').hidden&&!T)$('exit').click()}
+ if(hit(3)&&free67())flip67('map');if(hit(2)&&free67())flip67('quest');if(hit(9)&&free67())flip67('sys')}
+addEventListener('gamepadconnected',()=>{V67.gpOn=1;if(S)toast(tr('Đã nhận tay cầm.'))});SAFEU.push(SAFE(updPad67,'pad67'));
+/* names for screen readers on the buttons that only show a picture */
+try{for(const b of document.querySelectorAll('#tools button'))b.setAttribute('aria-label',(b.querySelector('span')||b).textContent);$('sheet').setAttribute('role','dialog');$('sheet').setAttribute('aria-labelledby','shT67');const h=document.querySelector('#sheet .shead h2');if(h&&!h.id)h.id='shT67';else if(h)$('sheet').setAttribute('aria-labelledby',h.id);$('toasts').setAttribute('aria-live','polite')}catch(e){}
+
+/* ---------- 7 · string lights hang from a real wire; their bulbs are joined by colour so a whole plaza of them costs a few draws ---------- */
+function strings67(){const T=THREE,par=new Map(),v=new T.Vector3(),W=mat('#3a3431',{roughness:.8});let wires=0,joined=0,kept=0;
+ world.traverse(m=>{if(!m.isMesh||!m.visible||m.isOL||!m.parent)return;const b=m.geometry===BULB28||m.geometry===BULB30,l=(m.material===lanR||m.material===lanY)&&m.parent===world;if(b||l)(par.get(m.parent)||par.set(m.parent,[]).get(m.parent)).push(m)});
+ for(const[p,L]of par){if(p===ferris||p===carousel)continue;const pos=[],nor=[],idx=[];let seg=[];
+  const tube=(a,b)=>{const n=pos.length/3,d=v.copy(b).sub(a);if(d.lengthSq()<1e-6)return;d.normalize();const s=new T.Vector3(-d.z,0,d.x);if(s.lengthSq()<1e-6)s.set(1,0,0);s.normalize();const u=new T.Vector3().crossVectors(s,d).normalize(),r=.014;for(const q of[a,b])for(let i=0;i<4;i++){const c=Math.cos(i*Math.PI/2),e=Math.sin(i*Math.PI/2),nx=s.x*c+u.x*e,ny=s.y*c+u.y*e,nz=s.z*c+u.z*e;pos.push(q.x+nx*r,q.y+ny*r,q.z+nz*r);nor.push(nx,ny,nz)}for(let i=0;i<4;i++){const j=(i+1)%4;idx.push(n+i,n+j,n+4+i,n+j,n+4+j,n+4+i)}};
+  const flush=()=>{if(seg.length>2){const Q=seg.map(m=>{const q=m.position.clone();q.y+=m.geometry===BULB28?.095:m.geometry===BULB30?.09:.13;return q});for(let i=1;i<Q.length;i++)tube(Q[i-1],Q[i]);wires++}seg=[]};
+  for(const m of L){const a=seg[seg.length-1];if(a){const d=a.position.distanceTo(m.position);if(d>1.5||d<.12||a.geometry!==m.geometry)flush()}seg.push(m)}flush();
+  if(pos.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setIndex(idx);const w=new T.Mesh(g,W);w.userData.ol=0;w.userData.k67=1;w.raycast=()=>{};w.name='wire67';p.add(w)}
+  const C=new Map();for(const m of L){if(m.geometry!==BULB28&&m.geometry!==BULB30||m.children.length||Object.keys(m.userData).some(k=>k!=='ol'&&k!=='c67')){kept++;continue}const k=m.material.uuid+m.geometry.uuid+Math.floor(m.position.x/20)+','+Math.floor(m.position.z/20);(C.get(k)||C.set(k,[]).get(k)).push(m)}
+  for(const[,A]of C){if(A.length<3)continue;const g0=A[0].geometry,P0=g0.attributes.position,N0=g0.attributes.normal,I0=g0.index,n=P0.count,P1=new Float32Array(n*3*A.length),N1=new Float32Array(n*3*A.length),I1=[];
+   A.forEach((m,k)=>{const o=k*n*3;for(let i=0;i<n;i++){P1[o+i*3]=P0.getX(i)*m.scale.x+m.position.x;P1[o+i*3+1]=P0.getY(i)*m.scale.y+m.position.y;P1[o+i*3+2]=P0.getZ(i)*m.scale.z+m.position.z;N1[o+i*3]=N0.getX(i);N1[o+i*3+1]=N0.getY(i);N1[o+i*3+2]=N0.getZ(i)}for(let i=0;i<I0.count;i++)I1.push(I0.getX(i)+k*n)});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P1,3));g.setAttribute('normal',new T.BufferAttribute(N1,3));g.setIndex(I1);const j=new T.Mesh(g,A[0].material);j.userData.ol=0;j.userData.k67=1;j.raycast=()=>{};j.name='bulbs67';for(const m of A)p.remove(m);p.add(j);joined+=A.length}}
+ V67.str={wires,joined,kept}}
+{let once=0;SAFEU.push(SAFE(()=>{if(!once&&S&&!titleOn){once=1;strings67()}},'strings67'))}
+
 /* v1.44 — the album counts every new thing there is to do, abroad (landmarks and pavilions included) and in the remade places at home */
 D53.w60={length:108};D53.p62={length:65};
 
 async function init(){try{await Promise.race([document.fonts.load('800 40px "Be Vietnam Pro"'),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 wrapDO();if(!window.__noJobUI)for(const k in CONF){const f=DO[k];if(f)DO[k]=a=>askConfirm(CONF[k](a)).then(ok=>ok?f(a):undefined)}{const _mg=minigame;minigame=(...a)=>_mg(...a).then(v=>{setTimeout(()=>praise(v),420);return v})}
-buildWorld();buildInteriors();bakeGrid();spawnNPCs();buildPreview();initLabels();olResize();scene.updateMatrixWorld(true);outlineAll(scene);
+window.__knB=1;const st67=(n,p)=>{__knStep(n,p);return new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};requestAnimationFrame(()=>c.port2.postMessage(0));setTimeout(r,120)})};await st67(1,22);buildWorld();await st67(2,55);buildInteriors();await st67(3,76);bakeGrid();spawnNPCs();buildPreview();initLabels();olResize();await st67(4,90);scene.updateMatrixWorld(true);outlineAll(scene);
 if(loadSave())$('contG').hidden=false;consentUI();startUI();setTimeout(()=>cloudInit(),60);$('load').textContent='Kéo nhân vật để xoay. Trang phục, phụ kiện khác mua được trong game.';langUI();document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;trDom(document.body);
-camX=PREV.x;camZ=PREV.z;window.__knOK=1;requestAnimationFrame(frame)}
+camX=PREV.x;camZ=PREV.z;try{if(!S)retUI30()}catch(e){logErr('v67.ret',e)}window.__knOK=1;requestAnimationFrame(frame);requestAnimationFrame(()=>requestAnimationFrame(()=>__knDone()))}
 init().catch(e=>{console.error(e);window.__knFail('Lỗi khi dựng thành phố: '+(e.message||e))});
 }
 })().catch(e=>{console.error(e);window.__knFail&&window.__knFail('Lỗi khi khởi động: '+(e.message||e))});
